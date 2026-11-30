@@ -153,17 +153,54 @@
       \begin{lem}
         The rank function is \textbf{submodular}:\\[0.2em]
         \centerline{$r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
+        \centerline{$r(A) + r(B) \ge r(A \cup B) + r(A \cap B)$}
       \end{lem}}
       \uncover<3->{%
       \begin{defn}[Polymatroid]
-        $(E,\rho)$ with $\rho:2^E\to\mathbb R$ such that\\[0.2em]
+        $(E,f)$ with $f:2^E\to\mathbb R$ such that\\[0.2em]
         \small\begin{tabular}{@{}l@{\qquad}l@{}}
-          $\rho(\emptyset)=0$ & \muted{normalized}\\
-          $A\subseteq B\ \Rightarrow\ \rho(A)\le\rho(B)$ & \muted{monotone}\\
-          $\rho(A)+\rho(B)\ \ge\ \rho(A\cup B)+\rho(A\cap B)$ & \muted{submodular}
+          $f(\emptyset)=0$ & \muted{normalized}\\
+          $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$ & \muted{monotone}\\
+          $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$ & \muted{submodular}
         \end{tabular}
       \end{defn}}
-      \uncover<4->{\footnotesize matroid rank: integer, $\rho(\{e\})\le 1$;\quad polymatroid: real-valued}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== circuits ===
+\begin{frame}{Circuits}
+  \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
+  \begin{columns}[c]
+    \begin{column}{0.34\textwidth}\centering
+      \begin{tikzpicture}[scale=1.5]
+        \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
+        \foreach \i/\j in {1/2,3/4} \draw[light,line width=1pt] (p\i)--(p\j);
+        \only<1>{\draw[light,line width=1pt] (p1)--(p3);
+          \foreach \i/\j in {0/1,0/2,0/4,2/3} \draw[good,line width=2.5pt] (p\i)--(p\j);}
+        \only<2->{\draw[good,line width=2.5pt] (p0)--(p4);
+          \foreach \i/\j in {0/1,0/2,2/3} \draw[hl,line width=3pt] (p\i)--(p\j);
+          \draw[hl,line width=3pt,dash pattern=on 5pt off 3pt] (p1)--(p3)
+            node[midway,below,font=\small] {$e$};}
+        \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.06);
+      \end{tikzpicture}\\[0.5em]
+      {\small\only<1>{\textcolor{good}{a spanning tree $I$}}\only<2->{\HL{$C(I,e)$: the cycle closed by $e$}}}
+    \end{column}
+    \begin{column}{0.64\textwidth}\small
+      \begin{defn}[Circuit]
+        A \textbf{circuit} is a minimal dependent set:\\
+        $C\notin\I$, but $C-f\in\I$ for every $f\in C$.
+      \end{defn}
+      \uncover<2->{%
+      \begin{lem}[unique circuit]
+        If $I\in\I$ and $I+e\notin\I$, then $I+e$ contains a unique circuit $C(I,e)$, and
+        \[I+e-f\in\I\iff f\in C(I,e).\]
+      \end{lem}}
+      \uncover<3->{%
+      \begin{exmp}[matching]
+        In $\M_W$, if $a$ is matched to $Y$: $C_W(I,aX)=\{aX,aY\}$\\
+        {\footnotesize\muted{what $a$ would have to give up to take $aX$}}
+      \end{exmp}}
     \end{column}
   \end{columns}
 \end{frame}
