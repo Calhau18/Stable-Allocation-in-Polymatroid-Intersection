@@ -5,39 +5,101 @@
   \begin{defn}[Matroid]
   A \textbf{matroid} is a pair $\M=(E,\I)$ with $E$ finite and $\I\subseteq 2^E$ such that
   \begin{description}[(I3)]\setlength\itemsep{0.2em}
-    \item[\HL{(I1)}] $I\subseteq J\in\I\ \Rightarrow\ I\in\I$
-    \item[\HL{(I2)}] $I,J\in\I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\I$
+    \item[\HL{(1)}] $I\subseteq J\in\I\ \Rightarrow\ I\in\I$
+    \item[\HL{(2)}] $I,J\in\I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\I$
   \end{description}
   \end{defn}
   \vfill
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.32\textwidth}
       \uncover<2->{%
-      \begin{tcolorbox}[iybox=wcol,title=Useful Generalization,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
+      \begin{tcolorbox}[iybox=wcol,title=Useful Generalization,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
         \centering
-        linear independence\\
-        forests in graphs\\
-        bipartite matchings\\
-        capacity constraints
+        Linear independence\\
+        Forests in graphs\\
+        Bipartite matchings\\
+        Capacity constraints
       \end{tcolorbox}}
     \end{column}
     \begin{column}{0.32\textwidth}
       \uncover<3->{%
-      \begin{tcolorbox}[iybox=fcol,title=Rich structure,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
-        bases have equal size\\ rank is submodular\\ duality and minors
+      \begin{tcolorbox}[iybox=fcol,title=Rich Structure,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
+        \centering
+        Bases have equal size\\[0.5em]
+        Rank function is submodular
       \end{tcolorbox}}
     \end{column}
     \begin{column}{0.32\textwidth}
       \uncover<4->{%
-      \begin{tcolorbox}[iybox=hl,title=Nice properties,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
-        Greedy algorithm is optimal on and only on matroids\\
+      \begin{tcolorbox}[iybox=hl,title=Nice Properties,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
+        \centering
+        \vfill
+        Greedy algorithm is optimal on and only on matroids
       \end{tcolorbox}}
     \end{column}
   \end{columns}
   \vfill
 \end{frame}
 
-% ====================================================== S05 · matching ===
+% ====================================================== S05 · examples ===
+\begin{frame}{Examples of matroids}
+  \tcbset{exbox/.style={enhanced,arc=2mm,boxrule=1pt,colframe=hl,colback=white,
+    colbacktitle=white,coltitle=hl,fonttitle=\bfseries,halign title=center,titlerule=0pt,
+    halign=center,valign=center,equal height group=examples,fontupper=\small,
+    left=1mm,right=1mm,top=1mm,bottom=2mm}}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.235\textwidth}
+      \uncover<1->{%
+      \begin{tcolorbox}[exbox,title=Graphic]
+        \begin{tikzpicture}
+          \useasboundingbox (-1.1,-1.1) rectangle (1.1,1.1);
+          \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
+          \foreach \i/\j in {1/2,3/4,1/3} \draw[light,line width=1pt] (p\i)--(p\j);
+          \foreach \i/\j in {0/1,0/2,0/4,2/3} \draw[good,line width=2.5pt] (p\i)--(p\j);
+          \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.08);
+        \end{tikzpicture}\\[0.8em]
+        spanning forests\\of a graph
+      \end{tcolorbox}}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \uncover<2->{%
+      \begin{tcolorbox}[exbox,title=Linear]
+        \begin{tikzpicture}
+          \useasboundingbox (-0.2,-0.4) rectangle (1.8,1.8);
+          \draw[-{Stealth},good,line width=2pt] (0,0)--(1.3,0.25);
+          \draw[-{Stealth},good,line width=2pt] (0,0)--(0.35,1.2);
+          \draw[-{Stealth},muted,line width=1.2pt,dashed] (0,0)--(1.65,1.45);
+        \end{tikzpicture}\\[0.8em]
+        independent\\vectors
+      \end{tcolorbox}}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \uncover<3->{%
+      \begin{tcolorbox}[exbox,title=Uniform]
+        \begin{tikzpicture}
+          \useasboundingbox (-0.4,-0.7) rectangle (1.6,1.3);
+          \foreach \x in {0,1,2} \foreach \y in {0,1} \fill[ink] (\x*0.6,\y*0.6) circle (0.09);
+          \foreach \p in {(0,0.6),(1.2,0.6),(0.6,0)} \draw[good,line width=1.5pt] \p circle (0.2);
+        \end{tikzpicture}\\[0.8em]
+        any $\le k$\\elements
+      \end{tcolorbox}}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \uncover<4->{%
+      \begin{tcolorbox}[exbox,title=Partition]
+        \begin{tikzpicture}[scale=0.42,transform shape]
+          \useasboundingbox (-0.8,-2.6) rectangle (5.2,2.6);
+          \market{a/X/good/2,b/X/good/2,c/Z/good/2}
+        \end{tikzpicture}\\[0.8em]
+        $\le k_i$ elements\\per block
+      \end{tcolorbox}}
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ====================================================== S06 · matching ===
 \begin{frame}{Bipartite matching as matroid intersection}
   \begin{columns}[c]
     \begin{column}{0.4\textwidth}\centering
@@ -68,41 +130,6 @@
       {\small\muted{stable matching: a problem on this intersection}}}
     \end{column}
   \end{columns}
-\end{frame}
-
-% ====================================================== S06 · examples ===
-\begin{frame}{Matroids are everywhere}
-  \centering\vfill
-  \begin{tikzpicture}
-    \useasboundingbox (-1.3,-2.8) rectangle (12.1,1.3);
-    % graphic
-    \only<1->{\begin{scope}[shift={(0,0)}]
-      \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
-      \foreach \i/\j in {4/0,0/2,1/3} \draw[light,line width=1pt] (p\i)--(p\j);
-      \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[good,line width=2.5pt] (p\i)--(p\j);
-      \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.08);
-      \node[align=center] at (0,-2.1) {edge sets\\without cycles};
-    \end{scope}}
-    % linear
-    \only<2->{\begin{scope}[shift={(2.9,-0.7)}]
-      \draw[-{Stealth},good,line width=2pt] (0,0)--(1.3,0.25);
-      \draw[-{Stealth},good,line width=2pt] (0,0)--(0.35,1.2);
-      \draw[-{Stealth},muted,line width=1.2pt,dashed] (0,0)--(1.65,1.45);
-      \node[align=center] at (0.8,-1.4) {linearly independent\\vectors};
-    \end{scope}}
-    % partition
-    \only<3->{\begin{scope}[shift={(6.6,0)},scale=0.42,transform shape]
-      \market{a/X/good/2,b/X/good/2,c/Z/good/2}
-    \end{scope}
-    \node[align=center] at (7.5,-2.1) {partition:\\$\le k_i$ per block};}
-    % uniform
-    \only<4->{\begin{scope}[shift={(10.6,0)}]
-      \foreach \x in {0,1,2} \foreach \y in {0,1} \fill[ink] (\x*0.6,\y*0.6) circle (0.09);
-      \foreach \p in {(0,0.6),(1.2,0.6),(0.6,0)} \draw[good,line width=1.5pt] \p circle (0.2);
-      \node[align=center] at (0.6,-2.1) {any $\le k$\\elements};
-    \end{scope}}
-  \end{tikzpicture}
-  \vfill
 \end{frame}
 
 % ====================================================== S07 · Fleiner ===
