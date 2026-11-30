@@ -1,0 +1,17 @@
+# Python virtualenv (lives in this folder)
+bin/
+include/
+lib/
+lib64
+pyvenv.cfg
+__pycache__/
+
+# Render outputs (regenerate with ./render.sh and make_pdf.py)
+media/
+slides/
+logs/
+deck.pdf
+deck_review.pdf
+
+# Third-party paper (keep locally, don't redistribute)
+Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
