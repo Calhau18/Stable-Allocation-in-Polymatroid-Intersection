@@ -1,10 +1,3 @@
-# Old Python virtualenv (from the manim version)
-bin/
-include/
-lib/
-lib64
-pyvenv.cfg
-
 # Third-party paper (keep locally, don't redistribute)
 Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
 
