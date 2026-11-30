@@ -121,13 +121,47 @@
         $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$
       \end{defn}}
       \uncover<3->{%
-        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k\equiv 1$}\\[0.2em]
-        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k\equiv 1$}}
+        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k = 1$}\\[0.2em]
+        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k = 1$}}
       \uncover<4->{%
       \begin{prop}
         matchings $\;=\;\I(\M_W)\cap\I(\M_F)$
       \end{prop}
       {\small\muted{stable matching: a problem on this intersection}}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== S08 · rank ===
+\begin{frame}{The rank function}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}\centering
+      \begin{tikzpicture}[scale=0.8]
+        \market{}
+        \only<2->{\begin{pgfonlayer}{background}
+          \foreach \w/\f in {a/X,a/Y,b/X,b/Y} \draw[hl,opacity=0.3,line width=7pt] (\w)--(\f);
+          \foreach \w/\f in {a/X,b/Y} \draw[good,line width=2.5pt] (\w)--(\f);
+        \end{pgfonlayer}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$\\[1em]
+      \uncover<2->{%
+      \begin{exmp}
+        $A=\{aX,aY,bX,bY\}$:\quad \textcolor{good}{$r_W(A)=2$}
+      \end{exmp}}
+      \uncover<3->{\HL{\bfseries submodular:}\quad
+        $r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
+      \uncover<4->{%
+      \begin{defn}[Polymatroid]
+        $(E,\rho)$ with $\rho:2^E\to\mathbb R$ such that\\[0.2em]
+        \small\begin{tabular}{@{}l@{\qquad}l@{}}
+          $\rho(\emptyset)=0$ & \muted{normalized}\\
+          $A\subseteq B\ \Rightarrow\ \rho(A)\le\rho(B)$ & \muted{monotone}\\
+          $\rho(A)+\rho(B)\ \ge\ \rho(A\cup B)+\rho(A\cap B)$ & \muted{submodular}
+        \end{tabular}
+      \end{defn}}
+      \uncover<5->{\small matroid rank: integer values, $\rho(\{e\})\le 1$.\quad polymatroid: any real values.}
     \end{column}
   \end{columns}
 \end{frame}
