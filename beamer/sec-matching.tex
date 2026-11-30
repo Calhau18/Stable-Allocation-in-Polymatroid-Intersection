@@ -1,0 +1,62 @@
+\section{3 \textperiodcentered{} Recovering stable matching}
+
+% ====================================================== S16 · special case ===
+\begin{frame}{Stable matching is a special case}
+  \centering
+  \begin{tikzpicture}[scale=0.8]
+    \market{}
+    \wpref[0.5]{a}{X\succ Y\succ Z}\wpref[0.5]{b}{X\succ Z\succ Y}\wpref[0.5]{c}{Y\succ X\succ Z}
+    \fpref[0.5]{X}{a\succ b\succ c}\fpref[0.5]{Y}{c\succ a\succ b}\fpref[0.5]{Z}{b\succ c\succ a}
+    \begin{pgfonlayer}{background}
+      \only<1-4>{\foreach \w/\f in {a/Y,b/X,c/Z} \draw[ink,line width=3pt] (\w)--(\f);}
+      \only<5>{\foreach \w/\f in {a/X,b/Z,c/Y} \draw[good,line width=3pt] (\w)--(\f);}
+    \end{pgfonlayer}
+    \only<2-3>{\propose{a}{X}}\only<4>{\propose[bad]{a}{X}}
+    \only<2->{\only<-4>{\node[bad,font=\Large\bfseries] at ($(a)!0.25!(Y)+(0,-0.3)$) {$\times$};}}
+    \only<3->{\only<-4>{\node[bad,font=\Large\bfseries] at ($(b)!0.75!(X)+(0,-0.3)$) {$\times$};}}
+  \end{tikzpicture}\\[0.8em]
+  \only<1>{unit capacities, $x\in\{0,1\}^E$ $\;\Rightarrow\;$ $x$ is a matching}%
+  \only<2>{\W{$\mathrm{dep}_W(x,aX)=\{aX,aY\}$}\\ {\small\muted{$=$ compare with $a$'s current partner}}}%
+  \only<3>{\F{$\mathrm{dep}_F(x,aX)=\{aX,bX\}$}\\ {\small\muted{$=$ compare with $X$'s current partner}}}%
+  \only<4>{\textcolor{bad}{blocked by neither side $\iff$ $(a,X)$ is a blocking pair}}%
+  \only<5>{\textcolor{good}{stable allocation $=$ stable matching}}
+\end{frame}
+
+% ====================================================== S17 · three classics ===
+\begin{frame}{One model, three classics}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{panel}[fontupper=\small]{wcol}{Fleiner 2001}
+        \begin{minipage}{0.3\linewidth}\centering\tikz[scale=0.8]{\lens{6}{0.3}}\end{minipage}\hfill
+        \begin{minipage}{0.66\linewidth}
+          $\rho_1,\rho_2$ = matroid rank functions\\
+          \muted{$x\in\{0,1\}^E$ (matroid kernels)}
+        \end{minipage}
+      \end{panel}
+      \uncover<2->{%
+      \begin{panel}[fontupper=\small]{fcol}{Ba\"iou--Balinski 2002}
+        \begin{minipage}{0.3\linewidth}\centering
+          \begin{tikzpicture}[scale=0.3,transform shape]
+            \market{}\xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
+          \end{tikzpicture}
+        \end{minipage}\hfill
+        \begin{minipage}{0.66\linewidth}
+          capacities on agents \& pairs\\
+          \muted{$x$ real (stable allocations)}
+        \end{minipage}
+      \end{panel}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \uncover<3->{%
+      \begin{panel}[boxrule=1.6pt]{hl}{Iwata--Yokoi 2016}
+        \centering\tikz[scale=0.8]{\pent}\\[0.5em]
+        any two polymatroids\\
+        \muted{$x$ real or integer}
+      \end{panel}}
+    \end{column}
+  \end{columns}
+  \vskip0.5em
+  \uncover<4->{{\small\muted{Integer case: contained in Eguchi--Fujishige--Tamura (2003). Their generalized
+  Gale--Shapley algorithm finds a stable allocation, but only in pseudo-polynomial time.}}\\[0.4em]
+  \centerline{\large\HL{\bfseries Goal: strongly polynomial time}}}
+\end{frame}

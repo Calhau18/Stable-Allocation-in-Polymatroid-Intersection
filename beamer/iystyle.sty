@@ -6,7 +6,7 @@
 \usefonttheme{professionalfonts}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,backgrounds,fit}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,backgrounds,fit,decorations.pathreplacing}
 \usepackage[most]{tcolorbox}
 
 % ------------------------------------------------------------- palette ---
@@ -108,3 +108,48 @@
   \draw[#1,line width=1pt,fill=#1!25] (0,0)--(1.5,0)--(1.5,0.5)--(0.5,1.5)--(0,1.5)--cycle;}
 
 \newcommand{\hlbox}[1]{\tikz[baseline=(h.base)]\node[draw=hl,line width=1.2pt,rounded corners=2mm,inner sep=2pt](h){#1};}
+
+% ------------------------------------------- TikZ: amounts on a market ---
+% \xedges{w/f/amount,...}: thickness follows the amount, with a small label
+\newcommand{\xedges}[1]{%
+  \begin{pgfonlayer}{background}
+    \foreach \w/\f/\v in {#1} {
+      \pgfmathsetmacro{\xw}{1+1.4*\v}
+      \draw[ink,line width=\xw pt] (\w) -- (\f);
+      \node[font=\scriptsize,fill=bg,inner sep=1pt] at ($(\w)!0.24!(\f)$) {\v};
+    }
+  \end{pgfonlayer}}
+% \wtanks{a/cap/load,...} (left of workers), \ftanks{X/cap/load,...} (right of firms)
+\newcommand{\wtanks}[1]{\foreach \n/\c/\l in {#1} {\tank{\n}{-}{\c}{\l}{wcol}{wfill}}}
+\newcommand{\ftanks}[1]{\foreach \n/\c/\l in {#1} {\tank{\n}{+}{\c}{\l}{fcol}{ffill}}}
+% preference lists next to a node: \wpref[distance]{a}{X\succ Y\succ Z}
+\newcommand{\wpref}[3][1.0]{\node[wcol,anchor=east,font=\small] at ($(#2)+(-#1,0)$) {$#3$};}
+\newcommand{\fpref}[3][1.0]{\node[fcol,anchor=west,font=\small] at ($(#2)+(#1,0)$) {$#3$};}
+% a dashed proposal edge
+\newcommand{\propose}[3][hl]{\draw[#1,line width=2pt,dash pattern=on 4pt off 3pt] (#2) -- (#3);}
+% a ring around a node
+\newcommand{\ring}[2]{\draw[#2,line width=1.5pt] (#1) circle (0.45);}
+
+% ---------------------------------------- TikZ: the 2D polytope picture ---
+% axes for (x_aX, x_aY); 1 unit = 1.8cm
+\newcommand{\polyaxes}{%
+  \draw[-{Stealth},ink,line width=1pt] (0,0) -- (2.3,0) node[below left] {$x_{aX}$};
+  \draw[-{Stealth},ink,line width=1pt] (0,0) -- (0,2.3) node[above left] {$x_{aY}$};
+  \foreach \t in {1,1.5,2} {
+    \node[muted,font=\scriptsize,below] at (\t,0) {\t};
+    \node[muted,font=\scriptsize,left] at (0,\t) {\t};}}
+\newcommand{\polypent}{%
+  \draw[hl,line width=1.2pt,fill=hl!15] (0,0)--(1.5,0)--(1.5,0.5)--(0.5,1.5)--(0,1.5)--cycle;}
+\newcommand{\ptx}[2]{\fill[hl] (#1,#2) circle (0.05);}
+% green "can grow" / red "blocked" arrows from a point
+\newcommand{\grow}[3]{\draw[-{Stealth},good,line width=2pt] (#1,#2) -- ++(#3);}
+\newcommand{\blocked}[3]{\draw[-{Stealth},bad,line width=1.6pt] (#1,#2) -- ++(#3)
+  node[pos=1.25,bad,font=\bfseries\small] {$\times$};}
+
+% one worker a with two pairs aX, aY (amounts), cap 2
+\newcommand{\amini}[2]{%
+  \node[wnode] (a) at (0,0) {a};
+  \node[fnode] (X) at (2.4,0.9) {X};
+  \node[fnode] (Y) at (2.4,-0.9) {Y};
+  \xedges{a/X/#1,a/Y/#2}
+  \tank{a}{-}{2}{#1+#2}{wcol}{wfill}}

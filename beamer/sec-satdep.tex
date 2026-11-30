@@ -1,0 +1,127 @@
+\section{2 \textperiodcentered{} Saturation \& dependence}
+
+% ====================================================== S12 · saturation ===
+\begin{frame}{Saturation: who can still grow?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}\centering
+      \begin{tikzpicture}[scale=1.8]
+        \polyaxes\polypent
+        \only<1>{\ptx{0.6}{0.5}\grow{0.6}{0.5}{0.5,0}\grow{0.6}{0.5}{0,0.5}}
+        \only<2>{\ptx{1.5}{0.3}\blocked{1.5}{0.3}{0.3,0}\grow{1.5}{0.3}{0,0.5}}
+        \only<3>{\ptx{1.2}{0.8}\blocked{1.2}{0.8}{0.3,0}\blocked{1.2}{0.8}{0,0.3}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\Large\HL{$\mathrm{sat}(x)=
+        \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
+      \begin{tikzpicture}[scale=0.8]
+        \only<1>{\amini{0.6}{0.5}}\only<2>{\amini{1.5}{0.3}}\only<3>{\amini{1.2}{0.8}}
+      \end{tikzpicture}\\[0.3em]
+      {\small\muted{pairs: $\le 1.5$ each}\par
+      \muted{\only<1>{\strut}\only<2>{pair $aX$ is at its own cap}%
+      \only<3>{worker $a$ is full: both pairs saturated}}\par}\medskip
+      $e\in\mathrm{sat}(x)$: $x(e)$ cannot increase without leaving $P(\rho)$
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== S13 · dependence ===
+\begin{frame}{Dependence: who has to make room?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}\centering
+      \begin{tikzpicture}[scale=1.8]
+        \polyaxes\polypent
+        \only<1>{\ptx{1.2}{0.8}}
+        \only<2>{\draw[muted,line width=0.8pt] (1.2,0.8)--(1.5,0.5);
+          \draw[-{Stealth},good,line width=2pt] (1.2,0.8)--(1.48,0.52);
+          \ptx{1.2}{0.8}\ptx{1.5}{0.5}
+          \draw[decorate,decoration={brace,amplitude=4pt},hl,line width=1pt] (1.27,0.87)--(1.57,0.57);
+          \node[hl,anchor=west,font=\small] at (1.5,0.85) {$\bar c(x,aX,aY)=0.3$};}
+        \only<3>{\ptx{1.5}{0.5}\blocked{1.5}{0.5}{0.2,-0.2}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      $aX$ is saturated. Which elements can we lower to make room for more $aX$?\\[1em]
+      \begin{tikzpicture}[scale=0.8]
+        \only<1-2>{\amini{1.2}{0.8}}\only<3>{\amini{1.5}{0.5}}
+      \end{tikzpicture}\\[1em]
+      \only<2>{\textcolor{good}{$+aX,\ -aY$} \muted{\small slides along the face, by the exchange capacity}\\[0.5em]
+        {\large\HL{$\mathrm{dep}(x,aX)=\{aX,aY\}$}}}%
+      \only<3>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
+        \muted{\small now $aX$ is blocked by its own cap: lowering $aY$ does not help}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Saturation and dependence, for any polymatroid}
+  \vfill
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{@{}l@{\qquad}l@{}}
+    \muted{saturation capacity} & $\hat c_\rho(x,u)=\max\{\alpha : x+\alpha\chi_u\in P(\rho)\}$\\
+    & $\mathrm{sat}_\rho(x)=\{u : \hat c_\rho(x,u)=0\}$\\[0.6em]
+    \muted{exchange capacity} & $\bar c_\rho(x,u,v)=\max\{\alpha : x+\alpha(\chi_u-\chi_v)\in P(\rho)\}$\\
+    & $\mathrm{dep}_\rho(x,u)=\{v : \bar c_\rho(x,u,v)>0\}\quad (u\in\mathrm{sat}_\rho(x))$\\
+    & \muted{$=$ the smallest tight set containing $u$}
+  \end{tabular}
+  \vfill
+  {\small\muted{Given a rank oracle, both are computable in strongly polynomial time via submodular
+  function minimization (most concrete polymatroids allow direct procedures).
+  $\gamma$ := time to compute them.}}
+  \vskip1em
+\end{frame}
+
+% ====================================================== S14 · in the market ===
+\begin{frame}{Saturation \& dependence in the market}
+  \centering
+  \begin{tikzpicture}[scale=0.8]
+    \market{}
+    \xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
+    \wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1,Y/2/2,Z/2/1}
+    \only<2>{\propose{a}{Z}\ring{a}{wcol}
+      \begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=9pt] (a)--(\f);\end{pgfonlayer}}
+    \only<3>{\propose{b}{Y}\ring{Y}{fcol}
+      \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
+    \only<4>{\propose[good]{b}{Z}}
+  \end{tikzpicture}\\[0.8em]
+  \only<2>{\W{workers' side: $\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\
+    {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
+  \only<3>{\F{firms' side: $\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\
+    {\small\muted{$Y$ is full: room for $bY$ only by lowering $aY$}}}%
+  \only<4>{\textcolor{good}{$bZ\notin\mathrm{sat}_W(x)\cup\mathrm{sat}_F(x)$}\\
+    {\small\muted{$b$ and $Z$ both have room: $bZ$ can simply grow}}}
+\end{frame}
+
+% ====================================================== S15 · stability ===
+\begin{frame}{Stable allocations}
+  $x\in P(\rho_1)\cap P(\rho_2)$ is \HL{\bfseries stable} if every $e\in E$ is blocked by some side $k$:\\[0.3em]
+  \centerline{\large\HL{$e\in\mathrm{sat}_k(x)\quad\text{and}\quad e'\succeq_k e\ \ \text{for all } e'\in\mathrm{dep}_k(x,e)$}}
+  \vskip0.2em
+  {\small\muted{$\succ_k$: a total order on $E$, consistent with each agent's preferences on side $k$}}
+  \vskip0.4em
+  \uncover<2->{%
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}\centering
+      \begin{tikzpicture}[scale=0.62]
+        \market{}
+        \xedges{a/X/1,a/Y/1,b/Z/1,c/Z/1}
+        \wtanks{a/2/2,b/1/1,c/1/1}\ftanks{X/2/1,Y/2/1,Z/2/2}
+        \only<-3>{\propose{a}{Z}}\only<4>{\propose[bad]{a}{Z}}\only<5>{\propose[good]{a}{Z}}
+        \only<1-2>{\wpref[1.1]{a}{X\succ Z\succ Y}\fpref[1.1]{Z}{b\succ a\succ c}}
+        \only<3->{\ring{a}{wcol}
+          \wpref[1.1]{a}{\textcolor{good}{X}\succ \boxed{Z}\succ\textcolor{bad}{Y}}}
+        \only<4>{\ring{Z}{fcol}\fpref[1.1]{Z}{\textcolor{good}{b}\succ\boxed{a}\succ\textcolor{bad}{c}}}
+        \only<5>{\ring{Z}{fcol}\fpref[1.1]{Z}{\textcolor{good}{b}\succ\textcolor{good}{c}\succ\boxed{a}}}
+        \only<3->{\begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=8pt] (a)--(\f);\end{pgfonlayer}}
+        \only<4->{\begin{pgfonlayer}{background}\foreach \w in {b,c} \draw[fcol,opacity=0.3,line width=8pt] (\w)--(Z);\end{pgfonlayer}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      {\large\HL{$e=aZ$}}\\[0.6em]
+      \uncover<3->{\W{\bfseries workers' side does not block}\\ $a$ would drop $Y$ for $Z$}\\[0.6em]
+      \only<-4>{\uncover<4->{\F{\bfseries firms' side does not block}\\ $Z$ would drop $c$ for $a$\\[0.6em]
+        \textcolor{bad}{\bfseries $aZ$ blocks $x$: unstable}}}%
+      \only<5>{\textcolor{good}{\bfseries firms' side blocks}\\ $Z$ is full with $b,c$, both $\succ a$\\[0.6em]
+        \textcolor{good}{\bfseries $aZ$ is blocked}}
+    \end{column}
+  \end{columns}}
+\end{frame}

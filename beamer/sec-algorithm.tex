@@ -1,0 +1,120 @@
+\section{4 \textperiodcentered{} The algorithm}
+
+% ====================================================== A1 · pointers ===
+\begin{frame}{Deferred acceptance, in polymatroid language}
+  Proposing side $H$: polymatroid $h$, order $\succ_H$. \quad Other side $F$: polymatroid $f$, order $\succ_F$.\\[0.8em]
+  \uncover<2->{%
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    \F{\bfseries $F$ rejects:} & $\mathrm{next}_f(x,u)=\min_{\succ_F}\{v : \bar c_f(x,u,v)>0\}$\\
+    & {\small\muted{the worst element $F$ can lower to make room for $u$ ($=u$ if none is worse than $u$)}}\\[0.6em]
+    \W{\bfseries $H$ re-proposes:} & $\mathrm{next}_h(D,x,v)=\max_{\succ_H}\{u\in D\setminus\{v\} : \bar c_h(x,u,v)>0\}$\\
+    & {\small\muted{the best element $H$ can raise in exchange for $v$}}
+  \end{tabular}}\\[1em]
+  \uncover<3->{%
+  Maintain $x\in P(h)\cap P(f)$ and disjoint $D,R\subseteq E$ \muted{(active / rejected)}.
+  Elements $e^*$ enter $D$ in $\succ_H$ order; while $e^*\in D\setminus\mathrm{sat}_h(x)$, build
+  \[u_0=e^*,\quad v_1=\mathrm{next}_f(x,u_0),\quad u_1=\mathrm{next}_h(D,x,v_1),\quad v_2=\mathrm{next}_f(x,u_1),\ \dots\]}
+\end{frame}
+
+% ====================================================== A2 · sequences ===
+\begin{frame}{Three ways a search ends}
+  \centering
+  \begin{tikzpicture}[el/.style={circle,fill=ink,inner sep=2.2pt},
+      lab/.style={font=\small}, xs/.style={-{Stealth},line width=1.2pt}]
+    \foreach \i/\n/\s in {0/u_0/+,1/v_1/-,2/u_1/+,3/v_2/-,4/u_2/+} {
+      \node[el] (n\i) at (2.3*\i,0) {};
+      \node[below=3pt,lab] at (n\i) {$\n$};
+      \node[above=3pt,font=\bfseries,\ifodd\i bad\else good\fi] at (n\i) {$\s$};}
+    \foreach \i/\j/\c/\t in {0/1/fcol/f,1/2/wcol/h,2/3/fcol/f,3/4/wcol/h}
+      \draw[xs,\c] (n\i) to[bend left=35] node[above,lab] {$\bar c_\t>0$} (n\j);
+    \node[muted,anchor=west,lab,align=left] at (9.6,0) {$u_2\notin\mathrm{sat}_f(x)$\\$\Rightarrow$ Augment};
+  \end{tikzpicture}\\[1.2em]
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    \uncover<2->{\textcolor{good}{\bfseries Augment}} & \uncover<2->{$u_{k-1}\notin\mathrm{sat}_f(x)$: raise all $u_i$, lower all $v_i$ by the path capacity}\\[0.3em]
+    \uncover<3->{\HL{\bfseries Cycle}} & \uncover<3->{some $v$ or $u$ repeats: push around the cycle by its capacity}\\[0.3em]
+    \uncover<4->{\F{\bfseries Self-loop}} & \uncover<4->{$v_k=u_{k-1}$: $F$ prefers $u_{k-1}$ to everything it could lower; move it to $R$}
+  \end{tabular}\\[1em]
+  \uncover<5->{\small Every lowered $v_i$ moves from $D$ to $R$ for good.\quad
+    \muted{Augmenting paths of polymatroid intersection, but the path is chosen by the preferences,
+    not by shortest length.}}
+\end{frame}
+
+% ====================================================== A3 · run ===
+% market state for each step: \runstate{edges}{worker tanks}{firm tanks}
+\newcommand{\runstate}[3]{%
+  \market{}
+  \wpref[1.05]{a}{X\succ Y\succ Z}\wpref[1.05]{b}{Y\succ Z\succ X}\wpref[1.05]{c}{X\succ Y\succ Z}
+  \fpref[1.05]{X}{c\succ a\succ b}\fpref[1.05]{Y}{a\succ b\succ c}\fpref[1.05]{Z}{b\succ a\succ c}
+  #1\wtanks{#2}\ftanks{#3}}
+
+\begin{frame}{The algorithm on our example}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}\centering\vskip0.5em
+      \begin{tikzpicture}[scale=0.6]
+        \only<1>{\runstate{}{a/2/0,b/2/0,c/1/0}{X/2/0,Y/2/0,Z/2/0}}
+        \only<2>{\runstate{\xedges{a/X/2}}{a/2/2,b/2/0,c/1/0}{X/2/2,Y/2/0,Z/2/0}}
+        \only<3>{\runstate{\xedges{a/X/2,b/Y/2}}{a/2/2,b/2/2,c/1/0}{X/2/2,Y/2/2,Z/2/0}}
+        \only<4>{\runstate{\xedges{a/X/1,b/Y/2,c/X/1}\propose[good]{c}{X}}{a/2/1,b/2/2,c/1/1}{X/2/2,Y/2/2,Z/2/0}}
+        \only<5>{\runstate{\xedges{a/X/1,a/Y/1,b/Y/1,c/X/1}\propose[good]{a}{Y}}{a/2/2,b/2/1,c/1/1}{X/2/2,Y/2/2,Z/2/0}}
+        \only<6->{\runstate{\xedges{a/X/1,a/Y/1,b/Y/1,b/Z/1,c/X/1}}{a/2/2,b/2/2,c/1/1}{X/2/2,Y/2/2,Z/2/1}}
+      \end{tikzpicture}\\[0.5em]
+      {\scriptsize
+      \W{$\succ_H$: $aX,bY,cX,aY,bZ,cY,aZ,bX,cZ$}\\
+      \F{$\succ_F$: $cX,aY,bZ,aX,bY,aZ,bX,cY,cZ$}}
+    \end{column}
+    \begin{column}{0.44\textwidth}\footnotesize\raggedright
+      \only<1>{All capacities as shown, no caps on pairs.\par\medskip
+        $\succ_H$, $\succ_F$: any total orders consistent with the agents' lists.\par\medskip
+        $x=0$, $D=R=\emptyset$.}%
+      \only<2-6>{%
+        \uncover<2->{$e^*=aX$: $aX\notin\mathrm{sat}_f$, so \textcolor{good}{Augment}$(aX)$, $\alpha=2$}\par\smallskip
+        \uncover<3->{$e^*=bY$: \textcolor{good}{Augment}$(bY)$, $\alpha=2$}\par\smallskip
+        \uncover<4->{$e^*=cX$: $X$ full.\ $v_1=\mathrm{next}_f(x,cX)=aX$,\
+          $u_1=\mathrm{next}_h(D,x,aX)=cX=u_0$.\par
+          \HL{Cycle}$(cX,aX)$ by $\bar c_h(x,cX,aX)=1$;\ $aX\to R$}\par\smallskip
+        \uncover<5->{$e^*=aY$: $Y$ full.\ $v_1=bY$,\ $u_1=aY=u_0$.\par
+          \HL{Cycle}$(aY,bY)$ by $\bar c_h(x,aY,bY)=1$;\ $bY\to R$}\par\smallskip
+        \uncover<6->{$e^*=bZ$: $Z$ has room.\ \textcolor{good}{Augment}$(bZ)$ by $\hat c_h(x,bZ)=1$}}%
+      \only<7>{%
+        $cY, aZ, bX, cZ$ enter $D$ already $h$-saturated.\par\medskip
+        $R=\{aX,bY\}$: $f$-saturated, $\mathrm{dep}_f\succeq_F e$.\par
+        $D=$ the rest: $h$-saturated, $\mathrm{dep}_h\succeq_H e$.\par\medskip
+        \textcolor{good}{\bfseries $x$ is stable}, and \HL{$\succ_H$-optimal}
+        \muted{(generalizes man-optimality)}.\par\medskip
+        \muted{In DA terms: $X$ rejects one unit of $a$ for $c$; $a$ re-proposes to $Y$, which
+        rejects one unit of $b$; $b$ goes to $Z$.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== A4 · complexity ===
+\begin{frame}{Why it is strongly polynomial}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \F{\bfseries Unit-step DA}\\[0.3em]
+      {\footnotesize Eguchi--Fujishige--Tamura 2003: a generalized Gale--Shapley algorithm.
+      Finds a stable allocation, but there are instances needing a number of iterations
+      proportional to the capacities: pseudo-polynomial.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \uncover<2->{\textcolor{good}{\bfseries Iwata--Yokoi}\\[0.3em]
+      {\footnotesize After each Augment / Cycle, by its capacity, one of:
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item $e^*$ becomes $h$-saturated \muted{($\le|E|$ times)}
+        \item $u_{k-1}$ becomes $f$-saturated \muted{($\le|E|$: $\mathrm{sat}_f$ only grows)}
+        \item a pointer moves: $\mathrm{next}_h$ goes down in $\succ_H$, or $\mathrm{next}_f$ goes up in $\succ_F$
+          \muted{($\le|E|$ moves per element)}
+      \end{itemize}}}
+    \end{column}
+  \end{columns}
+  \vfill
+  \uncover<3->{%
+  \begin{panel}[boxrule=1.4pt]{hl}{Result}
+    \begin{minipage}{0.25\linewidth}\centering{\huge\HL{$O(n^3\gamma)$}}\end{minipage}\hfill
+    \begin{minipage}{0.72\linewidth}\footnotesize
+      $\le 2(|E|+|E|^2)$ Augment/Cycle calls and $\le|E|$ Self-loops, each $O(|E|\gamma)$.\\
+      $n=|E|$, $\gamma$ = time for saturation \& exchange capacities.\\
+      \muted{Same bound as the best known algorithm for polymatroid intersection itself (Fujishige--Zhang).}
+    \end{minipage}
+  \end{panel}}
+\end{frame}
