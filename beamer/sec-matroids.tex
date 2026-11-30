@@ -133,7 +133,7 @@
 \end{frame}
 
 % ====================================================== S08 · rank ===
-\begin{frame}{The rank function}
+\begin{frame}{Rank function}
   \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
   \begin{columns}[c]
     \begin{column}{0.36\textwidth}\centering
@@ -214,24 +214,33 @@
 
 % ====================================================== S07 · Fleiner ===
 \begin{frame}{Fleiner: matroid kernels}
-  \centering
-  \begin{tikzpicture}[scale=1.25]
-    \lens{9}{0.45}
-    \node[wcol] at (0,0.75) {$\M_1\quad\succ_1$};
-    \node[fcol] at (0,-0.75) {$\M_2\quad\succ_2$};
-    \node at (-2.6,0) {\Large$E$};
-  \end{tikzpicture}
-  \vskip-0.5em
-  \uncover<2->{%
-  \begin{defn}[Fleiner]
-    $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
-    is dominated by some side $k$:\\[0.2em]
-    \centerline{\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \text{for all } f\in C_k(I,e)$}}
-    {\small\muted{$C_k(I,e)$: the unique circuit of $\M_k$ in $I+e$}}
-  \end{defn}}
-  \uncover<3->{%
-  \begin{thm}[Fleiner 2001]
-    A kernel always exists, and a matroid version of deferred acceptance finds one.
-  \end{thm}}
-  \vskip1em
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}\centering
+      \begin{tikzpicture}[scale=0.5]
+        \market{a/X/good/2.5,b/Z/good/2.5,c/Y/good/2.5}
+        \wpref[0.5]{a}{X\succ Y\succ Z}\wpref[0.5]{b}{X\succ Z\succ Y}\wpref[0.5]{c}{Y\succ X\succ Z}
+        \fpref[0.5]{X}{a\succ b\succ c}\fpref[0.5]{Y}{c\succ a\succ b}\fpref[0.5]{Z}{b\succ c\succ a}
+        \begin{pgfonlayer}{background}
+          \draw[fcol,opacity=0.3,line width=9pt] (a)--(X);
+          \draw[fcol,opacity=0.3,line width=9pt] (b)--(X);
+        \end{pgfonlayer}
+        \propose{b}{X}
+        \ring{X}{fcol}
+      \end{tikzpicture}\\[0.6em]
+      {\small $\M_1=\W{\M_W}$, $\M_2=\F{\M_F}$, \textcolor{good}{$I$ a matching}\\[0.2em]
+      $e=bX$: \ $C_F(I,bX)=\{bX,aX\}$, \ $a\succ_X b$\\
+      \muted{dominated by the firms' side}}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \begin{defn}[Fleiner]
+        $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
+        is dominated by some side $k$:\\[0.2em]
+        \centerline{\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \forall f\in C_k(I,e)$}}
+      \end{defn}
+      \uncover<2->{%
+      \begin{thm}[Fleiner 2001]
+        A kernel always exists, and a matroid version of deferred acceptance finds one.
+      \end{thm}}
+    \end{column}
+  \end{columns}
 \end{frame}
