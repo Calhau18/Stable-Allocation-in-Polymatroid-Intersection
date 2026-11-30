@@ -1,0 +1,110 @@
+% Style and TikZ macros for the Iwata–Yokoi talk.
+\ProvidesPackage{iystyle}
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,backgrounds,fit}
+\usepackage[most]{tcolorbox}
+
+% ------------------------------------------------------------- palette ---
+\definecolor{bg}{HTML}{FBFAF7}
+\definecolor{ink}{HTML}{1F2430}
+\definecolor{muted}{HTML}{8A8F98}
+\definecolor{light}{HTML}{D5D8DD}
+\definecolor{wcol}{HTML}{2B6CB0}   % workers / side 1
+\definecolor{fcol}{HTML}{C05621}   % firms / side 2
+\definecolor{good}{HTML}{2F855A}
+\definecolor{bad}{HTML}{C53030}
+\definecolor{hl}{HTML}{6B46C1}     % accent
+\definecolor{gold}{HTML}{B7791F}
+\definecolor{wfill}{HTML}{BFD7EE}
+\definecolor{ffill}{HTML}{F5CDB0}
+
+% ------------------------------------------------------------- beamer ---
+\setbeamercolor{background canvas}{bg=bg}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=hl}
+\setbeamercolor{alerted text}{fg=hl}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{hl}\textbullet}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+
+% title + purple bar, section tag in the upper right
+\setbeamertemplate{frametitle}{%
+  \vskip0.2em
+  \insertframetitle\par
+  \vskip0.2em
+  {\color{hl}\rule{1.1cm}{2pt}}%
+  \vskip-0.3em}
+
+% section tag, top right
+\setbeamertemplate{headline}{\vskip2.5mm\hfill
+  {\footnotesize\color{muted}\insertsectionhead}\hspace{7mm}\vskip-6mm}
+
+% slide number (bottom right) for reference while editing
+\setbeamertemplate{footline}{%
+  \hfill{\tiny\color{muted}\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vskip3mm}
+
+% ------------------------------------------------------- text helpers ---
+\newcommand{\W}[1]{\textcolor{wcol}{#1}}
+\newcommand{\F}[1]{\textcolor{fcol}{#1}}
+\newcommand{\HL}[1]{\textcolor{hl}{#1}}
+\newcommand{\muted}[1]{\textcolor{muted}{#1}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\M}{\mathcal M}
+
+% rounded panel with a bold coloured title
+\newtcolorbox{panel}[3][]{enhanced,colback=bg,colframe=#2,boxrule=1pt,arc=3mm,
+  left=3mm,right=3mm,top=1.5mm,bottom=2mm,
+  fonttitle=\bfseries,coltitle=#2,colbacktitle=bg,titlerule=0pt,
+  toptitle=1mm,bottomtitle=0mm,title={#3},#1}
+
+% ------------------------------------------------------ TikZ: market ---
+% \market[scope options]{marked edges w/f/colour/width,...}
+% Nodes are named <prefix>a, ..., <prefix>Z (use `name prefix=m-` in the options).
+\tikzset{
+  wnode/.style={circle,draw=wcol,line width=1.2pt,fill=bg,text=wcol,font=\bfseries,
+                minimum size=6mm,inner sep=0pt},
+  fnode/.style={wnode,draw=fcol,text=fcol},
+  pair/.style={light,line width=0.8pt},
+}
+\newcommand{\market}[2][]{%
+  \begin{scope}[#1]
+    \foreach \n/\y in {a/1.6,b/0,c/-1.6} \node[wnode] (\n) at (0,\y) {\n};
+    \foreach \n/\y in {X/1.6,Y/0,Z/-1.6} \node[fnode] (\n) at (4.4,\y) {\n};
+    \begin{pgfonlayer}{background}
+      \foreach \w in {a,b,c} \foreach \f in {X,Y,Z} \draw[pair] (\w) -- (\f);
+      \foreach \w/\f/\c/\lw in {#2} \draw[\c,line width=\lw pt] (\w) -- (\f);
+    \end{pgfonlayer}
+  \end{scope}}
+
+% \tank{node}{- (left) or + (right)}{capacity}{load}{colour}{fill colour}
+\newcommand{\tank}[6]{%
+  \pgfmathsetmacro{\tfrac}{min(#4/#3,1)}%
+  \pgfmathsetmacro{\tfull}{#4>=#3 ? 1 : 0}%
+  \ifdim\tfull pt>0.5pt\def\tcol{#5}\else\def\tcol{#6}\fi
+  \begin{scope}[shift={($(#1)+(#2 0.7,0)$)}]
+    \fill[\tcol] (-0.12,-0.42) rectangle (0.12,{-0.42+0.84*\tfrac});
+    \draw[#5,line width=0.8pt] (-0.12,-0.42) rectangle (0.12,0.42);
+    \node[#5,font=\scriptsize,below=0pt] at (0,-0.42) {#3};
+  \end{scope}}
+
+% two overlapping ellipses ("two matroids on one ground set")
+% \lens{number of dots}{spacing}
+\newcommand{\lens}[2]{%
+  \pgfmathsetmacro{\lw}{(#1-1)*#2+0.8}%
+  \draw[wcol,line width=1pt] (0,0.15) ellipse ({\lw/2} and 0.38);
+  \draw[fcol,line width=1pt] (0,-0.15) ellipse ({\lw/2} and 0.38);
+  \foreach \i in {1,...,#1} \fill[ink] ({(\i-1)*#2-(#1-1)*#2/2},0) circle (0.05);}
+
+% polymatroid icon (the pentagon P(f))
+\newcommand{\pent}[1][hl]{%
+  \draw[#1,line width=1pt,fill=#1!25] (0,0)--(1.5,0)--(1.5,0.5)--(0.5,1.5)--(0,1.5)--cycle;}
+
+\newcommand{\hlbox}[1]{\tikz[baseline=(h.base)]\node[draw=hl,line width=1.2pt,rounded corners=2mm,inner sep=2pt](h){#1};}

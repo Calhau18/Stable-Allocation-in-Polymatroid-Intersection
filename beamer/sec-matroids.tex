@@ -1,0 +1,144 @@
+\section{1 \textperiodcentered{} Matroids \& polymatroids}
+
+% ====================================================== S03 · definition ===
+\begin{frame}{Matroids}
+  \vskip0.8em
+  A \textbf{matroid} is a pair $\M=(E,\I)$ with $E$ finite and $\I\subseteq 2^E$ such that
+  \begin{description}[(I3)]\setlength\itemsep{0.3em}
+    \item[\HL{(I1)}] $\emptyset\in\I$
+    \item[\HL{(I2)}] $I\subseteq J\in\I\ \Rightarrow\ I\in\I$
+    \item[\HL{(I3)}] $I,J\in\I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\I$
+  \end{description}
+  \vfill
+  \begin{columns}[b]
+    \begin{column}{0.6\textwidth}
+      \uncover<3->{%
+      \begin{tabular}{@{}l@{\quad}l@{}}
+        \muted{bases:}    & maximal independent sets\\[0.2em]
+        \muted{circuits:} & minimal dependent sets\\[0.2em]
+        \muted{rank:}     & $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.35\textwidth}\centering
+      \uncover<2->{%
+      \begin{tikzpicture}[scale=1.1]
+        \draw[hl,line width=1.4pt,rounded corners=4mm] (-0.375,-0.655) rectangle (1.375,0.895);
+        \draw[wcol,line width=1.4pt,rounded corners=3.5mm] (-1.225,-0.575) rectangle (1.325,0.075);
+        \foreach \p in {(-0.9,-0.25),(0,-0.25),(0.75,0.55)} \fill[ink] \p circle (0.07);
+        \fill[good] (1.0,-0.25) circle (0.09);
+        \node[wcol] at (-1.5,-0.25) {$I$};
+        \node[hl] at (1.65,0.12) {$J$};
+        \node[good,below] at (1.0,-0.65) {$e$};
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \vskip1em
+\end{frame}
+
+% ====================================================== S04 · why ===
+\begin{frame}{Why matroids?}
+  \vfill\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{3.1cm}@{}p{11.4cm}@{}}
+    \W{\bfseries\normalsize They generalize} &
+      linear independence \textperiodcentered{} forests \textperiodcentered{}
+      bipartite matchings \textperiodcentered{} capacity constraints\\[0.8em]
+    \uncover<2->{\F{\bfseries\normalsize Rich structure}} &
+    \uncover<2->{all bases have the same size; duality and minors; $I+e$ contains at most one circuit}\\
+    & \uncover<2->{rank is submodular: $r(A)+r(B)\ \ge\ r(A\cup B)+r(A\cap B)$}\\[0.8em]
+    \uncover<3->{\HL{\bfseries\normalsize Characterizations}} &
+    \uncover<3->{\muted{Greedy (Rado, Edmonds):} greedy is optimal for every weight $\iff$ matroid}\\
+    & \uncover<3->{\muted{Polytope (Edmonds):}\quad
+      \alt<4>{\hlbox{$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}}
+                {$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}}\\
+    & \uncover<3->{\muted{Intersection (Edmonds):}\quad
+      \alt<4>{\hlbox{$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}}
+                {$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}}
+  \end{tabular}
+  \vfill
+\end{frame}
+
+% ====================================================== S05 · matching ===
+\begin{frame}{Bipartite matching as matroid intersection}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}\centering
+      \begin{tikzpicture}[scale=0.85]
+        \only<3->{\fill[wfill,opacity=0.45] (-0.65,-2.3) rectangle (0.65,2.3);
+                     \fill[ffill,opacity=0.45] (3.75,-2.3) rectangle (5.05,2.3);}
+        \market{}
+        \only<4->{\begin{pgfonlayer}{background}
+          \foreach \w/\f in {a/Y,b/X,c/Z} \draw[good,line width=3pt] (\w)--(\f);
+        \end{pgfonlayer}}
+      \end{tikzpicture}\\[0.5em]
+      $E=W\times F$\\
+      {\footnotesize\muted{(edges of the complete bipartite graph)}}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \uncover<2->{%
+        \HL{\bfseries\large Partition matroid}\\[0.3em]
+        $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.3em]
+        $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$}\\[1.2em]
+      \uncover<3->{%
+        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k\equiv 1$}\\[0.3em]
+        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k\equiv 1$}}\\[1.2em]
+      \uncover<4->{%
+        {\large\textcolor{good}{matchings $\;=\;\I(\M_W)\cap\I(\M_F)$}}\\[0.6em]
+        {\small\muted{stable matching: a problem on this intersection}}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== S06 · examples ===
+\begin{frame}{Matroids are everywhere}
+  \centering\vfill
+  \begin{tikzpicture}
+    \useasboundingbox (-1.3,-2.8) rectangle (12.1,1.3);
+    % graphic
+    \only<1->{\begin{scope}[shift={(0,0)}]
+      \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
+      \foreach \i/\j in {4/0,0/2,1/3} \draw[light,line width=1pt] (p\i)--(p\j);
+      \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[good,line width=2.5pt] (p\i)--(p\j);
+      \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.08);
+      \node[align=center] at (0,-2.1) {edge sets\\without cycles};
+    \end{scope}}
+    % linear
+    \only<2->{\begin{scope}[shift={(2.9,-0.7)}]
+      \draw[-{Stealth},good,line width=2pt] (0,0)--(1.3,0.25);
+      \draw[-{Stealth},good,line width=2pt] (0,0)--(0.35,1.2);
+      \draw[-{Stealth},muted,line width=1.2pt,dashed] (0,0)--(1.65,1.45);
+      \node[align=center] at (0.8,-1.4) {linearly independent\\vectors};
+    \end{scope}}
+    % partition
+    \only<3->{\begin{scope}[shift={(6.6,0)},scale=0.42,transform shape]
+      \market{a/X/good/2,b/X/good/2,c/Z/good/2}
+    \end{scope}
+    \node[align=center] at (7.5,-2.1) {partition:\\$\le k_i$ per block};}
+    % uniform
+    \only<4->{\begin{scope}[shift={(10.6,0)}]
+      \foreach \x in {0,1,2} \foreach \y in {0,1} \fill[ink] (\x*0.6,\y*0.6) circle (0.09);
+      \foreach \p in {(0,0.6),(1.2,0.6),(0.6,0)} \draw[good,line width=1.5pt] \p circle (0.2);
+      \node[align=center] at (0.6,-2.1) {any $\le k$\\elements};
+    \end{scope}}
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ====================================================== S07 · Fleiner ===
+\begin{frame}{Fleiner: matroid kernels}
+  \centering
+  \begin{tikzpicture}[scale=1.6]
+    \lens{9}{0.45}
+    \node[wcol] at (0,0.75) {$\M_1\quad\succ_1$};
+    \node[fcol] at (0,-0.75) {$\M_2\quad\succ_2$};
+    \node at (-2.6,0) {\Large$E$};
+  \end{tikzpicture}
+  \vfill
+  \uncover<3->{Fleiner (2001): kernels always exist, and a matroid version of
+    deferred acceptance finds one}\\[0.8em]
+  \uncover<2->{%
+    $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
+    is dominated by some side $k$:\\[0.4em]
+    {\large\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \text{for all } f\in C_k(I,e)$}}\\[0.3em]
+    {\small\muted{$C_k(I,e)$: the unique circuit of $\M_k$ in $I+e$}}}
+  \vskip1em
+\end{frame}

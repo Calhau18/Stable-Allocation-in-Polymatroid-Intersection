@@ -18,3 +18,15 @@ Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# LaTeX build output
+beamer/*.aux
+beamer/*.fdb_latexmk
+beamer/*.fls
+beamer/*.log
+beamer/*.nav
+beamer/*.out
+beamer/*.snm
+beamer/*.toc
+beamer/*.vrb
+beamer/talk.pdf
