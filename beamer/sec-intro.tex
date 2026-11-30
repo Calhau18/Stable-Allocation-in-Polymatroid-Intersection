@@ -13,16 +13,9 @@
 % ====================================================== S01 · contribution ===
 \newcommand{\polypanel}{%
   \begin{panel}[boxrule=1.6pt,fontupper=\small]{hl}{Polymatroid intersection}
-    \begin{minipage}{0.25\linewidth}\centering
-      \tikz[scale=0.55]{\draw[wcol,line width=1pt,fill=wcol!25] (0,0)--(1,0)--(0,1)--cycle;
-        \draw[-{Stealth},muted,line width=1pt] (1.3,0.5)--(2.1,0.5);
-        \begin{scope}[shift={(2.4,0)},scale=0.7]\pent\end{scope}}
-    \end{minipage}\hfill
-    \begin{minipage}{0.72\linewidth}
-      Polymatroids: matroids for fractional amounts\\[0.3em]
-      \textbf{\HL{Iwata--Yokoi:}} stable allocations in polymatroid intersection,
-      generalizing both
-    \end{minipage}
+    \centering
+    \emph{Polymatroids}: Generalizes matroids for fractional amounts\\[0.3em]
+    \textbf{\HL{This work}}: stable allocations in polymatroid intersection
   \end{panel}}
 
 \begin{frame}{How to generalize stable matching?}
@@ -31,26 +24,16 @@
     \begin{column}{0.49\textwidth}
       \begin{panel}[equal height group=top,fontupper=\small]{wcol}{Matroid intersection}
         \centering
-        \begin{tikzpicture}[scale=0.3,transform shape]
-          \market{a/Y/good/1.6,b/X/good/1.6,c/Z/good/1.6}
-          \draw[-{Stealth},muted,line width=2pt] (5.6,0)--(7.6,0);
-          \begin{scope}[shift={(11,0)},scale=2]\lens{5}{0.6}\end{scope}
-        \end{tikzpicture}\\[0.1em]
-        {\muted{matchings $\to$ common independent sets}}\\
-        \textbf{\W{Fleiner 2001:}} matroid kernels
+        \textbf{\W{Fleiner 2001}}\\[0.5em]
+        Generalizes the two-sided constraint on element selection\\
       \end{panel}
     \end{column}
     \begin{column}{0.49\textwidth}
       \uncover<2->{%
       \begin{panel}[equal height group=top,fontupper=\small]{fcol}{Fractional allocations}
         \centering
-        \begin{tikzpicture}[scale=0.3,transform shape]
-          \market{a/X/ink/2.2,a/Y/ink/1.0,b/Y/ink/1.6,c/Z/ink/1.6}
-          \tank{a}{-}{2}{2}{wcol}{wfill}\tank{b}{-}{2}{1}{wcol}{wfill}\tank{c}{-}{1}{1}{wcol}{wfill}
-          \tank{X}{+}{2}{1.5}{fcol}{ffill}\tank{Y}{+}{2}{1.5}{fcol}{ffill}\tank{Z}{+}{2}{1}{fcol}{ffill}
-        \end{tikzpicture}\\[0.1em]
-        {\muted{0/1 choices $\to$ amounts on pairs}}\\
-        \textbf{\F{Ba\"iou--Balinski 2002:}} stable allocations
+        \textbf{\F{Ba\"iou--Balinski 2002}}\\[0.5em]
+        Generalizes from integer to fractional allocations\\
       \end{panel}}
     \end{column}
   \end{columns}
@@ -59,17 +42,13 @@
     \polypanel}}
   \only<4>{%
     \vskip0.6em\polypanel
-    \begin{panel}[boxrule=1.4pt]{ink}{Main result}
-      \begin{minipage}{0.25\linewidth}\centering
-        {\huge\HL{$O(n^3\gamma)$}}
-      \end{minipage}\hfill
-      \begin{minipage}{0.72\linewidth}
-        {\large\bfseries First strongly polynomial algorithm}\\[0.2em]
-        deferred acceptance $+$ augmenting paths\\[0.3em]
-        {\small\muted{Existence was already known (Eguchi--Fujishige--Tamura 2003),
-        but only via a pseudo-polynomial algorithm}}
-      \end{minipage}
-    \end{panel}}
+    \begin{thm}[Main result]
+      \centering
+      {\large\bfseries First strongly polynomial algorithm}\\[0.2em]
+      deferred acceptance $+$ augmenting paths\\[0.3em]
+      {\small\muted{Existence was already known (Eguchi--Fujishige--Tamura 2003),
+      but only via a pseudo-polynomial algorithm}}
+    \end{thm}}
 \end{frame}
 
 % ====================================================== S02 · roadmap ===

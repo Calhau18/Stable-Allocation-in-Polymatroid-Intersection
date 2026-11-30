@@ -30,3 +30,6 @@ beamer/*.snm
 beamer/*.toc
 beamer/*.vrb
 beamer/talk.pdf
+/talk.*
+*.synctex.gz
+*.synctex(busy)

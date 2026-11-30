@@ -153,3 +153,19 @@
   \node[fnode] (Y) at (2.4,-0.9) {Y};
   \xedges{a/X/#1,a/Y/#2}
   \tank{a}{-}{2}{#1+#2}{wcol}{wfill}}
+
+% ------------------------------------------- definition / theorem boxes ---
+% \begin{defn}[name] ... \end{defn}   purple (hl)
+% \begin{thm}[name], \begin{prop}[name], \begin{lem}[name]   orange (fcol)
+% \begin{exmp}[name]   blue (wcol)      \begin{remark}[name]   grey (muted)
+\tcbset{iybox/.style={enhanced,arc=2mm,boxrule=0.8pt,
+  colframe=#1,colback=#1!5,colbacktitle=#1,coltitle=bg,fonttitle=\bfseries\small,
+  left=2.5mm,right=2.5mm,top=1.2mm,bottom=1.2mm,toptitle=0.6mm,bottomtitle=0.6mm,
+  before skip=0.6em,after skip=0.6em}}
+\newcommand{\iyname}[2]{#1\if\relax\detokenize{#2}\relax\else\ \ (#2)\fi}
+\NewTColorBox{defn}{O{}}{iybox=hl,title={\iyname{Definition}{#1}}}
+\NewTColorBox{thm}{O{}}{iybox=fcol,title={\iyname{Theorem}{#1}}}
+\NewTColorBox{prop}{O{}}{iybox=fcol,title={\iyname{Proposition}{#1}}}
+\NewTColorBox{lem}{O{}}{iybox=fcol,title={\iyname{Lemma}{#1}}}
+\NewTColorBox{exmp}{O{}}{iybox=wcol,title={\iyname{Example}{#1}}}
+\NewTColorBox{remark}{O{}}{iybox=muted,title={\iyname{Remark}{#1}}}

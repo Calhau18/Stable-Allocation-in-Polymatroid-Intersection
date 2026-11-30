@@ -14,16 +14,21 @@
     \end{column}
     \begin{column}{0.56\textwidth}
       $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$\\[1em]
-      \uncover<2->{$A=\{aX,aY,bX,bY\}$:\quad \textcolor{good}{$r_W(A)=2$}}\\[1.5em]
+      \uncover<2->{%
+      \begin{exmp}
+        $A=\{aX,aY,bX,bY\}$:\quad \textcolor{good}{$r_W(A)=2$}
+      \end{exmp}}
       \uncover<3->{\HL{\bfseries submodular:}\quad
-        $r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}\\[1.5em]
+        $r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
       \uncover<4->{%
-        \HL{\bfseries\large Polymatroid $(E,\rho)$}, $\rho:2^E\to\mathbb R$\\[0.4em]
-        \begin{tabular}{@{}l@{\qquad}l@{}}
+      \begin{defn}[Polymatroid]
+        $(E,\rho)$ with $\rho:2^E\to\mathbb R$ such that\\[0.2em]
+        \small\begin{tabular}{@{}l@{\qquad}l@{}}
           $\rho(\emptyset)=0$ & \muted{normalized}\\
           $A\subseteq B\ \Rightarrow\ \rho(A)\le\rho(B)$ & \muted{monotone}\\
           $\rho(A)+\rho(B)\ \ge\ \rho(A\cup B)+\rho(A\cap B)$ & \muted{submodular}
-        \end{tabular}}\\[1em]
+        \end{tabular}
+      \end{defn}}
       \uncover<5->{\small matroid rank: integer values, $\rho(\{e\})\le 1$.\quad polymatroid: any real values.}
     \end{column}
   \end{columns}
@@ -49,7 +54,10 @@
       \uncover<2->{$x\in\mathbb R^E_{\ge 0}$: an amount on every pair}\\[1em]
       \uncover<3->{\W{$\rho_W(A)$} = the most the workers can put on $A$}\\[0.5em]
       \alt<3>{\HL{$\rho_W(\{aX,aY,aZ\})=2$}}{\uncover<4->{\HL{$\rho_W(\{aX,bX\})=4$}}}\\[1.5em]
-      \uncover<5->{\HL{$P(\rho)=\{\,x\ge 0 : x(A)\le\rho(A)\ \ \forall A\subseteq E\,\}$}}
+      \uncover<5->{%
+      \begin{defn}[Independence polytope]
+        \small$P(\rho)=\{x\ge 0 : x(A)\le\rho(A)\ \forall A\subseteq E\}$
+      \end{defn}}
     \end{column}
   \end{columns}
 \end{frame}

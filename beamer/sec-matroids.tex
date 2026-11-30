@@ -2,22 +2,25 @@
 
 % ====================================================== S03 · definition ===
 \begin{frame}{Matroids}
-  \vskip0.8em
+  \begin{defn}[Matroid]
   A \textbf{matroid} is a pair $\M=(E,\I)$ with $E$ finite and $\I\subseteq 2^E$ such that
-  \begin{description}[(I3)]\setlength\itemsep{0.3em}
+  \begin{description}[(I3)]\setlength\itemsep{0.2em}
     \item[\HL{(I1)}] $\emptyset\in\I$
     \item[\HL{(I2)}] $I\subseteq J\in\I\ \Rightarrow\ I\in\I$
     \item[\HL{(I3)}] $I,J\in\I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\I$
   \end{description}
+  \end{defn}
   \vfill
   \begin{columns}[b]
     \begin{column}{0.6\textwidth}
       \uncover<3->{%
+      \begin{defn}
       \begin{tabular}{@{}l@{\quad}l@{}}
         \muted{bases:}    & maximal independent sets\\[0.2em]
         \muted{circuits:} & minimal dependent sets\\[0.2em]
         \muted{rank:}     & $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$
-      \end{tabular}}
+      \end{tabular}
+      \end{defn}}
     \end{column}
     \begin{column}{0.35\textwidth}\centering
       \uncover<2->{%
@@ -32,7 +35,7 @@
       \end{tikzpicture}}
     \end{column}
   \end{columns}
-  \vskip1em
+  \vskip0.5em
 \end{frame}
 
 % ====================================================== S04 · why ===
@@ -45,16 +48,21 @@
       bipartite matchings \textperiodcentered{} capacity constraints\\[0.8em]
     \uncover<2->{\F{\bfseries\normalsize Rich structure}} &
     \uncover<2->{all bases have the same size; duality and minors; $I+e$ contains at most one circuit}\\
-    & \uncover<2->{rank is submodular: $r(A)+r(B)\ \ge\ r(A\cup B)+r(A\cap B)$}\\[0.8em]
-    \uncover<3->{\HL{\bfseries\normalsize Characterizations}} &
-    \uncover<3->{\muted{Greedy (Rado, Edmonds):} greedy is optimal for every weight $\iff$ matroid}\\
-    & \uncover<3->{\muted{Polytope (Edmonds):}\quad
-      \alt<4>{\hlbox{$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}}
-                {$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}}\\
-    & \uncover<3->{\muted{Intersection (Edmonds):}\quad
-      \alt<4>{\hlbox{$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}}
-                {$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}}
+    & \uncover<2->{rank is submodular: $r(A)+r(B)\ \ge\ r(A\cup B)+r(A\cap B)$}
   \end{tabular}
+  \uncover<3->{%
+  \begin{thm}[Rado; Edmonds]
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l@{\quad}l@{}}
+      \muted{Greedy:} & greedy is optimal for every weight $\iff$ $\I$ is a matroid\\
+      \muted{Polytope:} &
+        \alt<4>{\hlbox{$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}}
+               {$\mathrm{conv}\{\chi_I : I\in\I\}=\{x\ge 0 : x(A)\le r(A)\ \forall A\subseteq E\}$}\\
+      \muted{Intersection:} &
+        \alt<4>{\hlbox{$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}}
+               {$\max_{I\in\I_1\cap\I_2}|I|=\min_{A\subseteq E} r_1(A)+r_2(E\setminus A)$}
+    \end{tabular}
+  \end{thm}}
   \vfill
 \end{frame}
 
@@ -75,15 +83,18 @@
     \end{column}
     \begin{column}{0.58\textwidth}
       \uncover<2->{%
-        \HL{\bfseries\large Partition matroid}\\[0.3em]
-        $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.3em]
-        $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$}\\[1.2em]
+      \begin{defn}[Partition matroid]
+        $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.2em]
+        $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$
+      \end{defn}}
       \uncover<3->{%
-        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k\equiv 1$}\\[0.3em]
-        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k\equiv 1$}}\\[1.2em]
+        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k\equiv 1$}\\[0.2em]
+        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k\equiv 1$}}
       \uncover<4->{%
-        {\large\textcolor{good}{matchings $\;=\;\I(\M_W)\cap\I(\M_F)$}}\\[0.6em]
-        {\small\muted{stable matching: a problem on this intersection}}}
+      \begin{prop}
+        matchings $\;=\;\I(\M_W)\cap\I(\M_F)$
+      \end{prop}
+      {\small\muted{stable matching: a problem on this intersection}}}
     \end{column}
   \end{columns}
 \end{frame}
@@ -126,19 +137,23 @@
 % ====================================================== S07 · Fleiner ===
 \begin{frame}{Fleiner: matroid kernels}
   \centering
-  \begin{tikzpicture}[scale=1.6]
+  \begin{tikzpicture}[scale=1.25]
     \lens{9}{0.45}
     \node[wcol] at (0,0.75) {$\M_1\quad\succ_1$};
     \node[fcol] at (0,-0.75) {$\M_2\quad\succ_2$};
     \node at (-2.6,0) {\Large$E$};
   \end{tikzpicture}
-  \vfill
-  \uncover<3->{Fleiner (2001): kernels always exist, and a matroid version of
-    deferred acceptance finds one}\\[0.8em]
+  \vskip-0.5em
   \uncover<2->{%
+  \begin{defn}[Fleiner]
     $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
-    is dominated by some side $k$:\\[0.4em]
-    {\large\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \text{for all } f\in C_k(I,e)$}}\\[0.3em]
-    {\small\muted{$C_k(I,e)$: the unique circuit of $\M_k$ in $I+e$}}}
+    is dominated by some side $k$:\\[0.2em]
+    \centerline{\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \text{for all } f\in C_k(I,e)$}}
+    {\small\muted{$C_k(I,e)$: the unique circuit of $\M_k$ in $I+e$}}
+  \end{defn}}
+  \uncover<3->{%
+  \begin{thm}[Fleiner 2001]
+    A kernel always exists, and a matroid version of deferred acceptance finds one.
+  \end{thm}}
   \vskip1em
 \end{frame}

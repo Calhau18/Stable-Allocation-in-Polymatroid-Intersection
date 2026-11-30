@@ -4,12 +4,14 @@
 \begin{frame}{Deferred acceptance, in polymatroid language}
   Proposing side $H$: polymatroid $h$, order $\succ_H$. \quad Other side $F$: polymatroid $f$, order $\succ_F$.\\[0.8em]
   \uncover<2->{%
+  \begin{defn}[pointers]
   \begin{tabular}{@{}l@{\quad}l@{}}
     \F{\bfseries $F$ rejects:} & $\mathrm{next}_f(x,u)=\min_{\succ_F}\{v : \bar c_f(x,u,v)>0\}$\\
-    & {\small\muted{the worst element $F$ can lower to make room for $u$ ($=u$ if none is worse than $u$)}}\\[0.6em]
+    & {\footnotesize\muted{the worst element $F$ can lower to make room for $u$ (or $u$ itself)}}\\[0.4em]
     \W{\bfseries $H$ re-proposes:} & $\mathrm{next}_h(D,x,v)=\max_{\succ_H}\{u\in D\setminus\{v\} : \bar c_h(x,u,v)>0\}$\\
-    & {\small\muted{the best element $H$ can raise in exchange for $v$}}
-  \end{tabular}}\\[1em]
+    & {\footnotesize\muted{the best element $H$ can raise in exchange for $v$}}
+  \end{tabular}
+  \end{defn}}
   \uncover<3->{%
   Maintain $x\in P(h)\cap P(f)$ and disjoint $D,R\subseteq E$ \muted{(active / rejected)}.
   Elements $e^*$ enter $D$ in $\succ_H$ order; while $e^*\in D\setminus\mathrm{sat}_h(x)$, build
@@ -91,30 +93,33 @@
 \begin{frame}{Why it is strongly polynomial}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \F{\bfseries Unit-step DA}\\[0.3em]
-      {\footnotesize Eguchi--Fujishige--Tamura 2003: a generalized Gale--Shapley algorithm.
+      \begin{remark}[unit-step DA]
+      {\scriptsize Eguchi--Fujishige--Tamura 2003: a generalized Gale--Shapley algorithm.
       Finds a stable allocation, but there are instances needing a number of iterations
       proportional to the capacities: pseudo-polynomial.}
+      \end{remark}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \uncover<2->{\textcolor{good}{\bfseries Iwata--Yokoi}\\[0.3em]
-      {\footnotesize After each Augment / Cycle, by its capacity, one of:
+      \uncover<2->{%
+      \begin{lem}[Iwata--Yokoi]
+      {\scriptsize After each Augment / Cycle, by its capacity, one of:
       \begin{itemize}\setlength\itemsep{0pt}
         \item $e^*$ becomes $h$-saturated \muted{($\le|E|$ times)}
         \item $u_{k-1}$ becomes $f$-saturated \muted{($\le|E|$: $\mathrm{sat}_f$ only grows)}
         \item a pointer moves: $\mathrm{next}_h$ goes down in $\succ_H$, or $\mathrm{next}_f$ goes up in $\succ_F$
           \muted{($\le|E|$ moves per element)}
-      \end{itemize}}}
+      \end{itemize}}
+      \end{lem}}
     \end{column}
   \end{columns}
-  \vfill
+  \vskip-0.4em
   \uncover<3->{%
-  \begin{panel}[boxrule=1.4pt]{hl}{Result}
-    \begin{minipage}{0.25\linewidth}\centering{\huge\HL{$O(n^3\gamma)$}}\end{minipage}\hfill
-    \begin{minipage}{0.72\linewidth}\footnotesize
+  \begin{thm}[Iwata--Yokoi]
+    \begin{minipage}{0.25\linewidth}\centering{\LARGE\F{$O(n^3\gamma)$}}\end{minipage}\hfill
+    \begin{minipage}{0.72\linewidth}\scriptsize
       $\le 2(|E|+|E|^2)$ Augment/Cycle calls and $\le|E|$ Self-loops, each $O(|E|\gamma)$.\\
       $n=|E|$, $\gamma$ = time for saturation \& exchange capacities.\\
       \muted{Same bound as the best known algorithm for polymatroid intersection itself (Fujishige--Zhang).}
     \end{minipage}
-  \end{panel}}
+  \end{thm}}
 \end{frame}

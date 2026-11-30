@@ -53,9 +53,10 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Saturation and dependence, for any polymatroid}
+\begin{frame}{Saturation and dependence in general}
   \vfill
-  \renewcommand{\arraystretch}{1.6}
+  \begin{defn}[saturation, dependence; $x\in P(\rho)$]
+  \renewcommand{\arraystretch}{1.35}
   \begin{tabular}{@{}l@{\qquad}l@{}}
     \muted{saturation capacity} & $\hat c_\rho(x,u)=\max\{\alpha : x+\alpha\chi_u\in P(\rho)\}$\\
     & $\mathrm{sat}_\rho(x)=\{u : \hat c_\rho(x,u)=0\}$\\[0.6em]
@@ -63,11 +64,13 @@
     & $\mathrm{dep}_\rho(x,u)=\{v : \bar c_\rho(x,u,v)>0\}\quad (u\in\mathrm{sat}_\rho(x))$\\
     & \muted{$=$ the smallest tight set containing $u$}
   \end{tabular}
-  \vfill
-  {\small\muted{Given a rank oracle, both are computable in strongly polynomial time via submodular
+  \end{defn}
+  \begin{remark}
+  {\small Given a rank oracle, both are computable in strongly polynomial time via submodular
   function minimization (most concrete polymatroids allow direct procedures).
-  $\gamma$ := time to compute them.}}
-  \vskip1em
+  $\gamma$ := time to compute them.}
+  \end{remark}
+  \vfill
 \end{frame}
 
 % ====================================================== S14 · in the market ===
@@ -93,11 +96,12 @@
 
 % ====================================================== S15 · stability ===
 \begin{frame}{Stable allocations}
-  $x\in P(\rho_1)\cap P(\rho_2)$ is \HL{\bfseries stable} if every $e\in E$ is blocked by some side $k$:\\[0.3em]
-  \centerline{\large\HL{$e\in\mathrm{sat}_k(x)\quad\text{and}\quad e'\succeq_k e\ \ \text{for all } e'\in\mathrm{dep}_k(x,e)$}}
-  \vskip0.2em
-  {\small\muted{$\succ_k$: a total order on $E$, consistent with each agent's preferences on side $k$}}
-  \vskip0.4em
+  \begin{defn}[Stable allocation]
+  $x\in P(\rho_1)\cap P(\rho_2)$ is \textbf{stable} if every $e\in E$ is blocked by some side $k$:\\[0.1em]
+  \centerline{\HL{$e\in\mathrm{sat}_k(x)\quad\text{and}\quad e'\succeq_k e\ \ \text{for all } e'\in\mathrm{dep}_k(x,e)$}}
+  {\footnotesize\muted{$\succ_k$: a total order on $E$, consistent with each agent's preferences on side $k$}}
+  \end{defn}
+  \vskip-0.4em
   \uncover<2->{%
   \begin{columns}[c]
     \begin{column}{0.6\textwidth}\centering
