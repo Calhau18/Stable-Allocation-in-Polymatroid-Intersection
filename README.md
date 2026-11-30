@@ -3,10 +3,12 @@
 - `common.py` — palette (light theme), header helper, and the `Market` running example
   (workers a,b,c / firms X,Y,Z, capacity "tanks", amounts as edge thickness).
 - `slides.py` — one Scene per slide group; `self.next_slide()` marks a key press.
+  Animations are disabled (`Static` in `common.py`): every step is a still frame, so the
+  live deck matches the PDF exactly. Remove `Static` from the base classes to get animations back.
 - `scenes.txt` — presentation order.
 
 ## Render & present
-    ./render.sh          # all scenes, 1080p (parallel; logs in logs/)
+    ./render.sh          # all scenes, 720p (parallel; logs in logs/); --quality=h for 1080p
     ./render.sh -ql      # fast low-quality preview
     ./render.sh -ql S19_Run   # just one scene
     ./present.sh         # → next, ← previous, space pause, r replay, f fullscreen, q quit

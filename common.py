@@ -49,9 +49,25 @@ def cross(size=0.3, color=BAD):
 
 
 # ---------------------------------------------------------- base classes ---
-class Base(Slide):
+class Static:
+    """No animations: every play() jumps to its end state in a single frame,
+    and waits are one frame. Each slide is then a still image, so the live
+    deck matches the PDF exactly and renders are fast."""
+
+    wait_time_between_slides = 0.0
+
+    def play(self, *args, **kwargs):
+        kwargs["run_time"] = 1 / config.frame_rate
+        super().play(*args, **kwargs)
+        super().play(Wait(run_time=1 / config.frame_rate))  # one frame of the end state
+
+    def wait(self, *args, **kwargs):
+        kwargs.pop("duration", None)
+        super().wait(1 / config.frame_rate, **kwargs)
+
+
+class Base(Static, Slide):
     section = ""
-    wait_time_between_slides = 0.1
 
     def header(self, text):
         t = T(text, 40, weight=BOLD)
@@ -71,16 +87,11 @@ class Base(Slide):
         return h
 
     def end(self, *keep, run_time=0.6):
-        """End the scene: one key press fades everything out and moves on."""
-        self.next_slide(auto_next=True)
-        mobs = [m for m in self.mobjects if m not in keep]
-        if mobs:
-            self.play(*[FadeOut(m) for m in mobs], run_time=run_time)
+        """End of scene: nothing to do (no fade-out slide; next scene starts fresh)."""
 
 
-class Base3D(ThreeDSlide):
+class Base3D(Static, ThreeDSlide):
     section = ""
-    wait_time_between_slides = 0.1
 
 
 # ------------------------------------------------------------ the market ---
@@ -205,7 +216,7 @@ class Market(VGroup):
             ld = min(self.load(nm), cap)
             frac = ld / cap if cap else 0
             full = frac > 1 - 1e-6
-            rect = Rectangle(height=max(h * frac, 1e-3), width=w,
+            rect = Rectangle(height=max(outline.height * frac, 1e-3), width=outline.width,
                              stroke_width=0).set_fill(c if full else fillc, 0.85 if full else 1)
             rect.align_to(outline, DOWN).set_x(outline.get_x())
             if frac <= 1e-6:

@@ -50,8 +50,8 @@ with tempfile.TemporaryDirectory() as tmp:
         kept = []
         for i, slide in enumerate(cfg["slides"]):
             png = Path(tmp) / f"{scene}_{i:03d}.png"
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.05",
-                            "-i", slide["file"], "-frames:v", "1", "-update", "1", str(png)],
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y",
+                            "-i", slide["file"], "-update", "1", str(png)],  # keeps the last frame,
                            check=True)
             img = Image.open(png).convert("RGB")
             # skip frames that are (almost) only background, i.e. after a fade-out

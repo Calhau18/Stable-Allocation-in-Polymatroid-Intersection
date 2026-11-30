@@ -45,59 +45,100 @@ class S00_Title(Base):
         bar = Line(LEFT * 1.4, RIGHT * 1.4, color=HL, stroke_width=6).next_to(title, DOWN, buff=0.35)
         auth = T("Satoru Iwata  ·  Yu Yokoi", 32).next_to(bar, DOWN, buff=0.4)
         venue = T("SODA 2016  ·  Mathematics of Operations Research", 22, MUTED).next_to(auth, DOWN, buff=0.2)
-
-        mk = Market(width=2.0, height=1.4, r=0.17).move_to(LEFT * 2.4 + DOWN * 2.3)
-        mt = mk.mark([("a", "X"), ("b", "Z"), ("c", "Y")], GOOD, 5)
-        arr = Arrow(LEFT * 0.7, RIGHT * 0.7, color=MUTED, stroke_width=4).move_to(DOWN * 2.3)
-        pe = pent_icon(1.0).move_to(RIGHT * 2.4 + DOWN * 2.3)
+        VGroup(title, bar, auth, venue).move_to(ORIGIN)
 
         self.play(Write(title), run_time=1.5)
         self.play(GrowFromCenter(bar), FadeIn(auth, shift=UP * 0.2), FadeIn(venue, shift=UP * 0.2))
-        self.play(FadeIn(mk), Create(mt), GrowArrow(arr), DrawBorderThenFill(pe))
         self.end()
+
+
+def panel(title, color, w, content, stroke=3, top=None, x=0):
+    """Rounded panel sized to its content, with a bold title in the top-left corner."""
+    ttl = T(title, 26, color, weight=BOLD)
+    h = ttl.height + content.height + 0.75
+    box = RoundedRectangle(corner_radius=0.2, width=w, height=h, color=color,
+                           stroke_width=stroke).set_fill(BG, 1)
+    ttl.move_to(box.get_corner(UL) + DR * 0.25, aligned_edge=UL)
+    content.next_to(ttl, DOWN, buff=0.2).set_x(box.get_x())
+    g = VGroup(box, ttl, content)
+    if top is not None:
+        g.shift(np.array([x, top, 0]) - np.array([box.get_x(), box.get_top()[1], 0]))
+    return g
+
+
+def to_top(g, top):
+    return g.animate.shift(UP * (top - g[0].get_top()[1]))
 
 
 class S01_Contribution(Base):
     section = "The big picture"
 
     def construct(self):
-        h = self.show_header("What the paper does")
-        sm = card("Stable matching", "Gale–Shapley 1962", w=3.6).move_to(DOWN * 2.6)
-        mk = card("Matroid kernels", "Fleiner 2001", WCOL, w=3.6).move_to(LEFT * 3.4 + DOWN * 0.55)
-        ba = card("Stable allocations", "Baïou–Balinski 2002", FCOL, w=3.6).move_to(RIGHT * 3.4 + DOWN * 0.55)
-        iy = card("Stable allocations in polymatroid intersection", "Iwata–Yokoi 2016",
-                  HL, w=8.4, h=1.3, size=26, stroke=5).move_to(UP * 1.55)
+        h = self.show_header("How to generalize stable matching?")
+        TOP = 2.5
 
-        a1 = Arrow(sm.get_left() + UP * 0.2, mk.get_bottom(), color=WCOL, stroke_width=5)
-        a2 = Arrow(sm.get_right() + UP * 0.2, ba.get_bottom(), color=FCOL, stroke_width=5)
-        l1 = T("sets → matroids", 22, WCOL).next_to(a1.get_center(), LEFT, buff=0.35)
-        l2 = T("0/1 → real amounts", 22, FCOL).next_to(a2.get_center(), RIGHT, buff=0.35)
-        a3 = Arrow(mk.get_top(), iy.get_bottom() + LEFT * 1.5, color=HL, stroke_width=5)
-        a4 = Arrow(ba.get_top(), iy.get_bottom() + RIGHT * 1.5, color=HL, stroke_width=5)
+        # 1 · matchings -> matroid intersection (Fleiner)
+        m1 = Market(r=0.3).scale(0.34)
+        m1.under_nodes(m1.mark([("a", "Y"), ("b", "X"), ("c", "Z")], GOOD, 5))
+        icons1 = VGroup(m1, Arrow(LEFT * 0.45, RIGHT * 0.45, color=MUTED, stroke_width=4),
+                        lens_icon(5, 0.3).scale(0.75)).arrange(RIGHT, buff=0.3)
+        c1 = VGroup(icons1,
+                    T("matchings  →  common independent sets", 20, MUTED),
+                    VGroup(T("Fleiner 2001:", 22, WCOL, weight=BOLD),
+                           T("matroid kernels", 22)).arrange(RIGHT, buff=0.15),
+                    ).arrange(DOWN, buff=0.18)
+        p1 = panel("Matroid intersection", WCOL, 6.7, c1, top=TOP, x=-3.5)
 
-        self.play(FadeIn(sm, shift=UP * 0.3))
+        # 2 · fractional allocations (Baïou–Balinski)
+        m2 = Market(r=0.3, caps={"a": 2, "b": 2, "c": 1, "X": 2, "Y": 2, "Z": 2},
+                    tanks=True, dynamic=True)
+        m2.set_now({("a", "X"): 1.5, ("a", "Y"): 0.5, ("b", "Y"): 1, ("c", "Z"): 1})
+        m2.scale(0.34)
+        c2 = VGroup(m2,
+                    T("0/1 choices  →  amounts on pairs", 20, MUTED),
+                    VGroup(T("Baïou–Balinski 2002:", 22, FCOL, weight=BOLD),
+                           T("stable allocations", 22)).arrange(RIGHT, buff=0.15),
+                    ).arrange(DOWN, buff=0.18)
+        p2 = panel("Fractional allocations", FCOL, 6.7, c2, top=TOP, x=3.5)
+        p1[0].stretch_to_fit_height(max(p1[0].height, p2[0].height), about_edge=UP)
+        p2[0].stretch_to_fit_height(p1[0].height, about_edge=UP)
+
+        # 3 · polymatroids (Iwata–Yokoi)
+        tri = Polygon(ORIGIN, RIGHT, UP, color=WCOL, stroke_width=3).set_fill(WCOL, 0.25).scale(0.9)
+        icons3 = VGroup(tri, Arrow(LEFT * 0.45, RIGHT * 0.45, color=MUTED, stroke_width=4),
+                        pent_icon(0.6)).arrange(RIGHT, buff=0.3)
+        txt3 = VGroup(T("Polymatroids: matroids for fractional amounts", 24),
+                      VGroup(T("Iwata–Yokoi:", 22, HL, weight=BOLD),
+                             T("stable allocations in polymatroid intersection,", 22)).arrange(RIGHT, buff=0.15),
+                      T("generalizing both", 22),
+                      ).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        c3 = VGroup(icons3, txt3).arrange(RIGHT, buff=0.7)
+        p3 = panel("Polymatroid intersection", HL, 13.7, c3, stroke=5, top=p1[0].get_bottom()[1] - 0.45)
+        a1 = Arrow(p1.get_bottom(), p3.get_top() + LEFT * 3.5, buff=0.05, color=HL, stroke_width=5)
+        a2 = Arrow(p2.get_bottom(), p3.get_top() + RIGHT * 3.5, buff=0.05, color=HL, stroke_width=5)
+
+        self.play(FadeIn(p1, shift=RIGHT * 0.3))
         self.next_slide()
-        self.play(GrowArrow(a1), FadeIn(l1), FadeIn(mk, shift=UP * 0.3))
+        self.play(FadeIn(p2, shift=LEFT * 0.3))
         self.next_slide()
-        self.play(GrowArrow(a2), FadeIn(l2), FadeIn(ba, shift=UP * 0.3))
-        self.next_slide()
-        self.play(GrowArrow(a3), GrowArrow(a4), FadeIn(iy, scale=0.9))
-        self.play(Circumscribe(iy, color=HL, time_width=0.6))
+        self.play(GrowArrow(a1), GrowArrow(a2), FadeIn(p3, shift=UP * 0.3))
         self.next_slide()
 
-        diagram = VGroup(sm, mk, ba, iy, a1, a2, a3, a4, l1, l2)
-        self.play(diagram.animate.scale(0.62).to_edge(LEFT, buff=0.4).shift(DOWN * 0.3))
-        res = VGroup(
-            T("Main result", 30, HL, weight=BOLD),
-            T("first strongly polynomial algorithm", 26),
-            M(r"O(n^3\gamma)", 44, HL),
-            T("deferred acceptance  +  augmenting paths", 24),
-        ).arrange(DOWN, buff=0.3).move_to(RIGHT * 3.6 + UP * 0.4)
-        note = T("existence was known (Eguchi–Fujishige–Tamura 2003),\nbut only via a pseudo-polynomial algorithm",
-                 18, MUTED, line_spacing=1.2).next_to(res, DOWN, buff=0.5)
-        for m in res:
-            self.play(FadeIn(m, shift=LEFT * 0.2), run_time=0.6)
-        self.play(FadeIn(note))
+        # 4 · main result
+        big = M(r"O(n^3\gamma)", 54, HL)
+        txt4 = VGroup(T("First strongly polynomial algorithm", 28, weight=BOLD),
+                      T("deferred acceptance  +  augmenting paths", 22),
+                      T("Existence was already known (Eguchi–Fujishige–Tamura 2003),\n"
+                        "but only via a pseudo-polynomial algorithm", 19, MUTED, line_spacing=1.1),
+                      ).arrange(DOWN, buff=0.14, aligned_edge=LEFT)
+        c4 = VGroup(big, txt4).arrange(RIGHT, buff=0.9)
+        p4 = panel("Main result", INK, 13.7, c4, stroke=4, top=TOP - p3[0].height - 0.35)
+
+        self.play(p1.animate.shift(LEFT * 8), p2.animate.shift(RIGHT * 8),
+                  FadeOut(a1), FadeOut(a2), to_top(p3, TOP),
+                  run_time=1.2)
+        self.remove(p1, p2)
+        self.play(FadeIn(p4, shift=UP * 0.3))
         self.end()
 
 
@@ -129,137 +170,135 @@ class S02_Roadmap(Base):
 
 
 # ================================================ MATROIDS & POLYMATROIDS ===
-class S03_Market(Base):
+class S03_MatroidDef(Base):
     section = "1 · Matroids & polymatroids"
 
     def construct(self):
-        h = self.show_header("Running example: a job market")
-        mk = Market().shift(DOWN * 0.3)
-        wl = T("workers", 24, WCOL).next_to(mk.node["a"], UP, buff=0.3)
-        fl = T("firms", 24, FCOL).next_to(mk.node["X"], UP, buff=0.3)
-        self.play(LaggedStart(*[GrowFromCenter(n) for n in mk.nodes], lag_ratio=0.1), FadeIn(wl), FadeIn(fl))
+        h = self.show_header("Matroids")
+        intro = VGroup(T("A matroid is a pair", 26), M(r"M=(E,\mathcal I)", 34),
+                       T("with E finite and", 26), M(r"\mathcal I\subseteq 2^E", 34),
+                       T("such that", 26)).arrange(RIGHT, buff=0.18)
+        ax = VGroup(
+            VGroup(T("(I1)", 24, HL, weight=BOLD), M(r"\emptyset\in\mathcal I", 34)),
+            VGroup(T("(I2)", 24, HL, weight=BOLD), M(r"I\subseteq J\in\mathcal I\ \Rightarrow\ I\in\mathcal I", 34)),
+            VGroup(T("(I3)", 24, HL, weight=BOLD),
+                   M(r"I,J\in\mathcal I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\mathcal I", 34)),
+        )
+        for r in ax:
+            r.arrange(RIGHT, buff=0.35)
+        ax.arrange(DOWN, buff=0.3, aligned_edge=LEFT)
+        defn = VGroup(intro, ax).arrange(DOWN, buff=0.4, aligned_edge=LEFT).to_corner(UL, buff=0.6).shift(DOWN * 1.0)
+        self.play(FadeIn(defn))
+        self.next_slide()
+
+        # exchange picture
+        pts = {k: np.array(p) for k, p in
+               {"p1": (-0.9, -0.25, 0), "p2": (0.0, -0.25, 0), "p3": (0.75, 0.55, 0), "p4": (1.0, -0.25, 0)}.items()}
+        dots = VGroup(*[Dot(p, radius=0.1, color=INK) for p in pts.values()])
+        Jb = RoundedRectangle(corner_radius=0.35, width=1.75, height=1.55, color=HL, stroke_width=4).move_to([0.5, 0.12, 0])
+        Ib = RoundedRectangle(corner_radius=0.3, width=1.55, height=0.65, color=WCOL, stroke_width=4).move_to([-0.45, -0.25, 0])
+        Ib2 = RoundedRectangle(corner_radius=0.3, width=2.55, height=0.65, color=WCOL, stroke_width=4).move_to([0.05, -0.25, 0])
+        lI = M("I", 34, WCOL).next_to(Ib, LEFT, buff=0.15)
+        lJ = M("J", 34, HL).next_to(Jb, RIGHT, buff=0.15)
+        pic = VGroup(Jb, Ib, dots, lI, lJ)
+        shift = np.array([3.4, -1.6, 0]) - pic.get_center()
+        for m in (pic, Ib2):
+            m.shift(shift)
+        el = M("e", 32, GOOD).next_to(Jb, DOWN, buff=0.12).set_x(dots[3].get_x())
+        self.play(Create(Jb), Create(Ib), FadeIn(dots), FadeIn(lI), FadeIn(lJ))
+        self.play(dots[3].animate.set_color(GOOD).scale(1.4), FadeIn(el))
+        self.play(Transform(Ib, Ib2), lI.animate.next_to(Ib2, LEFT, buff=0.15))
+        self.next_slide()
+
+        terms = VGroup(
+            VGroup(T("bases:", 24, MUTED), T("maximal independent sets", 24)),
+            VGroup(T("circuits:", 24, MUTED), T("minimal dependent sets", 24)),
+            VGroup(T("rank:", 24, MUTED), M(r"r(A)=\max\{|I| : I\subseteq A,\ I\in\mathcal I\}", 32)),
+        )
+        for r in terms:
+            r.arrange(RIGHT, buff=0.2)
+        terms.arrange(DOWN, buff=0.25, aligned_edge=LEFT).to_corner(DL, buff=0.6)
+        self.play(LaggedStart(*[FadeIn(t, shift=RIGHT * 0.2) for t in terms], lag_ratio=0.3))
+        self.end()
+
+
+class S04_WhyMatroids(Base):
+    section = "1 · Matroids & polymatroids"
+
+    def construct(self):
+        h = self.show_header("Why matroids?")
+
+        def row(title, color, items):
+            lab = T(title, 26, color, weight=BOLD)
+            body = VGroup(*items).arrange(DOWN, buff=0.2, aligned_edge=LEFT)
+            if body.width > 9.3:
+                body.scale_to_fit_width(9.3)
+            lab.move_to([-6.6, 0, 0], aligned_edge=LEFT)
+            body.move_to([-2.85, 0, 0], aligned_edge=LEFT)
+            lab.align_to(body, UP)
+            return VGroup(lab, body)
+
+        r1 = row("They generalize", WCOL, [
+            T("linear independence  ·  forests  ·  bipartite matchings  ·  capacity constraints", 22)])
+        r2 = row("Rich structure", FCOL, [
+            T("all bases have the same size;  duality and minors;  I + e has at most one circuit", 22),
+            VGroup(T("rank is submodular:", 24),
+                   M(r"r(A)+r(B)\ \ge\ r(A\cup B)+r(A\cap B)", 32)).arrange(RIGHT, buff=0.2)])
+        r3 = row("Characterizations", HL, [
+            VGroup(T("Greedy (Rado, Edmonds):", 24, MUTED),
+                   T("greedy is optimal for every weight  ⟺  matroid", 24)).arrange(RIGHT, buff=0.2),
+            VGroup(T("Polytope (Edmonds):", 24, MUTED),
+                   M(r"\mathrm{conv}\{\chi_I : I\in\mathcal I\}=\{x\ge 0 : x(A)\le r(A)\ \ \forall A\subseteq E\}", 32)
+                   ).arrange(RIGHT, buff=0.2),
+            VGroup(T("Intersection (Edmonds):", 24, MUTED),
+                   M(r"\max_{I\in\mathcal I_1\cap\mathcal I_2}|I|=\min_{A\subseteq E}\ r_1(A)+r_2(E\setminus A)", 32)
+                   ).arrange(RIGHT, buff=0.2),
+        ])
+        rows = VGroup(r1, r2, r3).arrange(DOWN, buff=0.6, aligned_edge=LEFT).move_to(DOWN * 0.35)
+        for r in rows:
+            self.play(FadeIn(r, shift=RIGHT * 0.2))
+            self.next_slide()
+        self.play(Circumscribe(r3[1][1], color=HL), Circumscribe(r3[1][2], color=HL))
+        self.end()
+
+
+class S05_Matching(Base):
+    section = "1 · Matroids & polymatroids"
+
+    def construct(self):
+        h = self.show_header("Bipartite matching as matroid intersection")
+        mk = Market().move_to(LEFT * 3.6 + DOWN * 0.45)
+        tw = Rectangle(width=1.5, height=4.6, stroke_width=0).set_fill(WFILL, 0.45).move_to(mk.node["b"])
+        tf = Rectangle(width=1.5, height=4.6, stroke_width=0).set_fill(FFILL, 0.45).move_to(mk.node["Y"])
+        self.add(tw, tf)
+        tw.set_opacity(0), tf.set_opacity(0)
+        e_lab = VGroup(M(r"E = W\times F", 34), T("(edges of the complete bipartite graph)", 20, MUTED)
+                       ).arrange(DOWN, buff=0.1).next_to(mk, DOWN, buff=0.3)
+        self.play(FadeIn(mk), FadeIn(e_lab))
+        self.next_slide()
+
+        x0 = 0.6
+        pm = VGroup(T("Partition matroid", 28, HL, weight=BOLD),
+                    M(r"E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}", 30),
+                    M(r"\mathcal I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}", 34),
+                    ).arrange(DOWN, buff=0.18, aligned_edge=LEFT).move_to([x0, 1.6, 0], aligned_edge=LEFT)
+        self.play(FadeIn(pm))
+        self.next_slide()
+
+        mw = M(r"\mathcal M_W:\ \text{blocks } \delta(w),\ w\in W,\quad k\equiv 1", 32, WCOL)
+        mf = M(r"\mathcal M_F:\ \text{blocks } \delta(f),\ f\in F,\quad k\equiv 1", 32, FCOL)
+        VGroup(mw, mf).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([x0, -0.05, 0], aligned_edge=LEFT)
+        self.play(tw.animate.set_fill(WFILL, 0.45), FadeIn(mw))
+        self.play(tf.animate.set_fill(FFILL, 0.45), FadeIn(mf))
+        self.next_slide()
+
+        m = mk.mark([("a", "Y"), ("b", "X"), ("c", "Z")], GOOD, 8)
         self.add_foreground_mobjects(mk.nodes)
-        self.play(LaggedStart(*[Create(e) for e in mk.edges], lag_ratio=0.08), run_time=1.5)
-
-        self.next_slide()
-        lab = VGroup(M("E", 48, HL), T("= all possible pairs", 26)).arrange(RIGHT, buff=0.2)
-        lab2 = M("|E| = 9", 34, MUTED)
-        VGroup(lab, lab2).arrange(DOWN, buff=0.3).move_to(RIGHT * 5.0 + DOWN * 0.3)
-        self.play(mk.edges.animate.set_color(HL).set_stroke(width=4), FadeIn(lab))
-        self.play(mk.edges.animate.set_color(LIGHT).set_stroke(width=2.5), FadeIn(lab2))
-
-        self.next_slide()
-        m = mk.mark([("a", "X"), ("b", "Y"), ("c", "Z")], GOOD, 8)
-        ml = VGroup(T("a matching", 26, GOOD), T("= a subset of E", 24)).arrange(DOWN, buff=0.15)
-        ml.move_to(LEFT * 5.0 + DOWN * 0.3)
-        self.play(Create(m), FadeIn(ml))
-
-        self.next_slide()
-        q = T("Which subsets of E are allowed?  Each side has its own answer.", 28, HL)
-        q.to_edge(DOWN, buff=0.45)
-        self.play(Write(q))
-        self.end()
-
-
-class S04_TwoViews(Base):
-    section = "1 · Matroids & polymatroids"
-
-    def construct(self):
-        h = self.show_header("Each side decides what is allowed")
-        sets = [[("a", "X"), ("b", "Y")], [("a", "X"), ("a", "Y")],
-                [("a", "X"), ("b", "X"), ("c", "X")]]
-        xs = [-2.3, 1.3, 4.9]
-        minis = VGroup()
-        for s, x in zip(sets, xs):
-            m = Market(r=0.3).scale(0.55).move_to([x, 0.8, 0])
-            m.under_nodes(m.mark(s, HL, 6))
-            minis.add(m)
-        self.play(LaggedStart(*[FadeIn(m) for m in minis], lag_ratio=0.2))
-
-        yw, yf = -1.25, -2.45
-        lw = T("each worker\ntakes ≤ 1", 24, WCOL, line_spacing=1.1).move_to([-5.6, yw, 0])
-        lf = T("each firm\nhires ≤ 1", 24, FCOL, line_spacing=1.1).move_to([-5.6, yf, 0])
-
-        self.next_slide()
-        self.play(FadeIn(lw))
-        okw = [check(), cross(), check()]
-        for o, x in zip(okw, xs):
-            o.move_to([x, yw, 0])
-        r1 = ring(minis[1].node["a"])
-        self.play(LaggedStart(*[FadeIn(o, scale=1.5) for o in okw], lag_ratio=0.3), Create(r1))
-
-        self.next_slide()
-        self.play(FadeIn(lf))
-        okf = [check(), check(), cross()]
-        for o, x in zip(okf, xs):
-            o.move_to([x, yf, 0])
-        r2 = ring(minis[2].node["X"])
-        self.play(LaggedStart(*[FadeIn(o, scale=1.5) for o in okf], lag_ratio=0.3), Create(r2))
-
-        self.next_slide()
-        msg = T("Each side defines its own family of “independent” sets", 28, HL).to_edge(DOWN, buff=0.3)
-        self.play(VGroup(lw, lf, *okw, *okf).animate.shift(UP * 0.25), FadeIn(msg))
-        self.end()
-
-
-class S05_Axioms(Base):
-    section = "1 · Matroids & polymatroids"
-
-    def construct(self):
-        h = self.show_header("When is it a matroid?")
-        xs = [-4.6, 0, 4.6]
-        caps = ["1 · empty set is fine", "2 · subsets stay fine", "3 · exchange"]
-        forms = [r"\emptyset\in\mathcal I",
-                 r"I\subseteq J\in\mathcal I\ \Rightarrow\ I\in\mathcal I",
-                 r"|I|<|J|\ \Rightarrow\ \exists e\in J\setminus I:\ I+e\in\mathcal I"]
-        minis, capt, frm = [], [], []
-        for x, c, f in zip(xs, caps, forms):
-            m = Market(r=0.3).scale(0.5).move_to([x, -0.1, 0])
-            minis.append(m)
-            capt.append(T(c, 26, weight=BOLD).move_to([x, 1.9, 0]))
-            frm.append(M(f, 28).move_to([x, -1.6, 0]))
-
-        # 1
-        self.play(FadeIn(capt[0]), FadeIn(minis[0]))
-        ok1 = check().move_to([xs[0], -2.3, 0])
-        self.play(FadeIn(frm[0]), FadeIn(ok1, scale=1.5))
-        self.next_slide()
-
-        # 2
-        m2 = minis[1]
-        full = m2.mark([("a", "X"), ("b", "Y"), ("c", "Z")], WCOL, 6)
-        self.play(FadeIn(capt[1]), FadeIn(m2), Create(full))
-        self.add_foreground_mobjects(m2.nodes)
-        self.play(FadeOut(full[1], shift=DOWN * 0.2), FadeOut(full[2], shift=DOWN * 0.2))
-        ok2 = check().move_to([xs[1], -2.3, 0])
-        self.play(FadeIn(frm[1]), FadeIn(ok2, scale=1.5))
-        self.next_slide()
-
-        # 3
-        m3 = minis[2]
-        I = m3.mark([("a", "X")], WCOL, 7)
-        J = VGroup(m3.dashed(("a", "Y")), m3.dashed(("b", "Y")))
-        leg = VGroup(VGroup(Line(ORIGIN, RIGHT * 0.5, color=WCOL, stroke_width=7), M("I", 28, WCOL)).arrange(RIGHT, buff=0.12),
-                     VGroup(DashedLine(ORIGIN, RIGHT * 0.5, color=HL, stroke_width=5, dash_length=0.1), M("J", 28, HL)).arrange(RIGHT, buff=0.12)
-                     ).arrange(RIGHT, buff=0.5).move_to([xs[2], 1.35, 0])
-        self.play(FadeIn(capt[2]), FadeIn(m3), Create(I), Create(J), FadeIn(leg))
-        self.add_foreground_mobjects(m3.nodes)
-        self.play(FadeIn(frm[2]))
-        self.next_slide()
-        tryA = m3.mark([("a", "Y")], WCOL, 7)
-        rA = ring(m3.node["a"])
-        self.play(Create(tryA))
-        self.play(Create(rA))
-        self.play(FadeOut(tryA), FadeOut(rA))
-        tryB = m3.mark([("b", "Y")], WCOL, 7)
-        self.play(Create(tryB))
-        ok3 = check().move_to([xs[2], -2.3, 0])
-        self.play(FadeIn(ok3, scale=1.5))
-        self.next_slide()
-        msg = VGroup(T("Matroid", 30, HL, weight=BOLD),
-                     T("= ground set E + a family of independent sets obeying 1–3", 28)
-                     ).arrange(RIGHT, buff=0.2).to_edge(DOWN, buff=0.4)
-        self.play(FadeIn(msg, shift=UP * 0.2))
+        res = M(r"\text{matchings}\;=\;\mathcal I(\mathcal M_W)\cap\mathcal I(\mathcal M_F)", 40, GOOD)
+        res.move_to([x0, -1.6, 0], aligned_edge=LEFT)
+        self.play(Create(m), Write(res))
+        note = T("stable matching: a problem on this intersection", 20, MUTED).move_to([x0, -2.45, 0], aligned_edge=LEFT)
+        self.play(FadeIn(note))
         self.end()
 
 
@@ -299,57 +338,40 @@ class S06_Examples(Base):
 
         pics = [g, vec, mk, uni]
         caps = ["edge sets\nwithout cycles", "linearly independent\nvectors",
-                "≤ 1 per worker\n(our market)", "any ≤ k\nelements"]
+                "partition:\n≤ kᵢ per block", "any ≤ k\nelements"]
         capt = [T(c, 24, line_spacing=1.1).move_to([x, -1.5, 0]) for c, x in zip(caps, xs)]
         for p, c in zip(pics, capt):
             self.play(FadeIn(p, scale=0.9), FadeIn(c), run_time=0.8)
             self.next_slide()
-        msg = T("…and they are exactly the structures on which the greedy algorithm is optimal",
-                24, MUTED).to_edge(DOWN, buff=0.5)
-        self.play(FadeIn(msg))
         self.end()
 
 
-class S07_Intersection(Base):
+class S07_Fleiner(Base):
     section = "1 · Matroids & polymatroids"
 
     def construct(self):
-        h = self.show_header("Matchings live in a matroid intersection")
-        mk = Market().shift(DOWN * 0.3)
-        tw = Rectangle(width=3.0, height=4.8, stroke_width=0).set_fill(WFILL, 0.45).move_to(mk.node["b"]).shift(LEFT * 0.3)
-        tf = Rectangle(width=3.0, height=4.8, stroke_width=0).set_fill(FFILL, 0.45).move_to(mk.node["Y"]).shift(RIGHT * 0.3)
-        lw = VGroup(M(r"\mathcal M_W", 36, WCOL), T("≤ 1 per worker", 22, WCOL)).arrange(DOWN, buff=0.1).next_to(tw, LEFT, buff=0.3)
-        lf = VGroup(M(r"\mathcal M_F", 36, FCOL), T("≤ 1 per firm", 22, FCOL)).arrange(DOWN, buff=0.1).next_to(tf, RIGHT, buff=0.3)
-        self.play(FadeIn(tw), FadeIn(tf), FadeIn(mk), FadeIn(lw), FadeIn(lf))
-        self.next_slide()
-        m = mk.mark([("a", "Y"), ("b", "X"), ("c", "Z")], GOOD, 8)
-        self.play(Create(m))
-        self.add_foreground_mobjects(mk.nodes)
-        cw = check().next_to(lw, DOWN, buff=0.4)
-        cf = check().next_to(lf, DOWN, buff=0.4)
-        self.play(FadeIn(cw, scale=1.5))
-        self.play(FadeIn(cf, scale=1.5))
-        msg = T("matching  =  independent in both  =  common independent set", 28, HL).to_edge(DOWN, buff=0.35)
-        self.play(FadeIn(msg))
-
-        self.next_slide()
-        # collapse the pairs into an abstract ground set
-        dots = VGroup(*[Dot(radius=0.11, color=INK) for _ in mk.pairs]).arrange(RIGHT, buff=0.6).move_to(UP * 0.2)
-        self.remove_foreground_mobjects(mk.nodes)
-        self.play(FadeOut(tw), FadeOut(tf), FadeOut(lw), FadeOut(lf), FadeOut(cw), FadeOut(cf),
-                  FadeOut(m), FadeOut(mk.nodes), FadeOut(msg))
-        self.play(*[ReplacementTransform(e, d) for e, d in zip(mk.edges, dots)], run_time=1.2)
+        h = self.show_header("Fleiner: matroid kernels")
+        dots = VGroup(*[Dot(radius=0.11, color=INK) for _ in range(9)]).arrange(RIGHT, buff=0.6).move_to(UP * 0.9)
         e1 = Ellipse(width=dots.width + 1.4, height=1.7, color=WCOL, stroke_width=4).move_to(dots).shift(UP * 0.3)
         e2 = Ellipse(width=dots.width + 1.4, height=1.7, color=FCOL, stroke_width=4).move_to(dots).shift(DOWN * 0.3)
         l1 = VGroup(M(r"\mathcal M_1", 36, WCOL), M(r"\succ_1", 36, WCOL)).arrange(RIGHT, buff=0.3).next_to(e1, UP, buff=0.15)
         l2 = VGroup(M(r"\mathcal M_2", 36, FCOL), M(r"\succ_2", 36, FCOL)).arrange(RIGHT, buff=0.3).next_to(e2, DOWN, buff=0.15)
         gl = M("E", 40).next_to(e1, LEFT, buff=0.3).shift(DOWN * 0.3)
-        self.play(Create(e1), Create(e2), FadeIn(l1), FadeIn(l2), FadeIn(gl))
+        self.play(FadeIn(dots), Create(e1), Create(e2), FadeIn(l1), FadeIn(l2), FadeIn(gl))
         self.next_slide()
-        f = VGroup(T("Fleiner (2001): any two matroids, each with a preference order", 28),
-                   T("stable common independent sets = “matroid kernels”", 24, MUTED)
-                   ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
-        self.play(FadeIn(f, shift=UP * 0.2))
+        d = VGroup(
+            VGroup(M(r"I\in\mathcal I_1\cap\mathcal I_2", 34), T("is an", 24), T("M₁M₂-kernel", 24, HL, weight=BOLD),
+                   T("if every", 24), M(r"e\notin I", 34), T("is dominated by some side k:", 24)).arrange(RIGHT, buff=0.15),
+            M(r"I+e\notin\mathcal I_k\quad\text{and}\quad f\succeq_k e\ \ \text{for all } f\in C_k(I,e)", 36, HL),
+            VGroup(M(r"C_k(I,e)", 28, MUTED), T(": the unique circuit of", 20, MUTED), M(r"\mathcal M_k", 28, MUTED),
+                   T("in", 20, MUTED), M("I+e", 28, MUTED)).arrange(RIGHT, buff=0.12),
+        ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.55)
+        self.play(FadeIn(d[0]))
+        self.play(Write(d[1]), FadeIn(d[2]))
+        self.next_slide()
+        th = T("Fleiner (2001): kernels always exist, and a matroid version of deferred acceptance finds one",
+               22, INK).next_to(d, UP, buff=0.35)
+        self.play(FadeIn(th))
         self.end()
 
 
@@ -578,9 +600,6 @@ class S11_Polytope3D(Base3D):
         self.add_fixed_orientation_mobjects(*labs)
         self.play(FadeIn(labs))
         self.play(Create(F0), Create(F1), Create(F2), run_time=2)
-        self.begin_ambient_camera_rotation(rate=0.35)
-        self.wait(4)
-        self.stop_ambient_camera_rotation()
 
         self.next_slide()
         t1 = VGroup(Square(0.3, color=WCOL, stroke_width=0).set_fill(WCOL, 0.7),
@@ -596,8 +615,6 @@ class S11_Polytope3D(Base3D):
         msg = T("Faces = tight sets.  Next: which faces is x on?", 26, HL).to_corner(DR, buff=0.5)
         self.add_fixed_in_frame_mobjects(msg)
         self.play(FadeIn(msg))
-        self.next_slide(auto_next=True)
-        self.play(*[FadeOut(m) for m in self.mobjects])
 
 
 # ====================================================== SATURATION & DEP ===

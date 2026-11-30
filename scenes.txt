@@ -1,11 +1,11 @@
 S00_Title
 S01_Contribution
 S02_Roadmap
-S03_Market
-S04_TwoViews
-S05_Axioms
+S03_MatroidDef
+S04_WhyMatroids
+S05_Matching
 S06_Examples
-S07_Intersection
+S07_Fleiner
 S08_Rank
 S09_Amounts
 S10_Polytope2D
