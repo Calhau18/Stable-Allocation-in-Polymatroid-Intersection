@@ -156,7 +156,7 @@
 
 % ------------------------------------------- definition / theorem boxes ---
 % \begin{defn}[name] ... \end{defn}   purple (hl)
-% \begin{thm}[name], \begin{prop}[name], \begin{lem}[name]   orange (fcol)
+% \begin{thm}[name], \begin{prop}[name]   orange (fcol)      \begin{lem}[name]   green (good)
 % \begin{exmp}[name]   blue (wcol)      \begin{remark}[name]   grey (muted)
 \tcbset{iybox/.style={enhanced,arc=2mm,boxrule=0.8pt,
   colframe=#1,colback=#1!5,colbacktitle=#1,coltitle=bg,fonttitle=\bfseries\small,
@@ -166,6 +166,6 @@
 \NewTColorBox{defn}{O{}}{iybox=hl,title={\iyname{Definition}{#1}}}
 \NewTColorBox{thm}{O{}}{iybox=fcol,title={\iyname{Theorem}{#1}}}
 \NewTColorBox{prop}{O{}}{iybox=fcol,title={\iyname{Proposition}{#1}}}
-\NewTColorBox{lem}{O{}}{iybox=fcol,title={\iyname{Lemma}{#1}}}
+\NewTColorBox{lem}{O{}}{iybox=good,title={\iyname{Lemma}{#1}}}
 \NewTColorBox{exmp}{O{}}{iybox=wcol,title={\iyname{Example}{#1}}}
 \NewTColorBox{remark}{O{}}{iybox=muted,title={\iyname{Remark}{#1}}}

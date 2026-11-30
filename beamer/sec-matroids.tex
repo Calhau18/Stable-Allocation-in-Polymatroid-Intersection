@@ -134,25 +134,27 @@
 
 % ====================================================== S08 · rank ===
 \begin{frame}{The rank function}
+  \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
   \begin{columns}[c]
-    \begin{column}{0.42\textwidth}\centering
-      \begin{tikzpicture}[scale=0.8]
+    \begin{column}{0.36\textwidth}\centering
+      \begin{tikzpicture}[scale=0.7]
         \market{}
-        \only<2->{\begin{pgfonlayer}{background}
+        \begin{pgfonlayer}{background}
           \foreach \w/\f in {a/X,a/Y,b/X,b/Y} \draw[hl,opacity=0.3,line width=7pt] (\w)--(\f);
           \foreach \w/\f in {a/X,b/Y} \draw[good,line width=2.5pt] (\w)--(\f);
-        \end{pgfonlayer}}
+        \end{pgfonlayer}
       \end{tikzpicture}
     \end{column}
-    \begin{column}{0.56\textwidth}
-      $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$\\[1em]
+    \begin{column}{0.62\textwidth}\small
+      \begin{defn}[Rank Function]
+      $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}\quad (A\subseteq E)$
+      \end{defn}
       \uncover<2->{%
-      \begin{exmp}
-        $A=\{aX,aY,bX,bY\}$:\quad \textcolor{good}{$r_W(A)=2$}
-      \end{exmp}}
-      \uncover<3->{\HL{\bfseries submodular:}\quad
-        $r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
-      \uncover<4->{%
+      \begin{lem}
+        The rank function is \textbf{submodular}:\\[0.2em]
+        \centerline{$r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
+      \end{lem}}
+      \uncover<3->{%
       \begin{defn}[Polymatroid]
         $(E,\rho)$ with $\rho:2^E\to\mathbb R$ such that\\[0.2em]
         \small\begin{tabular}{@{}l@{\qquad}l@{}}
@@ -161,7 +163,7 @@
           $\rho(A)+\rho(B)\ \ge\ \rho(A\cup B)+\rho(A\cap B)$ & \muted{submodular}
         \end{tabular}
       \end{defn}}
-      \uncover<5->{\small matroid rank: integer values, $\rho(\{e\})\le 1$.\quad polymatroid: any real values.}
+      \uncover<4->{\footnotesize matroid rank: integer, $\rho(\{e\})\le 1$;\quad polymatroid: real-valued}
     \end{column}
   \end{columns}
 \end{frame}
