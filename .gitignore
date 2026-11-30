@@ -15,3 +15,6 @@ deck_review.pdf
 
 # Third-party paper (keep locally, don't redistribute)
 Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
+
+# Claude Code personal settings
+.claude/settings.local.json
