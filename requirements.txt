@@ -1,3 +1,0 @@
-# manim 0.22 is incompatible with manim-slides 5.7.0; keep manim pinned to 0.20.1.
-manim==0.20.1
-manim-slides[pyside6]==5.7.0

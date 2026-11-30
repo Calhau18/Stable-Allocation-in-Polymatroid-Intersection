@@ -1,17 +1,9 @@
-# Python virtualenv (lives in this folder)
+# Old Python virtualenv (from the manim version)
 bin/
 include/
 lib/
 lib64
 pyvenv.cfg
-__pycache__/
-
-# Render outputs (regenerate with ./render.sh and make_pdf.py)
-media/
-slides/
-logs/
-deck.pdf
-deck_review.pdf
 
 # Third-party paper (keep locally, don't redistribute)
 Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
@@ -20,16 +12,15 @@ Iwata and Yokoi - Finding a Stable Allocation in Polymatroid Intersection.pdf
 .claude/settings.local.json
 
 # LaTeX build output
-beamer/*.aux
-beamer/*.fdb_latexmk
-beamer/*.fls
-beamer/*.log
-beamer/*.nav
-beamer/*.out
-beamer/*.snm
-beamer/*.toc
-beamer/*.vrb
-beamer/talk.pdf
-/talk.*
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
 *.synctex.gz
 *.synctex(busy)
+talk.pdf
