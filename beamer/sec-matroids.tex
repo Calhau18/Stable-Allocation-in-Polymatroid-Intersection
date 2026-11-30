@@ -9,26 +9,29 @@
     \item[\HL{(I2)}] $I,J\in\I,\ |I|<|J|\ \Rightarrow\ \exists\, e\in J\setminus I:\ I+e\in\I$
   \end{description}
   \end{defn}
-  {\small\muted{bases:} maximal independent sets \qquad
-  \muted{rank:} $r(A)=\max\{|I| : I\subseteq A,\ I\in\I\}$}
   \vfill
-  \begin{columns}[T]
-    \begin{column}{0.31\textwidth}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
       \uncover<2->{%
-      \W{\bfseries They generalize}\par\smallskip
-      {\small linear independence\\ forests in graphs\\ bipartite matchings\\ capacity constraints}}
+      \begin{tcolorbox}[iybox=wcol,title=Useful Generalization,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
+        \centering
+        linear independence\\
+        forests in graphs\\
+        bipartite matchings\\
+        capacity constraints
+      \end{tcolorbox}}
     \end{column}
-    \begin{column}{0.31\textwidth}
+    \begin{column}{0.32\textwidth}
       \uncover<3->{%
-      \F{\bfseries Rich structure}\par\smallskip
-      {\small all bases have the same size\\ rank is submodular\\ duality and minors}}
+      \begin{tcolorbox}[iybox=fcol,title=Rich structure,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
+        bases have equal size\\ rank is submodular\\ duality and minors
+      \end{tcolorbox}}
     \end{column}
-    \begin{column}{0.34\textwidth}
+    \begin{column}{0.32\textwidth}
       \uncover<4->{%
-      \HL{\bfseries Nice properties}\par\smallskip
-      {\small greedy is optimal $\iff$ matroid\\
-       polytope: $x\ge 0,\ x(A)\le r(A)$\\
-       min--max for intersection}}
+      \begin{tcolorbox}[iybox=hl,title=Nice properties,equal height group=why,fontupper=\small,halign=flush left,before skip=0pt]
+        Greedy algorithm is optimal on and only on matroids\\
+      \end{tcolorbox}}
     \end{column}
   \end{columns}
   \vfill
