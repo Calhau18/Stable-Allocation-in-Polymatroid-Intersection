@@ -6,9 +6,9 @@
   \uncover<2->{%
   \begin{defn}[pointers]
   \begin{tabular}{@{}l@{\quad}l@{}}
-    \F{\bfseries $F$ rejects:} & $\mathrm{next}_f(x,u)=\min_{\succ_F}\{v : \bar c_f(x,u,v)>0\}$\\
+    \F{\bfseries $F$ rejects:} & $\mathrm{next}_f(x,u)=\min_{\succ_F}\mathrm{dep}_f(x,u)$\\
     & {\footnotesize\muted{the worst element $F$ can lower to make room for $u$ (or $u$ itself)}}\\[0.4em]
-    \W{\bfseries $H$ re-proposes:} & $\mathrm{next}_h(D,x,v)=\max_{\succ_H}\{u\in D\setminus\{v\} : \bar c_h(x,u,v)>0\}$\\
+    \W{\bfseries $H$ re-proposes:} & $\mathrm{next}_h(D,x,v)=\max_{\succ_H}\{u\in D\setminus\{v\} : v\in\mathrm{dep}_h(x,u)\}$\\
     & {\footnotesize\muted{the best element $H$ can raise in exchange for $v$}}
   \end{tabular}
   \end{defn}}
