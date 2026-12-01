@@ -75,48 +75,59 @@
 
 % ====================================================== S14 · in the market ===
 \begin{frame}{Saturation \& dependence for matching}
-  \centering
-  \begin{tikzpicture}[scale=0.8]
-    \market{}
-    \xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
-    \wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1,Y/2/2,Z/2/1}
-    \only<2>{\propose{a}{Z}\ring{a}{wcol}
-      \begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=9pt] (a)--(\f);\end{pgfonlayer}}
-    \only<3>{\propose{b}{Y}\ring{Y}{fcol}
-      \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
-    \only<4>{\propose[good]{b}{Z}}
-  \end{tikzpicture}\\[0.8em]
-  \only<1>{\W{$\mathrm{sat}_W(x)=\{aX,aY,aZ,cX,cY,cZ\}$}\\[0.2em]
-    \F{$\mathrm{sat}_F(x)=\{aY,bY,cY\}$}}%
-  \only<2>{\W{workers' side: $\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\
-    {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
-  \only<3>{\F{firms' side: $\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\
-    {\small\muted{$Y$ is full: room for $bY$ only by lowering $aY$}}}%
-  \only<4>{\textcolor{good}{$bZ\notin\mathrm{sat}_W(x)\cup\mathrm{sat}_F(x)$}\\
-    {\small\muted{$b$ and $Z$ both have room: $bZ$ can simply grow}}}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}\centering
+      \begin{tikzpicture}[scale=0.72]
+        \market{}
+        \xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
+        \wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1,Y/2/2,Z/2/1}
+        \only<2>{\propose{a}{Z}\ring{a}{wcol}
+          \begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=9pt] (a)--(\f);\end{pgfonlayer}}
+        \only<3>{\propose{b}{Y}\ring{Y}{fcol}
+          \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
+        \only<4>{\propose[good]{b}{Z}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.59\textwidth}\centering
+      \begin{defn}[Saturation]
+        \centering\small$\mathrm{sat}_f(x)=\{e : x+\alpha\chi_e\notin P(f),\ \forall\alpha>0\}$
+      \end{defn}
+      \begin{defn}[Dependence, $u\in\mathrm{sat}_f(x)$]
+        \centering\small$\mathrm{dep}_f(x,u)=\{v : x+\alpha(\chi_u-\chi_v)\in P(f),\ \exists\alpha>0\}$
+      \end{defn}\vspace{0.6em}
+      \only<1>{\W{$\mathrm{sat}_W(x)=\{aX,aY,aZ,cX,cY,cZ\}$}\\[0.2em]
+        \F{$\mathrm{sat}_F(x)=\{aY,bY,cY\}$}}%
+      \only<2>{\W{$\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\[0.2em]
+        {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
+      \only<3>{\F{$\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\[0.2em]
+        {\small\muted{$Y$ is full: room for $bY$ only by lowering $aY$}}}%
+      \only<4>{\textcolor{good}{$bZ\notin\mathrm{sat}_W(x)\cup\mathrm{sat}_F(x)$}\\[0.2em]
+        {\small\muted{$b$ and $Z$ both have room: $bZ$ can simply grow}}}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-% ==========================================================================
-
-\begin{frame}{Saturation and dependence in general}
-  \vfill
-  \begin{defn}[saturation, dependence; $x\in P(f)$]
-  \renewcommand{\arraystretch}{1.35}
-  \begin{tabular}{@{}l@{\qquad}l@{}}
-    \muted{saturation capacity} & $\hat c_f(x,u)=\max\{\alpha : x+\alpha\chi_u\in P(f)\}$\\
-    & $\mathrm{sat}_f(x)=\{u : \hat c_f(x,u)=0\}$\\[0.6em]
-    \muted{exchange capacity} & $\bar c_f(x,u,v)=\max\{\alpha : x+\alpha(\chi_u-\chi_v)\in P(f)\}$\\
-    & $\mathrm{dep}_f(x,u)=\{v : \bar c_f(x,u,v)>0\}\quad (u\in\mathrm{sat}_f(x))$\\
-    & \muted{$=$ the smallest tight set containing $u$}
-  \end{tabular}
-  \end{defn}
-  \begin{remark}
-  {\small Given a rank oracle, both are computable in strongly polynomial time via submodular
-  function minimization (most concrete polymatroids allow direct procedures).
-  $\gamma$ := time to compute them.}
-  \end{remark}
-  \vfill
-\end{frame}
+% % ==========================================================================
+%
+% \begin{frame}{Saturation and dependence in general}
+%   \vfill
+%   \begin{defn}[saturation, dependence; $x\in P(f)$]
+%   \renewcommand{\arraystretch}{1.35}
+%   \begin{tabular}{@{}l@{\qquad}l@{}}
+%     \muted{saturation capacity} & $\hat c_f(x,u)=\max\{\alpha : x+\alpha\chi_u\in P(f)\}$\\
+%     & $\mathrm{sat}_f(x)=\{u : \hat c_f(x,u)=0\}$\\[0.6em]
+%     \muted{exchange capacity} & $\bar c_f(x,u,v)=\max\{\alpha : x+\alpha(\chi_u-\chi_v)\in P(f)\}$\\
+%     & $\mathrm{dep}_f(x,u)=\{v : \bar c_f(x,u,v)>0\}\quad (u\in\mathrm{sat}_f(x))$\\
+%     & \muted{$=$ the smallest tight set containing $u$}
+%   \end{tabular}
+%   \end{defn}
+%   \begin{remark}
+%   {\small Given a rank oracle, both are computable in strongly polynomial time via submodular
+%   function minimization (most concrete polymatroids allow direct procedures).
+%   $\gamma$ := time to compute them.}
+%   \end{remark}
+%   \vfill
+% \end{frame}
 
 % ============================================================ stability ===
 \begin{frame}{Stable allocations}
