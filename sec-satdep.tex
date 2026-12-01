@@ -3,6 +3,17 @@
 % ====================================================== S12 · saturation ===
 \begin{frame}{Saturation: who can still grow?}
   \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      {\Large\HL{$\mathrm{sat}(x)=
+        \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
+      \begin{tikzpicture}[scale=0.8]
+        \only<1>{\amini[1.5]{0.6}{0.5}}\only<2>{\amini[1.5]{1.5}{0.3}}\only<3>{\amini[1.5]{1.2}{0.8}}
+      \end{tikzpicture}\\[0.3em]
+      {\small\muted{firms: $\le 1.5$ each}\par
+      \muted{\only<1>{\strut}\only<2>{firm $X$ is full}%
+      \only<3>{worker $a$ is full: both pairs saturated}}\par}\medskip
+      $e\in\mathrm{sat}(x)$: $x(e)$ cannot increase without leaving $P(\rho)$
+    \end{column}
     \begin{column}{0.5\textwidth}\centering
       \begin{tikzpicture}[scale=1.8]
         \polyaxes\polypent
@@ -10,17 +21,6 @@
         \only<2>{\ptx{1.5}{0.3}\blocked{1.5}{0.3}{0.3,0}\grow{1.5}{0.3}{0,0.5}}
         \only<3>{\ptx{1.2}{0.8}\blocked{1.2}{0.8}{0.3,0}\blocked{1.2}{0.8}{0,0.3}}
       \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      {\Large\HL{$\mathrm{sat}(x)=
-        \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
-      \begin{tikzpicture}[scale=0.8]
-        \only<1>{\amini{0.6}{0.5}}\only<2>{\amini{1.5}{0.3}}\only<3>{\amini{1.2}{0.8}}
-      \end{tikzpicture}\\[0.3em]
-      {\small\muted{pairs: $\le 1.5$ each}\par
-      \muted{\only<1>{\strut}\only<2>{pair $aX$ is at its own cap}%
-      \only<3>{worker $a$ is full: both pairs saturated}}\par}\medskip
-      $e\in\mathrm{sat}(x)$: $x(e)$ cannot increase without leaving $P(\rho)$
     \end{column}
   \end{columns}
 \end{frame}
@@ -43,12 +43,12 @@
     \begin{column}{0.48\textwidth}
       $aX$ is saturated. Which elements can we lower to make room for more $aX$?\\[1em]
       \begin{tikzpicture}[scale=0.8]
-        \only<1-2>{\amini{1.2}{0.8}}\only<3>{\amini{1.5}{0.5}}
+        \only<1-2>{\amini[1.5]{1.2}{0.8}}\only<3>{\amini[1.5]{1.5}{0.5}}
       \end{tikzpicture}\\[1em]
       \only<2>{\textcolor{good}{$+aX,\ -aY$} \muted{\small slides along the face, by the exchange capacity}\\[0.5em]
         {\large\HL{$\mathrm{dep}(x,aX)=\{aX,aY\}$}}}%
       \only<3>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
-        \muted{\small now $aX$ is blocked by its own cap: lowering $aY$ does not help}}
+        \muted{\small now $aX$ is blocked by firm $X$'s cap: lowering $aY$ does not help}}
     \end{column}
   \end{columns}
 \end{frame}
