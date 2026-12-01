@@ -15,8 +15,6 @@
       \begin{tikzpicture}[scale=0.8]
         \only<1>{\amini[1.5]{0.6}{0.5}}\only<2>{\amini[1.5]{1.5}{0.3}}\only<3>{\amini[1.5]{1.2}{0.8}}
       \end{tikzpicture}\\[0.4em]
-      {\muted{\only<1>{\strut}\only<2>{firm $X$ is full}%
-      \only<3>{worker $a$ is full: both pairs saturated}}\par}
     \end{column}
     \begin{column}{0.4\textwidth}\centering
       \begin{tikzpicture}[scale=1.8]
@@ -31,16 +29,18 @@
 
 % ====================================================== S13 · dependence ===
 \begin{frame}{Dependence: who has to make room?}
+  \vspace*{-0.3em}
   \begin{defn}[Dependence]
     \centering
     For $u\in\mathrm{sat}(x)$:\quad
     $\mathrm{dep}(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
     \muted{\small the elements we can lower to make room for more $u$}
   \end{defn}
+  \vspace*{-1.2em}
   \begin{columns}[c]
     \begin{column}{0.50\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.62]
+      \begin{tikzpicture}[scale=0.8]
         \only<1-3>{\amini[1.5]{1.2}{0.8}}\only<4>{\amini[1.5]{1.5}{0.5}}
       \end{tikzpicture}\\[0.2em]
       \only<2>{{\small\textcolor{good}{$+aX$}, \textcolor{bad}{$-aY$}:
@@ -53,7 +53,7 @@
         \muted{\small now $aX$ is blocked by firm $X$'s cap: lowering $aY$ does not help}}
     \end{column}
     \begin{column}{0.48\textwidth}\centering
-      \begin{tikzpicture}[scale=1.5]
+      \begin{tikzpicture}[scale=1.8]
         \polyaxes\polypent
         \only<1>{\ptx{1.2}{0.8}}
         \only<2>{\draw[-{Stealth},good,line width=1.8pt] (1.2,0.8)--(1.5,0.8)
