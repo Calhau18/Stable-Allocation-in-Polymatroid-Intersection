@@ -49,24 +49,24 @@
       \only<3>{{\small\textcolor{good}{$+aY$}, \textcolor{bad}{$-aX$}:
         \muted{slide the other way}}\\[0.2em]
         {\large\HL{$\mathrm{dep}(x,aY)=\{aX,aY\}$}}}%
-      \only<4>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
-        \muted{\small now $aX$ is blocked by firm $X$'s cap: lowering $aY$ does not help}}
+      \only<4>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}}
     \end{column}
     \begin{column}{0.48\textwidth}\centering
-      \begin{tikzpicture}[scale=1.8]
+      \begin{tikzpicture}[scale=1.45]
         \polyaxes\polypent
         \only<1>{\ptx{1.2}{0.8}}
-        \only<2>{\draw[-{Stealth},good,line width=1.8pt] (1.2,0.8)--(1.5,0.8)
+        \only<2>{\draw[-{Stealth},good,line width=1.1pt] (1.2,0.8)--(1.5,0.8)
             node[midway,above,font=\small] {$+aX$};
-          \draw[-{Stealth},bad,line width=1.8pt] (1.5,0.8)--(1.5,0.5)
+          \draw[-{Stealth},bad,line width=1.1pt] (1.5,0.8)--(1.5,0.5)
             node[midway,right,font=\small] {$-aY$};
           \ptx{1.2}{0.8}\ptx{1.5}{0.5}}
-        \only<3>{\draw[-{Stealth},good,line width=1.8pt] (1.2,0.8)--(1.2,1.1)
+        \only<3>{\draw[-{Stealth},good,line width=1.1pt] (1.2,0.8)--(1.2,1.1)
             node[midway,right,font=\small] {$+aY$};
-          \draw[-{Stealth},bad,line width=1.8pt] (1.2,1.1)--(0.9,1.1)
+          \draw[-{Stealth},bad,line width=1.1pt] (1.2,1.1)--(0.9,1.1)
             node[midway,above,font=\small] {$-aX$};
           \ptx{1.2}{0.8}\ptx{0.9}{1.1}}
-        \only<4>{\ptx{1.5}{0.5}\blocked{1.5}{0.5}{0.2,-0.2}}
+        \only<4>{\ptx{1.5}{0.5}\draw[-{Stealth},bad,line width=1.1pt] (1.5,0.5) -- ++(0.2,-0.2)
+            node[pos=1.25,bad,font=\bfseries\small] {$\times$};}
       \end{tikzpicture}
     \end{column}
   \end{columns}
