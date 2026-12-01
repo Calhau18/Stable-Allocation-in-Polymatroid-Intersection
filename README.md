@@ -22,4 +22,4 @@ Beamer slides on Iwata & Yokoi (SODA 2016).
 ## Boxes
 
 `\begin{defn}[name]` purple, `\begin{thm}` / `\begin{prop}` orange,
-`\begin{lem}` green, `\begin{exmp}` blue, `\begin{remark}` grey.
+`\begin{lem}` green, `\begin{exmp}` blue, `\begin{remark}` grey, `\begin{observation}` gold (Observation).
