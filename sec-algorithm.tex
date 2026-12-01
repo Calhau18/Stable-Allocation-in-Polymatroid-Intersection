@@ -49,9 +49,7 @@
   \fpref[1.05]{X}{c\succ a\succ b}\fpref[1.05]{Y}{a\succ b\succ c}\fpref[1.05]{Z}{b\succ a\succ c}
   #1\wtanks{#2}\ftanks{#3}}
 
-\begin{frame}{The algorithm on our example}
-  \begin{columns}[T]
-    \begin{column}{0.54\textwidth}\centering\vskip0.5em
+\newcommand{\runpicture}{%
       \begin{tikzpicture}[scale=0.6]
         \only<1>{\runstate{}{a/2/0,b/2/0,c/1/0}{X/2/0,Y/2/0,Z/2/0}}
         \only<2>{\runstate{\xedges{a/X/2}}{a/2/2,b/2/0,c/1/0}{X/2/2,Y/2/0,Z/2/0}}
@@ -62,7 +60,13 @@
       \end{tikzpicture}\\[0.5em]
       {\scriptsize
       \W{$\succ_H$: $aX,bY,cX,aY,bZ,cY,aZ,bX,cZ$}\\
-      \F{$\succ_F$: $cX,aY,bZ,aX,bY,aZ,bX,cY,cZ$}}
+      \F{$\succ_F$: $cX,aY,bZ,aX,bY,aZ,bX,cY,cZ$}}%
+}
+\begin{frame}{The algorithm on our example}
+  \only<1,7>{%
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}\centering\vskip0.5em
+      \runpicture
     \end{column}
     \begin{column}{0.44\textwidth}\footnotesize\raggedright
       \only<1>{All capacities as shown, no caps on pairs.\par\medskip
@@ -77,7 +81,8 @@
         \muted{In DA terms: $X$ rejects one unit of $a$ for $c$; $a$ re-proposes to $Y$, which
         rejects one unit of $b$; $b$ goes to $Z$.}}
     \end{column}
-  \end{columns}
+  \end{columns}}%
+  \only<2-6>{{\centering\vskip0.5em\runpicture\par}}
 \end{frame}
 
 % ====================================================== A4 · complexity ===
