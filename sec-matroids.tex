@@ -278,76 +278,77 @@
   \end{columns}
 \end{frame}
 
-% ====================================================== circuits ===
-\begin{frame}{Circuits}
-  \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
-  \begin{columns}[c]
-    \begin{column}{0.34\textwidth}\centering
-      \only<1-2>{%
-      \begin{tikzpicture}[scale=1.5]
-        \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
-        \foreach \i/\j in {1/2,3/4} \draw[light,line width=1pt] (p\i)--(p\j);
-        \only<1>{\draw[light,line width=1pt] (p1)--(p3);
-          \foreach \i/\j in {0/1,0/2,0/4,2/3} \draw[good,line width=2.5pt] (p\i)--(p\j);}
-        \only<2->{\draw[good,line width=2.5pt] (p0)--(p4);
-          \foreach \i/\j in {0/1,0/2,2/3} \draw[hl,line width=3pt] (p\i)--(p\j);
-          \draw[hl,line width=3pt,dash pattern=on 5pt off 3pt] (p1)--(p3)
-            node[midway,below,font=\small] {$e$};}
-        \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.06);
-      \end{tikzpicture}\\[0.5em]
-      {\small\only<1>{\textcolor{good}{a spanning tree $I$}}\only<2>{\HL{$C(I,e)$: the cycle closed by $e$}}}}%
-      \only<3>{%
-      \begin{tikzpicture}[scale=0.62]
-        \market{a/Y/good/2.5,b/X/good/2.5,c/Z/good/2.5}
-        \begin{pgfonlayer}{background}
-          \draw[hl,opacity=0.35,line width=9pt] (a)--(Y);
-          \draw[hl,opacity=0.35,line width=9pt] (a)--(X);
-        \end{pgfonlayer}
-        \propose{a}{X}
-        \ring{a}{wcol}
-      \end{tikzpicture}\\[0.5em]
-      {\small\textcolor{good}{matching $I$}\ \ in $\M_W$:\\ \HL{$C_W(I,aX)=\{aX,aY\}$}}}
-    \end{column}
-    \begin{column}{0.64\textwidth}\small
-      \begin{defn}[Circuit]
-        A \textbf{circuit} is a minimal dependent set:\\
-        $C\notin\I$, but $C-f\in\I$ for every $f\in C$.
-      \end{defn}
-      \uncover<2->{%
-      \begin{lem}[unique circuit]
-        If $I\in\I$ and $I+e\notin\I$, then $I+e$ contains a unique circuit $C(I,e)$, and
-        \[I+e-f\in\I\iff f\in C(I,e).\]
-      \end{lem}}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ====================================================== S07 · Fleiner ===
-\begin{frame}{Fleiner: matroid kernels}
-  \begin{columns}[c]
-    \begin{column}{0.45\textwidth}\centering
-      \begin{tikzpicture}[scale=0.5]
-        \market{a/X/good/2.5,b/Z/good/2.5,c/Y/good/2.5}
-        \wpref[0.5]{a}{X\succ Y\succ Z}\wpref[0.5]{b}{X\succ Z\succ Y}\wpref[0.5]{c}{Y\succ X\succ Z}
-        \fpref[0.5]{X}{a\succ b\succ c}\fpref[0.5]{Y}{c\succ a\succ b}\fpref[0.5]{Z}{b\succ c\succ a}
-        \begin{pgfonlayer}{background}
-          \draw[fcol,opacity=0.3,line width=9pt] (a)--(X);
-          \draw[fcol,opacity=0.3,line width=9pt] (b)--(X);
-        \end{pgfonlayer}
-        \propose{b}{X}
-        \ring{X}{fcol}
-      \end{tikzpicture}\\[0.6em]
-    \end{column}
-    \begin{column}{0.53\textwidth}
-      \begin{defn}[Fleiner]
-        $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
-        is dominated by some side $k$:\\[0.2em]
-        \centerline{\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \forall f\in C_k(I,e)$}}
-      \end{defn}
-      \uncover<2->{%
-      \begin{thm}[Fleiner 2001]
-        A kernel always exists, and a matroid version of deferred acceptance finds one.
-      \end{thm}}
-    \end{column}
-  \end{columns}
-\end{frame}
+%% ====================================================== circuits ===
+%\begin{frame}{Circuits}
+%  \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
+%  \begin{columns}[c]
+%    \begin{column}{0.34\textwidth}\centering
+%      \only<1-2>{%
+%      \begin{tikzpicture}[scale=1.5]
+%        \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
+%        \foreach \i/\j in {1/2,3/4} \draw[light,line width=1pt] (p\i)--(p\j);
+%        \only<1>{\draw[light,line width=1pt] (p1)--(p3);
+%          \foreach \i/\j in {0/1,0/2,0/4,2/3} \draw[good,line width=2.5pt] (p\i)--(p\j);}
+%        \only<2->{\draw[good,line width=2.5pt] (p0)--(p4);
+%          \foreach \i/\j in {0/1,0/2,2/3} \draw[hl,line width=3pt] (p\i)--(p\j);
+%          \draw[hl,line width=3pt,dash pattern=on 5pt off 3pt] (p1)--(p3)
+%            node[midway,below,font=\small] {$e$};}
+%        \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.06);
+%      \end{tikzpicture}\\[0.5em]
+%      {\small\only<1>{\textcolor{good}{a spanning tree $I$}}\only<2>{\HL{$C(I,e)$: the cycle closed by $e$}}}}%
+%      \only<3>{%
+%      \begin{tikzpicture}[scale=0.62]
+%        \market{a/Y/good/2.5,b/X/good/2.5,c/Z/good/2.5}
+%        \begin{pgfonlayer}{background}
+%          \draw[hl,opacity=0.35,line width=9pt] (a)--(Y);
+%          \draw[hl,opacity=0.35,line width=9pt] (a)--(X);
+%        \end{pgfonlayer}
+%        \propose{a}{X}
+%        \ring{a}{wcol}
+%      \end{tikzpicture}\\[0.5em]
+%      {\small\textcolor{good}{matching $I$}\ \ in $\M_W$:\\ \HL{$C_W(I,aX)=\{aX,aY\}$}}}
+%    \end{column}
+%    \begin{column}{0.64\textwidth}\small
+%      \begin{defn}[Circuit]
+%        A \textbf{circuit} is a minimal dependent set:\\
+%        $C\notin\I$, but $C-f\in\I$ for every $f\in C$.
+%      \end{defn}
+%      \uncover<2->{%
+%      \begin{lem}[unique circuit]
+%        If $I\in\I$ and $I+e\notin\I$, then $I+e$ contains a unique circuit $C(I,e)$, and
+%        \[I+e-f\in\I\iff f\in C(I,e).\]
+%      \end{lem}}
+%    \end{column}
+%  \end{columns}
+%\end{frame}
+%
+%% ====================================================== S07 · Fleiner ===
+%\begin{frame}{Fleiner: matroid kernels}
+%  \begin{columns}[c]
+%    \begin{column}{0.45\textwidth}\centering
+%      \begin{tikzpicture}[scale=0.5]
+%        \market{a/X/good/2.5,b/Z/good/2.5,c/Y/good/2.5}
+%        \wpref[0.5]{a}{X\succ Y\succ Z}\wpref[0.5]{b}{X\succ Z\succ Y}\wpref[0.5]{c}{Y\succ X\succ Z}
+%        \fpref[0.5]{X}{a\succ b\succ c}\fpref[0.5]{Y}{c\succ a\succ b}\fpref[0.5]{Z}{b\succ c\succ a}
+%        \begin{pgfonlayer}{background}
+%          \draw[fcol,opacity=0.3,line width=9pt] (a)--(X);
+%          \draw[fcol,opacity=0.3,line width=9pt] (b)--(X);
+%        \end{pgfonlayer}
+%        \propose{b}{X}
+%        \ring{X}{fcol}
+%      \end{tikzpicture}\\[0.6em]
+%    \end{column}
+%    \begin{column}{0.53\textwidth}
+%      \begin{defn}[Fleiner]
+%        $I\in\I_1\cap\I_2$ is an \HL{\bfseries $\M_1\M_2$-kernel} if every $e\notin I$
+%        is dominated by some side $k$:\\[0.2em]
+%        \centerline{\HL{$I+e\notin\I_k\quad\text{and}\quad f\succeq_k e\ \ \forall f\in C_k(I,e)$}}
+%      \end{defn}
+%      \uncover<2->{%
+%      \begin{thm}[Fleiner 2001]
+%        A kernel always exists, and a matroid version of deferred acceptance finds one.
+%      \end{thm}}
+%    \end{column}
+%  \end{columns}
+%\end{frame}
+%
