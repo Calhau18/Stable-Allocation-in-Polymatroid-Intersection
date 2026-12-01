@@ -18,7 +18,7 @@
     \end{column}
     \begin{column}{0.4\textwidth}\centering
       \begin{tikzpicture}[scale=1.8]
-        \polyaxes\polypent\node[hl] at (0.3,1.2) {$P(f)$};
+        \polyaxes\polypent\node[hl] at (0.3,0.22) {$P(f)$};
         \only<1>{\ptx{0.6}{0.5}\grow{0.6}{0.5}{0.5,0}\grow{0.6}{0.5}{0,0.5}}
         \only<2>{\ptx{1.5}{0.3}\blocked{1.5}{0.3}{0.3,0}\grow{1.5}{0.3}{0,0.5}}
         \only<3>{\ptx{1.2}{0.8}\blocked{1.2}{0.8}{0.3,0}\blocked{1.2}{0.8}{0,0.3}}
@@ -48,7 +48,7 @@
     \end{column}
     \begin{column}{0.48\textwidth}\centering
       \begin{tikzpicture}[scale=1.45]
-        \polyaxes\polypent\node[hl] at (0.3,1.2) {$P(f)$};
+        \polyaxes\polypent\node[hl] at (0.3,0.22) {$P(f)$};
         \only<1>{\ptx{1.2}{0.8}}
         \only<2>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.5,0.8)
             node[midway,above,font=\scriptsize] {$+aX$};
@@ -86,6 +86,8 @@
       \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
     \only<4>{\propose[good]{b}{Z}}
   \end{tikzpicture}\\[0.8em]
+  \only<1>{\W{$\mathrm{sat}_W(x)=\{aX,aY,aZ,cX,cY,cZ\}$}\\[0.2em]
+    \F{$\mathrm{sat}_F(x)=\{aY,bY,cY\}$}}%
   \only<2>{\W{workers' side: $\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\
     {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
   \only<3>{\F{firms' side: $\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\
