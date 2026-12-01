@@ -147,12 +147,26 @@
   node[pos=1.25,bad,font=\bfseries\small] {$\times$};}
 
 % one worker a with two pairs aX, aY (amounts), cap 2
-\newcommand{\amini}[2]{%
+% optional [c]: also draw firm tanks on X and Y with capacity c
+\newcommand{\amini}[3][]{%
   \node[wnode] (a) at (0,0) {a};
   \node[fnode] (X) at (2.4,0.9) {X};
   \node[fnode] (Y) at (2.4,-0.9) {Y};
-  \xedges{a/X/#1,a/Y/#2}
-  \tank{a}{-}{2}{#1+#2}{wcol}{wfill}}
+  \xedges{a/X/#2,a/Y/#3}
+  \tank{a}{-}{2}{#2+#3}{wcol}{wfill}%
+  \if\relax\detokenize{#1}\relax\else
+    \tank{X}{+}{#1}{#2}{fcol}{ffill}\tank{Y}{+}{#1}{#3}{fcol}{ffill}\fi}
+
+% one worker a (cap 2) with three pairs aX, aY, aZ; firm caps 1.5
+\newcommand{\aminithree}[3]{%
+  \node[wnode] (a) at (0,0) {a};
+  \node[fnode] (X) at (2.4,1.3) {X};
+  \node[fnode] (Y) at (2.4,0) {Y};
+  \node[fnode] (Z) at (2.4,-1.3) {Z};
+  \xedges{a/X/#1,a/Y/#2,a/Z/#3}
+  \tank{a}{-}{2}{#1+#2+#3}{wcol}{wfill}%
+  \tank{X}{+}{1.5}{#1}{fcol}{ffill}\tank{Y}{+}{1.5}{#2}{fcol}{ffill}%
+  \tank{Z}{+}{1.5}{#3}{fcol}{ffill}}
 
 % ------------------------------------------- definition / theorem boxes ---
 % \begin{defn}[name] ... \end{defn}   purple (hl)

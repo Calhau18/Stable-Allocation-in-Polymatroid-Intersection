@@ -132,7 +132,7 @@
   \end{columns}
 \end{frame}
 
-% ====================================================== S08 · rank ===
+% ============================================================ rank ===
 \begin{frame}{Rank function}
   \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
   \begin{columns}[c]
@@ -156,14 +156,124 @@
         \centerline{$r(A) + r(B) \ge r(A \cup B) + r(A \cap B)$}
       \end{lem}}
       \uncover<3->{%
-      \begin{defn}[Polymatroid]
-        $(E,f)$ with $f:2^E\to\mathbb R$ such that\\[0.2em]
-        \small\begin{tabular}{@{}l@{\qquad}l@{}}
-          $f(\emptyset)=0$ & \muted{normalized}\\
-          $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$ & \muted{monotone}\\
-          $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$ & \muted{submodular}
-        \end{tabular}
+        \begin{observation}
+          The independence structure is determined by the rank function:\\[0.2em]
+          \centerline{$I\in\I\iff |I| = r(I)$}
+        \end{observation}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================== polymatroid ===
+\begin{frame}{Polymatroid}
+  How to generalize matroids to fractional amounts?\\[0.5em]
+
+  \begin{defn}[Polymatroid]
+    Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that
+    \begin{itemize}
+      \item \textbf{Normalization}: $f(\emptyset)=0$ \\
+      \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$ \\
+      \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$ 
+    \end{itemize}
+  \end{defn}\vspace{0.5em}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.6\textwidth}
+      \textbf{Matroids}: Integer valued; $f(\{e\}) \le 1$ for all $e\in E$.
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \textbf{Polymatroids}: Real valued.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================= fractional amounts ===
+\begin{frame}{Polymatroid for fractional assignments}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}\centering
+      \begin{tikzpicture}[scale=0.85]
+        \market{}
+        \only<2->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
+        \only<1>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
+        \only<2->{\wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1.5,Y/2/1.5,Z/2/1}}
+        \only<3>{\begin{pgfonlayer}{background}
+          \foreach \f in {X,Y,Z} \draw[hl,opacity=0.3,line width=8pt] (a)--(\f);\end{pgfonlayer}}
+        \only<4>{\begin{pgfonlayer}{background}
+          \foreach \w in {a,b} \draw[hl,opacity=0.3,line width=8pt] (\w)--(X);\end{pgfonlayer}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \uncover<2->{
+        $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
+        \W{$f_W(A)$} = the most the workers can put on $A$
+      }\\[1em]
+      \only<3>{\HL{$f_W(\{aX,aY,aZ\})=2$}}
+      \only<4>{\HL{$f_W(\{aX,bX\})=4$}}
+      \uncover<5->{%
+      \begin{defn}[Independence polytope]
+        \small$P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
       \end{defn}}
+      
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 2D polytope ===
+\begin{frame}{A picture of a polymatroid}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.8]
+        \only<1>{\amini[1.5]{0}{0}}\only<2->{\amini[1.5]{1.0}{0.8}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.6\textwidth}\centering
+      \begin{tikzpicture}[scale=1.8]
+        \polyaxes
+          \polypent
+          \draw[muted,dashed] (1.5,0)--(1.5,2.1) node[above,font=\scriptsize] {$f(\{aX\})=1.5$};
+          \draw[muted,dashed] (0,1.5)--(2.1,1.5) node[right,font=\scriptsize] {$f(\{aY\})=1.5$};
+          \draw[muted,dashed] (0,2)--(2,0) node[right,font=\scriptsize,pos=0.85] {$f(\{aX,aY\})=2$};
+          \node[hl] at (0.45,0.35) {$P(f)$};
+          \only<2>{\ptx{1.0}{0.8}\node[hl,above right,font=\small] at (1.0,0.8) {$x$};}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== S11 · 3D polytope ===
+% the outward faces: three firm caps (#1) and the worker-a face (#2)
+% worker a <= 2, each firm <= 1.5 (same numbers as the 2D slide)
+\newcommand{\polyfaces}[2]{%
+  \filldraw[ink,fill=#1] (1.5,0,0)--(1.5,0.5,0)--(1.5,0,0.5)--cycle;
+  \filldraw[ink,fill=#1] (0,1.5,0)--(0.5,1.5,0)--(0,1.5,0.5)--cycle;
+  \filldraw[ink,fill=#1] (0,0,1.5)--(0.5,0,1.5)--(0,0.5,1.5)--cycle;
+  \filldraw[ink,fill=#2] (1.5,0.5,0)--(0.5,1.5,0)--(0,1.5,0.5)--(0,0.5,1.5)--(0.5,0,1.5)--(1.5,0,0.5)--cycle;}
+
+\begin{frame}{Three pairs: a 3D polytope}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.8]
+        \only<1>{\aminithree{0}{0}{0}}\only<2->{\aminithree{0.8}{0.6}{0.3}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1.1cm,0cm)},z={(0cm,1.1cm)},scale=1.2,
+          line join=round]
+        \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(2.3,0,0) node[below left] {$x_{aX}$};
+        \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(0,2.1,0) node[right] {$x_{aY}$};
+        \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(0,0,2.3) node[above] {$x_{aZ}$};
+        \polyfaces{fcol!30}{hl!15}
+        \draw[ink] (1.5,0,0)--(0,0,0) (0,1.5,0)--(0,0,0) (0,0,1.5)--(0,0,0);
+        \node[hl] at (0.2,0.45,0.95) {$P(f)$};
+        \draw[muted] (1.5,0.12,0.12)--++(0,-0.9,0) node[left,font=\scriptsize] {$f(\{aX\})=1.5$};
+        \draw[muted] (0.3,0.5,1.1)--(0,-0.5,1.9) node[left,font=\scriptsize] {$f(\{aX,aY,aZ\})=2$};
+        \only<2>{\draw[hl,densely dotted] (0.8,0.6,0.3)--(0.8,0.6,0);
+          \shade[ball color=hl] (0.8,0.6,0.3) circle (1.5pt) node[right=1pt,font=\small] {$x$};}
+      \end{tikzpicture}
     \end{column}
   \end{columns}
 \end{frame}
