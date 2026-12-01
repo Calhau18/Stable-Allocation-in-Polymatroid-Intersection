@@ -32,14 +32,14 @@
 % ====================================================== S13 · dependence ===
 \begin{frame}{Dependence: who has to make room?}
   \begin{defn}[Dependence]
+    \centering
     For $u\in\mathrm{sat}(x)$:\quad
     $\mathrm{dep}(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
     \muted{\small the elements we can lower to make room for more $u$}
   \end{defn}
   \begin{columns}[c]
-    \begin{column}{0.58\textwidth}
+    \begin{column}{0.50\textwidth}
       \centering
-      {\small $aX$ is saturated. Which elements can we lower to make room for more $aX$?}\\[0.2em]
       \begin{tikzpicture}[scale=0.62]
         \only<1-2>{\amini[1.5]{1.2}{0.8}}\only<3>{\amini[1.5]{1.5}{0.5}}
       \end{tikzpicture}\\[0.2em]
@@ -48,7 +48,7 @@
       \only<3>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
         \muted{\small now $aX$ is blocked by firm $X$'s cap: lowering $aY$ does not help}}
     \end{column}
-    \begin{column}{0.4\textwidth}\centering
+    \begin{column}{0.48\textwidth}\centering
       \begin{tikzpicture}[scale=1.5]
         \polyaxes\polypent
         \only<1>{\ptx{1.2}{0.8}}
