@@ -36,7 +36,6 @@
     $\mathrm{dep}(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
     \muted{\small the elements we can lower to make room for more $u$}
   \end{defn}
-  \vspace*{-1.2em}
   \begin{columns}[c]
     \begin{column}{0.50\textwidth}
       \centering
@@ -55,15 +54,19 @@
       \begin{tikzpicture}[scale=1.45]
         \polyaxes\polypent
         \only<1>{\ptx{1.2}{0.8}}
-        \only<2>{\draw[-{Stealth},good,line width=1.1pt] (1.2,0.8)--(1.5,0.8)
-            node[midway,above,font=\small] {$+aX$};
-          \draw[-{Stealth},bad,line width=1.1pt] (1.5,0.8)--(1.5,0.5)
-            node[midway,right,font=\small] {$-aY$};
+        \only<2>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.5,0.8)
+            node[midway,above,font=\scriptsize] {$+aX$};
+          \draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.5,0.8)--(1.5,0.5)
+            node[midway,right,font=\scriptsize] {$-aY$};
+          \draw[-{Stealth},good,line width=1.5pt] (1.2,0.8)--(1.5,0.5)
+            node[midway,right,font=\small] {};
           \ptx{1.2}{0.8}\ptx{1.5}{0.5}}
-        \only<3>{\draw[-{Stealth},good,line width=1.1pt] (1.2,0.8)--(1.2,1.1)
-            node[midway,right,font=\small] {$+aY$};
-          \draw[-{Stealth},bad,line width=1.1pt] (1.2,1.1)--(0.9,1.1)
-            node[midway,above,font=\small] {$-aX$};
+        \only<3>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.2,1.1)
+            node[midway,right,font=\scriptsize] {$+aY$};
+          \draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,1.1)--(0.9,1.1)
+            node[midway,above,font=\scriptsize] {$-aX$};
+          \draw[-{Stealth},good,line width=1.5pt] (1.2,0.8)--(0.9,1.1)
+            node[midway,above,font=\small] {};
           \ptx{1.2}{0.8}\ptx{0.9}{1.1}}
         \only<4>{\ptx{1.5}{0.5}\draw[-{Stealth},bad,line width=1.1pt] (1.5,0.5) -- ++(0.2,-0.2)
             node[pos=1.25,bad,font=\bfseries\small] {$\times$};}
