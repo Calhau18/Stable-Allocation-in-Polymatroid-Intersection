@@ -41,23 +41,32 @@
     \begin{column}{0.50\textwidth}
       \centering
       \begin{tikzpicture}[scale=0.62]
-        \only<1-2>{\amini[1.5]{1.2}{0.8}}\only<3>{\amini[1.5]{1.5}{0.5}}
+        \only<1-3>{\amini[1.5]{1.2}{0.8}}\only<4>{\amini[1.5]{1.5}{0.5}}
       \end{tikzpicture}\\[0.2em]
-      \only<2>{{\small\textcolor{good}{$+aX,\ -aY$} \muted{slides along the face, by the exchange capacity}}\\[0.2em]
+      \only<2>{{\small\textcolor{good}{$+aX$}, \textcolor{bad}{$-aY$}:
+        \muted{slide along the face}}\\[0.2em]
         {\large\HL{$\mathrm{dep}(x,aX)=\{aX,aY\}$}}}%
-      \only<3>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
+      \only<3>{{\small\textcolor{good}{$+aY$}, \textcolor{bad}{$-aX$}:
+        \muted{slide the other way}}\\[0.2em]
+        {\large\HL{$\mathrm{dep}(x,aY)=\{aX,aY\}$}}}%
+      \only<4>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}\\[0.3em]
         \muted{\small now $aX$ is blocked by firm $X$'s cap: lowering $aY$ does not help}}
     \end{column}
     \begin{column}{0.48\textwidth}\centering
       \begin{tikzpicture}[scale=1.5]
         \polyaxes\polypent
         \only<1>{\ptx{1.2}{0.8}}
-        \only<2>{\draw[muted,line width=0.8pt] (1.2,0.8)--(1.5,0.5);
-          \draw[-{Stealth},good,line width=2pt] (1.2,0.8)--(1.48,0.52);
-          \ptx{1.2}{0.8}\ptx{1.5}{0.5}
-          \draw[decorate,decoration={brace,amplitude=4pt},hl,line width=1pt] (1.27,0.87)--(1.57,0.57);
-          \node[hl,anchor=west,font=\small] at (1.5,0.85) {$\bar c(x,aX,aY)=0.3$};}
-        \only<3>{\ptx{1.5}{0.5}\blocked{1.5}{0.5}{0.2,-0.2}}
+        \only<2>{\draw[-{Stealth},good,line width=1.8pt] (1.2,0.8)--(1.5,0.8)
+            node[midway,above,font=\small] {$+aX$};
+          \draw[-{Stealth},bad,line width=1.8pt] (1.5,0.8)--(1.5,0.5)
+            node[midway,right,font=\small] {$-aY$};
+          \ptx{1.2}{0.8}\ptx{1.5}{0.5}}
+        \only<3>{\draw[-{Stealth},good,line width=1.8pt] (1.2,0.8)--(1.2,1.1)
+            node[midway,right,font=\small] {$+aY$};
+          \draw[-{Stealth},bad,line width=1.8pt] (1.2,1.1)--(0.9,1.1)
+            node[midway,above,font=\small] {$-aX$};
+          \ptx{1.2}{0.8}\ptx{0.9}{1.1}}
+        \only<4>{\ptx{1.5}{0.5}\blocked{1.5}{0.5}{0.2,-0.2}}
       \end{tikzpicture}
     \end{column}
   \end{columns}
