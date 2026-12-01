@@ -109,7 +109,6 @@
   \tcbset{iybox/.append style={before skip=0.35em,after skip=0.35em}}
   \begin{columns}[c]
     \begin{column}{0.34\textwidth}\centering
-      \only<1-2>{%
       \begin{tikzpicture}[scale=1.5]
         \foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
         \foreach \i/\j in {1/2,3/4} \draw[light,line width=1pt] (p\i)--(p\j);
@@ -121,18 +120,8 @@
             node[midway,below,font=\small] {$e$};}
         \foreach \i in {0,...,4} \fill[ink] (p\i) circle (0.06);
       \end{tikzpicture}\\[0.5em]
-      {\small\only<1>{\textcolor{good}{a spanning tree $I$}}\only<2>{\HL{$C(I,e)$: the cycle closed by $e$}}}}%
-      \only<3>{%
-      \begin{tikzpicture}[scale=0.62]
-        \market{a/Y/good/2.5,b/X/good/2.5,c/Z/good/2.5}
-        \begin{pgfonlayer}{background}
-          \draw[hl,opacity=0.35,line width=9pt] (a)--(Y);
-          \draw[hl,opacity=0.35,line width=9pt] (a)--(X);
-        \end{pgfonlayer}
-        \propose{a}{X}
-        \ring{a}{wcol}
-      \end{tikzpicture}\\[0.5em]
-      {\small\textcolor{good}{matching $I$}\ \ in $\M_W$:\\ \HL{$C_W(I,aX)=\{aX,aY\}$}\\ \HL{$=\mathrm{dep}_{r_W}(\chi_I,aX)$}}}
+      {\small\only<1>{\textcolor{good}{a spanning tree $I$}}\only<2>{\HL{$C(I,e)$: the cycle closed by $e$}}%
+        \only<3>{\HL{$C(I,e)=\mathrm{dep}_r(\chi_I,e)$}}}
     \end{column}
     \begin{column}{0.64\textwidth}\small
       \begin{defn}[Circuit]
