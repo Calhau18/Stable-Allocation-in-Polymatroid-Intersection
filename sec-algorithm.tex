@@ -28,12 +28,12 @@
       \node[below=3pt,lab] at (n\i) {$\n$};
       \node[above=3pt,font=\bfseries,\ifodd\i bad\else good\fi] at (n\i) {$\s$};}
     \foreach \i/\j/\c/\t in {0/1/fcol/f,1/2/wcol/h,2/3/fcol/f,3/4/wcol/h}
-      \draw[xs,\c] (n\i) to[bend left=35] node[above,lab] {$\bar c_\t>0$} (n\j);
+      \draw[xs,\c] (n\i) to[bend left=35] node[above,lab] {$\mathrm{dep}_\t$} (n\j);
     \node[muted,anchor=west,lab,align=left] at (9.6,0) {$u_2\notin\mathrm{sat}_f(x)$\\$\Rightarrow$ Augment};
   \end{tikzpicture}\\[1.2em]
   \begin{tabular}{@{}l@{\quad}l@{}}
-    \uncover<2->{\textcolor{good}{\bfseries Augment}} & \uncover<2->{$u_{k-1}\notin\mathrm{sat}_f(x)$: raise all $u_i$, lower all $v_i$ by the path capacity}\\[0.3em]
-    \uncover<3->{\HL{\bfseries Cycle}} & \uncover<3->{some $v$ or $u$ repeats: push around the cycle by its capacity}\\[0.3em]
+    \uncover<2->{\textcolor{good}{\bfseries Augment}} & \uncover<2->{$u_{k-1}\notin\mathrm{sat}_f(x)$: raise all $u_i$, lower all $v_i$}\\[0.3em]
+    \uncover<3->{\HL{\bfseries Cycle}} & \uncover<3->{some $v$ or $u$ repeats: push around the cycle}\\[0.3em]
     \uncover<4->{\F{\bfseries Self-loop}} & \uncover<4->{$v_k=u_{k-1}$: $F$ prefers $u_{k-1}$ to everything it could lower; move it to $R$}
   \end{tabular}\\[1em]
   \uncover<5->{\small Every lowered $v_i$ moves from $D$ to $R$ for good.\quad
@@ -69,14 +69,14 @@
         $\succ_H$, $\succ_F$: any total orders consistent with the agents' lists.\par\medskip
         $x=0$, $D=R=\emptyset$.}%
       \only<2-6>{%
-        \uncover<2->{$e^*=aX$: $aX\notin\mathrm{sat}_f$, so \textcolor{good}{Augment}$(aX)$, $\alpha=2$}\par\smallskip
-        \uncover<3->{$e^*=bY$: \textcolor{good}{Augment}$(bY)$, $\alpha=2$}\par\smallskip
+        \uncover<2->{$e^*=aX$: $aX\notin\mathrm{sat}_f$, so \textcolor{good}{Augment}$(aX)$}\par\smallskip
+        \uncover<3->{$e^*=bY$: \textcolor{good}{Augment}$(bY)$}\par\smallskip
         \uncover<4->{$e^*=cX$: $X$ full.\ $v_1=\mathrm{next}_f(x,cX)=aX$,\
           $u_1=\mathrm{next}_h(D,x,aX)=cX=u_0$.\par
-          \HL{Cycle}$(cX,aX)$ by $\bar c_h(x,cX,aX)=1$;\ $aX\to R$}\par\smallskip
+          \HL{Cycle}$(cX,aX)$;\ $aX\to R$}\par\smallskip
         \uncover<5->{$e^*=aY$: $Y$ full.\ $v_1=bY$,\ $u_1=aY=u_0$.\par
-          \HL{Cycle}$(aY,bY)$ by $\bar c_h(x,aY,bY)=1$;\ $bY\to R$}\par\smallskip
-        \uncover<6->{$e^*=bZ$: $Z$ has room.\ \textcolor{good}{Augment}$(bZ)$ by $\hat c_h(x,bZ)=1$}}%
+          \HL{Cycle}$(aY,bY)$;\ $bY\to R$}\par\smallskip
+        \uncover<6->{$e^*=bZ$: $Z$ has room.\ \textcolor{good}{Augment}$(bZ)$}}%
       \only<7>{%
         $cY, aZ, bX, cZ$ enter $D$ already $h$-saturated.\par\medskip
         $R=\{aX,bY\}$: $f$-saturated, $\mathrm{dep}_f\succeq_F e$.\par
@@ -102,7 +102,7 @@
     \begin{column}{0.48\textwidth}
       \uncover<2->{%
       \begin{lem}[Iwata--Yokoi]
-      {\scriptsize After each Augment / Cycle, by its capacity, one of:
+      {\scriptsize After each Augment / Cycle, one of:
       \begin{itemize}\setlength\itemsep{0pt}
         \item $e^*$ becomes $h$-saturated \muted{($\le|E|$ times)}
         \item $u_{k-1}$ becomes $f$-saturated \muted{($\le|E|$: $\mathrm{sat}_f$ only grows)}
@@ -118,7 +118,7 @@
     \begin{minipage}{0.25\linewidth}\centering{\LARGE\F{$O(n^3\gamma)$}}\end{minipage}\hfill
     \begin{minipage}{0.72\linewidth}\scriptsize
       $\le 2(|E|+|E|^2)$ Augment/Cycle calls and $\le|E|$ Self-loops, each $O(|E|\gamma)$.\\
-      $n=|E|$, $\gamma$ = time for saturation \& exchange capacities.\\
+      $n=|E|$, $\gamma$ = time to compute $\mathrm{sat}$ \& $\mathrm{dep}$.\\
       \muted{Same bound as the best known algorithm for polymatroid intersection itself (Fujishige--Zhang).}
     \end{minipage}
   \end{thm}}
