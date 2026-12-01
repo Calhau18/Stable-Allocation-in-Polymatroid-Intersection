@@ -4,15 +4,18 @@
 \begin{frame}{Saturation: who can still grow?}
   \begin{columns}[c]
     \begin{column}{0.48\textwidth}
+      \centering
+      \begin{defn}[Saturation]
+        $\mathrm{sat}(x)=\{e : x+\alpha\chi_e\notin P(\rho)\ \ \forall\alpha>0\}$\\
+        \muted{\small $x(e)$ cannot increase without leaving $P(\rho)$}
+      \end{defn}
       {\Large\HL{$\mathrm{sat}(x)=
         \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
       \begin{tikzpicture}[scale=0.8]
         \only<1>{\amini[1.5]{0.6}{0.5}}\only<2>{\amini[1.5]{1.5}{0.3}}\only<3>{\amini[1.5]{1.2}{0.8}}
       \end{tikzpicture}\\[0.3em]
-      {\small\muted{firms: $\le 1.5$ each}\par
-      \muted{\only<1>{\strut}\only<2>{firm $X$ is full}%
-      \only<3>{worker $a$ is full: both pairs saturated}}\par}\medskip
-      $e\in\mathrm{sat}(x)$: $x(e)$ cannot increase without leaving $P(\rho)$
+      {\muted{\only<1>{\strut}\only<2>{firm $X$ is full}%
+      \only<3>{worker $a$ is full: both pairs saturated}}\par}
     \end{column}
     \begin{column}{0.5\textwidth}\centering
       \begin{tikzpicture}[scale=1.8]
