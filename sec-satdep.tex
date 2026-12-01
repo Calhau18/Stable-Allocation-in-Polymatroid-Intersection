@@ -7,10 +7,10 @@
       \centering
       \begin{defn}[Saturation]
         \centering
-        $\mathrm{sat}(x)=\{e \in E : x+\alpha\chi_e\notin P(f), \ \forall\alpha>0\}$\\
+        $\mathrm{sat}_f(x)=\{e \in E : x+\alpha\chi_e\notin P(f), \ \forall\alpha>0\}$\\
         \muted{\small $x(e)$ cannot increase without leaving $P(f)$}
       \end{defn}\vspace{0.5em}
-      {\Large\HL{$\mathrm{sat}(x)=
+      {\Large\HL{$\mathrm{sat}_f(x)=
         \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
       \begin{tikzpicture}[scale=0.8]
         \only<1>{\amini[1.5]{0.6}{0.5}}\only<2>{\amini[1.5]{1.5}{0.3}}\only<3>{\amini[1.5]{1.2}{0.8}}
@@ -18,7 +18,7 @@
     \end{column}
     \begin{column}{0.4\textwidth}\centering
       \begin{tikzpicture}[scale=1.8]
-        \polyaxes\polypent
+        \polyaxes\polypent\node[hl] at (0.3,1.2) {$P(f)$};
         \only<1>{\ptx{0.6}{0.5}\grow{0.6}{0.5}{0.5,0}\grow{0.6}{0.5}{0,0.5}}
         \only<2>{\ptx{1.5}{0.3}\blocked{1.5}{0.3}{0.3,0}\grow{1.5}{0.3}{0,0.5}}
         \only<3>{\ptx{1.2}{0.8}\blocked{1.2}{0.8}{0.3,0}\blocked{1.2}{0.8}{0,0.3}}
@@ -32,8 +32,8 @@
   \vspace*{-0.3em}
   \begin{defn}[Dependence]
     \centering
-    For $u\in\mathrm{sat}(x)$:\quad
-    $\mathrm{dep}(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
+    For $u\in\mathrm{sat}_f(x)$:\quad
+    $\mathrm{dep}_f(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
     \muted{\small the elements we can lower to make room for more $u$}
   \end{defn}
   \begin{columns}[c]
@@ -42,17 +42,13 @@
       \begin{tikzpicture}[scale=0.8]
         \only<1-3>{\amini[1.5]{1.2}{0.8}}\only<4>{\amini[1.5]{1.5}{0.5}}
       \end{tikzpicture}\\[0.2em]
-      \only<2>{{\small\textcolor{good}{$+aX$}, \textcolor{bad}{$-aY$}:
-        \muted{slide along the face}}\\[0.2em]
-        {\large\HL{$\mathrm{dep}(x,aX)=\{aX,aY\}$}}}%
-      \only<3>{{\small\textcolor{good}{$+aY$}, \textcolor{bad}{$-aX$}:
-        \muted{slide the other way}}\\[0.2em]
-        {\large\HL{$\mathrm{dep}(x,aY)=\{aX,aY\}$}}}%
-      \only<4>{{\large\HL{$\mathrm{dep}(x,aX)=\{aX\}$}}}
+      \only<2>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX,aY\}$}}}%
+      \only<3>{{\large\HL{$\mathrm{dep}_f(x,aY)=\{aX,aY\}$}}}%
+      \only<4>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX\}$}}}
     \end{column}
     \begin{column}{0.48\textwidth}\centering
       \begin{tikzpicture}[scale=1.45]
-        \polyaxes\polypent
+        \polyaxes\polypent\node[hl] at (0.3,1.2) {$P(f)$};
         \only<1>{\ptx{1.2}{0.8}}
         \only<2>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.5,0.8)
             node[midway,above,font=\scriptsize] {$+aX$};
@@ -75,6 +71,31 @@
   \end{columns}
 \end{frame}
 
+
+
+% ====================================================== S14 · in the market ===
+\begin{frame}{Saturation \& dependence for matching}
+  \centering
+  \begin{tikzpicture}[scale=0.8]
+    \market{}
+    \xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
+    \wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1,Y/2/2,Z/2/1}
+    \only<2>{\propose{a}{Z}\ring{a}{wcol}
+      \begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=9pt] (a)--(\f);\end{pgfonlayer}}
+    \only<3>{\propose{b}{Y}\ring{Y}{fcol}
+      \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
+    \only<4>{\propose[good]{b}{Z}}
+  \end{tikzpicture}\\[0.8em]
+  \only<2>{\W{workers' side: $\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\
+    {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
+  \only<3>{\F{firms' side: $\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\
+    {\small\muted{$Y$ is full: room for $bY$ only by lowering $aY$}}}%
+  \only<4>{\textcolor{good}{$bZ\notin\mathrm{sat}_W(x)\cup\mathrm{sat}_F(x)$}\\
+    {\small\muted{$b$ and $Z$ both have room: $bZ$ can simply grow}}}
+\end{frame}
+
+% ==========================================================================
+
 \begin{frame}{Saturation and dependence in general}
   \vfill
   \begin{defn}[saturation, dependence; $x\in P(f)$]
@@ -95,28 +116,7 @@
   \vfill
 \end{frame}
 
-% ====================================================== S14 · in the market ===
-\begin{frame}{Saturation \& dependence in the market}
-  \centering
-  \begin{tikzpicture}[scale=0.8]
-    \market{}
-    \xedges{a/X/1,a/Y/1,b/Y/1,c/Z/1}
-    \wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1,Y/2/2,Z/2/1}
-    \only<2>{\propose{a}{Z}\ring{a}{wcol}
-      \begin{pgfonlayer}{background}\foreach \f in {X,Y} \draw[wcol,opacity=0.3,line width=9pt] (a)--(\f);\end{pgfonlayer}}
-    \only<3>{\propose{b}{Y}\ring{Y}{fcol}
-      \begin{pgfonlayer}{background}\draw[fcol,opacity=0.3,line width=9pt] (a)--(Y);\end{pgfonlayer}}
-    \only<4>{\propose[good]{b}{Z}}
-  \end{tikzpicture}\\[0.8em]
-  \only<2>{\W{workers' side: $\mathrm{dep}_W(x,aZ)=\{aZ,aX,aY\}$}\\
-    {\small\muted{$a$ is full: room for $aZ$ only by lowering $aX$ or $aY$}}}%
-  \only<3>{\F{firms' side: $\mathrm{dep}_F(x,bY)=\{bY,aY\}$}\\
-    {\small\muted{$Y$ is full: room for $bY$ only by lowering $aY$}}}%
-  \only<4>{\textcolor{good}{$bZ\notin\mathrm{sat}_W(x)\cup\mathrm{sat}_F(x)$}\\
-    {\small\muted{$b$ and $Z$ both have room: $bZ$ can simply grow}}}
-\end{frame}
-
-% ====================================================== S15 · stability ===
+% ============================================================ stability ===
 \begin{frame}{Stable allocations}
   \begin{defn}[Stable allocation]
   $x\in P(f_1)\cap P(f_2)$ is \textbf{stable} if every $e\in E$ is blocked by some side $k$:\\[0.1em]
