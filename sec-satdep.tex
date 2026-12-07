@@ -1,13 +1,23 @@
 \section{2 \textperiodcentered{} Saturation \& dependence}
 
 % ====================================================== S12 · saturation ===
-\begin{frame}[t]{Saturation: who can still grow?}
+\begin{frame}[t]{Saturation and Dependence}
+  % layout: [top: definition for this step] \vfill [bottom: content] \vfill; all blocks \only
+  \only<1-3>{%
   \begin{defn}[Saturation]
     \centering
     $\mathrm{sat}_f(x)=\{e \in E : x+\alpha\chi_e\notin P(f), \ \forall\alpha>0\}$\\
     \muted{\small $x(e)$ cannot increase without leaving $P(f)$}
-  \end{defn}
+  \end{defn}}%
+  \only<4->{%
+  \begin{defn}[Dependence]
+    \centering
+    For $u\in\mathrm{sat}_f(x)$:\quad
+    $\mathrm{dep}_f(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
+    \muted{\small the elements we can lower to make room for more $u$}
+  \end{defn}}%
   \vfill
+  \only<1-3>{%
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.5\textwidth}
       \centering
@@ -25,55 +35,44 @@
         \only<3>{\ptx{1.2}{0.8}\blocked{1.2}{0.8}{0.3,0}\blocked{1.2}{0.8}{0,0.3}}
       \end{tikzpicture}
     \end{column}
-  \end{columns}
-  \vfill
-\end{frame}
-
-% ====================================================== S13 · dependence ===
-\begin{frame}{Dependence: who has to make room?}
-  \vspace*{-0.3em}
-  \begin{defn}[Dependence]
-    \centering
-    For $u\in\mathrm{sat}_f(x)$:\quad
-    $\mathrm{dep}_f(x,u)=\{v\in E : x+\alpha(\chi_u-\chi_v)\in P(f) \text{ for some } \alpha>0\}$\\
-    \muted{\small the elements we can lower to make room for more $u$}
-  \end{defn}
-  \begin{columns}[c]
-    \begin{column}{0.50\textwidth}
+  \end{columns}}%
+  \only<4->{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.5\textwidth}
       \centering
       \begin{tikzpicture}[scale=0.8]
-        \only<1-3>{\amini[1.5]{1.2}{0.8}}\only<4>{\amini[1.5]{1.5}{0.5}}
-      \end{tikzpicture}\\[0.2em]
-      \only<2>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX,aY\}$}}}%
-      \only<3>{{\large\HL{$\mathrm{dep}_f(x,aY)=\{aX,aY\}$}}}%
-      \only<4>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX\}$}}}
+        \only<4-6>{\amini[1.5]{1.2}{0.8}}\only<7>{\amini[1.5]{1.5}{0.5}}
+      \end{tikzpicture}\par\bigskip
+      \only<4>{{\large\phantom{$\mathrm{dep}_f(x,aX)$}}}% keep the line's height
+      \only<5>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX,aY\}$}}}%
+      \only<6>{{\large\HL{$\mathrm{dep}_f(x,aY)=\{aX,aY\}$}}}%
+      \only<7>{{\large\HL{$\mathrm{dep}_f(x,aX)=\{aX\}$}}}
     \end{column}
     \begin{column}{0.48\textwidth}\centering
-      \begin{tikzpicture}[scale=1.45]
+      \begin{tikzpicture}[scale=1.3]
         \polyaxes\polypent\node[hl] at (0.3,0.22) {$P(f)$};
-        \only<1>{\ptx{1.2}{0.8}}
-        \only<2>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.5,0.8)
+        \only<4>{\ptx{1.2}{0.8}}
+        \only<5>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.5,0.8)
             node[midway,above,font=\scriptsize] {$+aX$};
           \draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.5,0.8)--(1.5,0.5)
             node[midway,right,font=\scriptsize] {$-aY$};
           \draw[-{Stealth},good,line width=1.5pt] (1.2,0.8)--(1.5,0.5)
             node[midway,right,font=\small] {};
           \ptx{1.2}{0.8}\ptx{1.5}{0.5}}
-        \only<3>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.2,1.1)
+        \only<6>{\draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,0.8)--(1.2,1.1)
             node[midway,right,font=\scriptsize] {$+aY$};
           \draw[-{Stealth[length=2.5pt]},muted,line width=0.5pt,dashed] (1.2,1.1)--(0.9,1.1)
             node[midway,above,font=\scriptsize] {$-aX$};
           \draw[-{Stealth},good,line width=1.5pt] (1.2,0.8)--(0.9,1.1)
             node[midway,above,font=\small] {};
           \ptx{1.2}{0.8}\ptx{0.9}{1.1}}
-        \only<4>{\ptx{1.5}{0.5}\draw[-{Stealth},bad,line width=1.1pt] (1.5,0.5) -- ++(0.2,-0.2)
+        \only<7>{\ptx{1.5}{0.5}\draw[-{Stealth},bad,line width=1.1pt] (1.5,0.5) -- ++(0.2,-0.2)
             node[pos=1.25,bad,font=\bfseries\small] {$\times$};}
       \end{tikzpicture}
     \end{column}
-  \end{columns}
+  \end{columns}}
+  \vfill
 \end{frame}
-
-
 
 % ====================================================== S14 · in the market ===
 \begin{frame}{Saturation \& dependence for matching}
