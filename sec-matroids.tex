@@ -210,18 +210,15 @@
     \end{column}
     \begin{column}{0.56\textwidth}
       \centering\small
-      \uncover<3-5>{
+      \only<3-5>{%
         $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
-        \W{$f_W(A)$} = the most the workers can put on $A$
-      }\\[0.5em]
-      \begin{overprint}
-      \onslide<4>\centering\HL{$f_W(\{aX,aY,aZ\})=2$}
-      \onslide<5>\centering\HL{$f_W(\{aX,bX\})=4$}
-      \onslide<6->
+        \W{$f_W(A)$} = the most the workers can put on $A$\par}
+      \only<4>{\vspace{0.5em}\HL{$f_W(\{aX,aY,aZ\})=2$}\par}
+      \only<5>{\vspace{0.5em}\HL{$f_W(\{aX,bX\})=4$}\par}
+      \only<6->{%
       \begin{defn}[Independence polytope]
         $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
-      \end{defn}
-      \end{overprint}
+      \end{defn}}
     \end{column}
   \end{columns}}
   \vfill
