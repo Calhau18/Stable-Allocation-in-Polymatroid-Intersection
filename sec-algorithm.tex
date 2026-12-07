@@ -116,38 +116,32 @@
 \end{frame}
 
 % ====================================================== A4 · complexity ===
-\begin{frame}{Why it is strongly polynomial}
-  \tcbset{iybox/.append style={before skip=0.25em,after skip=0.25em,
-    top=0.8mm,bottom=0.8mm}}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{remark}[unit-step DA]
-      {\scriptsize Eguchi--Fujishige--Tamura 2003: a generalized Gale--Shapley algorithm.
-      Finds a stable allocation, but there are instances needing a number of iterations
-      proportional to the capacities: pseudo-polynomial.}
-      \end{remark}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \uncover<2->{%
-      \begin{lem}[Iwata--Yokoi]
-      {\scriptsize After each Augment / Cycle, one of:
-      \begin{itemize}\setlength\itemsep{0pt}
-        \item $e^*$ becomes $W$-saturated \muted{($\le|E|$ times)}
-        \item $u_{k-1}$ becomes $F$-saturated \muted{($\le|E|$: $\mathrm{sat}_F$ only grows)}
-        \item a pointer moves: $\mathrm{next}_W$ goes down in $\succ_W$, or $\mathrm{next}_F$ goes up in $\succ_F$
-          \muted{($\le|E|$ moves per element)}
-      \end{itemize}}
-      \end{lem}}
-    \end{column}
-  \end{columns}
-  \vskip-0.4em
-  \uncover<3->{%
-  \begin{thm}[Iwata--Yokoi]
-    \begin{minipage}{0.25\linewidth}\centering{\LARGE\F{$O(n^3\gamma)$}}\end{minipage}\hfill
-    \begin{minipage}{0.72\linewidth}\scriptsize
-      $\le 2(|E|+|E|^2)$ Augment/Cycle calls and $\le|E|$ Self-loops, each $O(|E|\gamma)$.\\
-      $n=|E|$, $\gamma$ = time for one saturation or exchange capacity query.\\
-      \muted{Same bound as the best known algorithm for polymatroid intersection itself (Fujishige--Zhang).}
-    \end{minipage}
-  \end{thm}}
+\begin{frame}{How many proposal chains can run?}
+  Let $n=|E|$ be the number of worker--firm pairs.
+  \medskip
+
+  \begin{tabular}{@{}p{0.215\textwidth}@{\hspace{0.02\textwidth}}p{0.75\textwidth}@{}}
+    \textbf{Self-loop} & A refused pair leaves the active set for good.\\[0.4em]
+    \uncover<2->{\textbf{Augment or Cycle}} &
+      \uncover<2->{An endpoint becomes saturated.}\\
+    & \uncover<3->{Or the search advances to the next exchange in preference order.}
+  \end{tabular}
+  \vfill
+
+  \begin{itemize}
+    \item<4-> There are $O(n)$ refusals and endpoint saturations in total.
+    \item<5-> For each pair, the search passes at most $n$ exchange choices on each side.
+  \end{itemize}
+  \vfill
+
+  \uncover<6->{%
+    \begin{center}
+      \setlength{\tabcolsep}{0.35em}
+      \begin{tabular}{@{}ccccccc@{}}
+        {\Large $O(n^2)$} & $\times$ & {\Large $O(n)$} & $=$ &
+        {\Large $O(n^3)$} & $\Longrightarrow$ & {\Large \HL{$O(n^3\gamma)$}}\\[0.3em]
+        \small chain updates && \small checks per update && \small capacity checks && \small total time
+      \end{tabular}
+    \end{center}
+    {\small $\gamma$ is the time for one saturation or exchange capacity check.}}
 \end{frame}
