@@ -15,39 +15,10 @@
     halign=center,valign=center,equal height group=examples,fontupper=\small,
     left=1mm,right=1mm,top=0.5mm,bottom=1mm}}
   \begin{overprint}
-  \onslide<1-4>
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \uncover<2-4>{%
-      \begin{tcolorbox}[iybox=wcol,title=Useful Generalization,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
-        \centering
-        Linear independence\\
-        Forests in graphs\\
-        Bipartite matchings\\
-        Capacity constraints
-      \end{tcolorbox}}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \uncover<3-4>{%
-      \begin{tcolorbox}[iybox=fcol,title=Rich Structure,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
-        \centering
-        Bases have equal size\\[0.5em]
-        Rank function is submodular
-      \end{tcolorbox}}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \only<4>{%
-      \begin{tcolorbox}[iybox=hl,title=Nice Properties,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
-        \centering
-        \vfill
-        Greedy algorithm is optimal on and only on matroids
-      \end{tcolorbox}}
-    \end{column}
-  \end{columns}
-  \onslide<5->
+  \onslide<1-5>
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.235\textwidth}
-      \uncover<5->{%
+      \uncover<2->{%
       \begin{tcolorbox}[exbox,title=Graphic]
         \begin{tikzpicture}[scale=0.6]
           \useasboundingbox (-1.1,-1.1) rectangle (1.1,1.1);
@@ -60,7 +31,7 @@
       \end{tcolorbox}}
     \end{column}
     \begin{column}{0.235\textwidth}
-      \uncover<6->{%
+      \uncover<3->{%
       \begin{tcolorbox}[exbox,title=Linear]
         \begin{tikzpicture}[scale=0.6]
           \useasboundingbox (-0.2,-0.4) rectangle (1.8,1.8);
@@ -72,7 +43,7 @@
       \end{tcolorbox}}
     \end{column}
     \begin{column}{0.235\textwidth}
-      \uncover<7->{%
+      \uncover<4->{%
       \begin{tcolorbox}[exbox,title=Uniform]
         \begin{tikzpicture}[scale=0.6]
           \useasboundingbox (-0.4,-0.7) rectangle (1.6,1.3);
@@ -83,13 +54,42 @@
       \end{tcolorbox}}
     \end{column}
     \begin{column}{0.235\textwidth}
-      \uncover<8->{%
+      \uncover<5->{%
       \begin{tcolorbox}[exbox,title=Partition]
         \begin{tikzpicture}[scale=0.26,transform shape]
           \useasboundingbox (-0.8,-2.6) rectangle (5.2,2.6);
           \market{a/X/good/2,b/X/good/2,c/Z/good/2}
         \end{tikzpicture}\\[0.3em]
         $\le k_i$ elements\\per block
+      \end{tcolorbox}}
+    \end{column}
+  \end{columns}
+  \onslide<6->
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \uncover<6->{%
+      \begin{tcolorbox}[iybox=wcol,title=Useful Generalization,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
+        \centering
+        Linear independence\\
+        Forests in graphs\\
+        Bipartite matchings\\
+        Capacity constraints
+      \end{tcolorbox}}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \uncover<7->{%
+      \begin{tcolorbox}[iybox=fcol,title=Rich Structure,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
+        \centering
+        Bases have equal size\\[0.5em]
+        Rank function is submodular
+      \end{tcolorbox}}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \only<8->{%
+      \begin{tcolorbox}[iybox=hl,title=Nice Properties,equal height group=why,fontupper=\small,halign=flush left,valign=center,before skip=0pt]
+        \centering
+        \vfill
+        Greedy algorithm is optimal on and only on matroids
       \end{tcolorbox}}
     \end{column}
   \end{columns}
