@@ -193,10 +193,11 @@
       \textbf{Polymatroids}: Real valued.
     \end{column}
   \end{columns}}%
+  \vfill
   \only<2->{%
-  \begin{columns}[T,onlytextwidth]
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.42\textwidth}\centering
-      \begin{tikzpicture}[scale=0.73,transform shape]
+      \begin{tikzpicture}[scale=0.70,transform shape]
         \market{}
         \only<3->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
         \only<2>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
@@ -209,18 +210,21 @@
     \end{column}
     \begin{column}{0.56\textwidth}
       \centering\small
-      \uncover<3->{
+      \uncover<3-5>{
         $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
         \W{$f_W(A)$} = the most the workers can put on $A$
       }\\[0.5em]
-      \only<4>{\HL{$f_W(\{aX,aY,aZ\})=2$}}
-      \only<5>{\HL{$f_W(\{aX,bX\})=4$}}
-      \only<6->{%
+      \begin{overprint}
+      \onslide<4>\centering\HL{$f_W(\{aX,aY,aZ\})=2$}
+      \onslide<5>\centering\HL{$f_W(\{aX,bX\})=4$}
+      \onslide<6->
       \begin{defn}[Independence polytope]
         $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
-      \end{defn}}
+      \end{defn}
+      \end{overprint}
     \end{column}
   \end{columns}}
+  \vfill
 \end{frame}
 
 % ============================================================ 2D polytope ===
