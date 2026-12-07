@@ -5,6 +5,9 @@
   \vskip1.2em{\color{hl}\rule{2.8cm}{2.5pt}}\vskip1.2em
   {\Large Satoru Iwata \textperiodcentered{} Yu Yokoi\par}
   \vskip0.5em{\color{muted} SODA 2016 \textperiodcentered{} Mathematics of Operations Research\par}
+  \vspace{1em}
+  {\color{muted} Presented by\par}
+  {\Large João Rocha \textperiodcentered{} Sol Kim\par}
   \vfill
 \end{frame}
 
@@ -51,18 +54,3 @@
     \end{thm}}
 \end{frame}
 
-% ====================================================== S02 · roadmap ===
-\begin{frame}{Roadmap}
-  \centering\vfill
-  \begin{tikzpicture}[card/.style={draw=ink,line width=1pt,rounded corners=3mm,
-        minimum width=2.9cm,minimum height=2.5cm,align=center,font=\large}]
-    \foreach \i/\t in {1/{Matroids \&\\polymatroids},2/{Saturation \&\\dependence},
-                       3/{Stable matching\\as a special case},4/{The algorithm}} {
-      \node[card] (c\i) at ({(\i-1)*3.7},0) {\t};
-      \node[circle,fill=hl,text=bg,font=\bfseries,minimum size=7mm] at (c\i.north) {\i};
-    }
-    \foreach \i/\j in {1/2,2/3,3/4} \draw[-{Stealth},muted,line width=1.2pt] (c\i) -- (c\j);
-    \only<2>{\begin{pgfonlayer}{background}\node[card,draw=hl,line width=2.5pt] at (c1) {};\end{pgfonlayer}}
-  \end{tikzpicture}
-  \vfill
-\end{frame}
