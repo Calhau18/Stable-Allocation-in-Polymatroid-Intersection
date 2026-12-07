@@ -180,25 +180,17 @@
   \filldraw[ink,fill=#2] (1.5,0.5,0)--(0.5,1.5,0)--(0,1.5,0.5)--(0,0.5,1.5)--(0.5,0,1.5)--(1.5,0,0.5)--cycle;}
 
 % ======================================================== polymatroid ===
-\begin{frame}[t]{Polymatroid}
-  % layout: [top: the definition for this step] \vfill [bottom: content] \vfill
-  % every block is \only, so hidden blocks take no space
-  \only<1>{How to generalize matroids to fractional amounts?\par\smallskip}%
-  \only<1-5>{%
-    \begin{defn}[Polymatroid]
-      \only<1>{Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that}
-      \begin{itemize}
-        \item \textbf{Normalization}: $f(\emptyset)=0$
-        \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$
-        \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$
-      \end{itemize}
-    \end{defn}}%
-  \only<6->{%
-    \begin{defn}[Independence polytope]
-      $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
-    \end{defn}}%
-  \vfill
-  \only<1>{%
+\begin{frame}{Polymatroids}
+  How to generalize matroids to fractional amounts?\par\smallskip
+  \begin{defn}[Polymatroid]
+    Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that
+    \begin{itemize}
+      \item \textbf{Normalization}: $f(\emptyset)=0$
+      \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$
+      \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$
+    \end{itemize}
+  \end{defn}
+  \smallskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.6\textwidth}
       \textbf{Matroids}: Integer valued; $f(\{e\}) \le 1$ for all $e\in E$.
@@ -206,51 +198,69 @@
     \begin{column}{0.38\textwidth}
       \textbf{Polymatroids}: Real valued.
     \end{column}
-  \end{columns}}%
-  \only<2-5>{%
+  \end{columns}
+\end{frame}
+
+% ================================================= matching as polymatroid intersection ===
+\begin{frame}{Matching as Polymatroid Intersection}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.42\textwidth}\centering
-      \begin{tikzpicture}[scale=0.70,transform shape]
+    \begin{column}{0.48\textwidth}\centering
+      \begin{tikzpicture}[scale=0.85]
         \market{}
-        \only<3->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
-        \only<2>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
-        \only<3->{\wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1.5,Y/2/1.5,Z/2/1}}
-        \only<4>{\begin{pgfonlayer}{background}
-          \foreach \f in {X,Y,Z} \draw[hl,opacity=0.3,line width=6pt] (a)--(\f);\end{pgfonlayer}}
-        \only<5>{\begin{pgfonlayer}{background}
-          \foreach \w in {a,b} \draw[hl,opacity=0.3,line width=6pt] (\w)--(X);\end{pgfonlayer}}
+        \only<2->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
+        \only<1>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
+        \only<2->{\wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1.5,Y/2/1.5,Z/2/1}}
+        \only<2>{\begin{pgfonlayer}{background}
+          \foreach \f in {X,Y,Z} \draw[hl,opacity=0.3,line width=8pt] (a)--(\f);\end{pgfonlayer}}
+        \only<3>{\begin{pgfonlayer}{background}
+          \foreach \w in {a,b} \draw[hl,opacity=0.3,line width=8pt] (\w)--(X);\end{pgfonlayer}}
       \end{tikzpicture}
     \end{column}
-    \begin{column}{0.56\textwidth}
-      \centering\small
-      \only<3-5>{%
-        $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
-        \W{$f_W(A)$} = the most the workers can put on $A$\par}
-      \only<4>{\vspace{0.5em}\HL{$f_W(\{aX,aY,aZ\})=2$}\par}
-      \only<5>{\vspace{0.5em}\HL{$f_W(\{aX,bX\})=4$}\par}
+    \begin{column}{0.5\textwidth}
+      \centering
+      $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
+      Two polymatroids: \W{$f_W$} and \F{$f_F$}\par
+      \only<2>{%
+        \vspace{0.5em}
+        {\W{$f_W(A)$} = the most the workers can put on $A$\par}
+        \W{$f_W(\{aX,aY,aZ\})=2$}\par
+      }
+      \only<3>{%
+        \vspace{0.5em}
+        {\F{$f_F(A)$} = the most the workers can put on $A$\par}
+        \F{$f_F(\{aX,bX\})=4$}\par
+      }
     \end{column}
-  \end{columns}}%
-  \only<6->{%
+  \end{columns}
+\end{frame}
+
+% ================================================= independence polytope ===
+\begin{frame}[t]{Independence Polytope}
+  % layout: [definition] \vfill [content] \vfill
+  \begin{defn}[Independence polytope]
+    $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
+  \end{defn}
+  \vfill
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.38\textwidth}\centering
       \begin{tikzpicture}[scale=0.8]
-        \only<6>{\amini[1.5]{0}{0}}\only<7>{\amini[1.5]{1.0}{0.8}}%
-        \only<8>{\aminithree{0}{0}{0}}\only<9>{\aminithree{0.8}{0.6}{0.3}}
+        \only<1>{\amini[1.5]{0}{0}}\only<2>{\amini[1.5]{1.0}{0.8}}%
+        \only<3>{\aminithree{0}{0}{0}}\only<4>{\aminithree{0.8}{0.6}{0.3}}
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.6\textwidth}\centering\small
-      \only<6-7>{%
-      \begin{tikzpicture}[scale=1.4]
+      \only<1-2>{%
+      \begin{tikzpicture}[scale=1.45]
         \polyaxes
           \polypent
           \draw[muted,dashed] (1.5,0)--(1.5,2.1) node[above,font=\scriptsize] {$f(\{aX\})=1.5$};
           \draw[muted,dashed] (0,1.5)--(2.1,1.5) node[right,font=\scriptsize] {$f(\{aY\})=1.5$};
           \draw[muted,dashed] (0,2)--(2,0) node[right,font=\scriptsize,pos=0.85] {$f(\{aX,aY\})=2$};
           \node[hl] at (0.45,0.35) {$P(f)$};
-          \only<7>{\ptx{1.0}{0.8}\node[hl,above right,font=\small] at (1.0,0.8) {$x$};}
+          \only<2>{\ptx{1.0}{0.8}\node[hl,above right,font=\small] at (1.0,0.8) {$x$};}
       \end{tikzpicture}}%
-      \only<8->{%
-      \begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1.1cm,0cm)},z={(0cm,1.1cm)},scale=0.95,
+      \only<3->{%
+      \begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1.1cm,0cm)},z={(0cm,1.1cm)},scale=0.98,
           line join=round]
         \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(2.3,0,0) node[below left] {$x_{aX}$};
         \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(0,2.1,0) node[right] {$x_{aY}$};
@@ -260,11 +270,11 @@
         \node[hl] at (0.2,0.45,0.95) {$P(f)$};
         \draw[muted] (1.5,0.12,0.12)--++(0,-0.9,0) node[left,font=\scriptsize] {$f(\{aX\})=1.5$};
         \draw[muted] (0.3,0.5,1.1)--(0,-0.5,1.9) node[left,font=\scriptsize] {$f(\{aX,aY,aZ\})=2$};
-        \only<9>{\draw[hl,densely dotted] (0.8,0.6,0.3)--(0.8,0.6,0);
+        \only<4>{\draw[hl,densely dotted] (0.8,0.6,0.3)--(0.8,0.6,0);
           \shade[ball color=hl] (0.8,0.6,0.3) circle (1.5pt) node[right=1pt,font=\small] {$x$};}
       \end{tikzpicture}}
     \end{column}
-  \end{columns}}
+  \end{columns}
   \vfill
 \end{frame}
 
