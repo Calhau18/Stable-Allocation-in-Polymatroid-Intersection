@@ -172,18 +172,19 @@
 \end{frame}
 
 % ======================================================== polymatroid ===
-\begin{frame}{Polymatroid}
-  How to generalize matroids to fractional amounts?\\[0.5em]
+\begin{frame}[t]{Polymatroid}
+  \only<1>{How to generalize matroids to fractional amounts?\\[0.5em]}
 
   \begin{defn}[Polymatroid]
-    Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that
+    \only<1>{Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that}
     \begin{itemize}
-      \item \textbf{Normalization}: $f(\emptyset)=0$ \\
-      \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$ \\
-      \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$ 
+      \item \textbf{Normalization}: $f(\emptyset)=0$
+      \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$
+      \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$
     \end{itemize}
-  \end{defn}\vspace{0.5em}
+  \end{defn}\vspace{0.3em}
 
+  \only<1>{%
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.6\textwidth}
       \textbf{Matroids}: Integer valued; $f(\{e\}) \le 1$ for all $e\in E$.
@@ -191,39 +192,35 @@
     \begin{column}{0.38\textwidth}
       \textbf{Polymatroids}: Real valued.
     \end{column}
-  \end{columns}
-\end{frame}
-
-% ================================================= fractional amounts ===
-\begin{frame}{Polymatroid for fractional assignments}
-  \begin{columns}[c]
-    \begin{column}{0.5\textwidth}\centering
-      \begin{tikzpicture}[scale=0.85]
+  \end{columns}}%
+  \only<2->{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.42\textwidth}\centering
+      \begin{tikzpicture}[scale=0.73,transform shape]
         \market{}
-        \only<2->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
-        \only<1>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
-        \only<2->{\wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1.5,Y/2/1.5,Z/2/1}}
-        \only<3>{\begin{pgfonlayer}{background}
-          \foreach \f in {X,Y,Z} \draw[hl,opacity=0.3,line width=8pt] (a)--(\f);\end{pgfonlayer}}
+        \only<3->{\xedges{a/X/1.5,a/Y/0.5,b/Y/1,c/Z/1}}
+        \only<2>{\wtanks{a/2/0,b/2/0,c/1/0}\ftanks{X/2/0,Y/2/0,Z/2/0}}
+        \only<3->{\wtanks{a/2/2,b/2/1,c/1/1}\ftanks{X/2/1.5,Y/2/1.5,Z/2/1}}
         \only<4>{\begin{pgfonlayer}{background}
-          \foreach \w in {a,b} \draw[hl,opacity=0.3,line width=8pt] (\w)--(X);\end{pgfonlayer}}
+          \foreach \f in {X,Y,Z} \draw[hl,opacity=0.3,line width=6pt] (a)--(\f);\end{pgfonlayer}}
+        \only<5>{\begin{pgfonlayer}{background}
+          \foreach \w in {a,b} \draw[hl,opacity=0.3,line width=6pt] (\w)--(X);\end{pgfonlayer}}
       \end{tikzpicture}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \centering
-      \uncover<2->{
+    \begin{column}{0.56\textwidth}
+      \centering\small
+      \uncover<3->{
         $x\in\mathbb R^E_{\ge 0}$: an amount on every pair\\[0.2em]
         \W{$f_W(A)$} = the most the workers can put on $A$
-      }\\[1em]
-      \only<3>{\HL{$f_W(\{aX,aY,aZ\})=2$}}
-      \only<4>{\HL{$f_W(\{aX,bX\})=4$}}
-      \uncover<5->{%
+      }\\[0.5em]
+      \only<4>{\HL{$f_W(\{aX,aY,aZ\})=2$}}
+      \only<5>{\HL{$f_W(\{aX,bX\})=4$}}
+      \only<6->{%
       \begin{defn}[Independence polytope]
-        \small$P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
+        $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
       \end{defn}}
-      
     \end{column}
-  \end{columns}
+  \end{columns}}
 \end{frame}
 
 % ============================================================ 2D polytope ===
