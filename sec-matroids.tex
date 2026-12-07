@@ -181,8 +181,9 @@
 
 % ======================================================== polymatroid ===
 \begin{frame}[t]{Polymatroid}
-  \only<1>{How to generalize matroids to fractional amounts?\\[0.5em]}
-
+  % layout: [top: the definition for this step] \vfill [bottom: content] \vfill
+  % every block is \only, so hidden blocks take no space
+  \only<1>{How to generalize matroids to fractional amounts?\par\smallskip}%
   \only<1-6>{%
     \begin{defn}[Polymatroid]
       \only<1>{Pair $(E,f)$ with $f:2^E\to\mathbb R$ such that}
@@ -191,9 +192,12 @@
         \item \textbf{Monotonicity}: $A\subseteq B\ \Rightarrow\ f(A)\le f(B)$
         \item \textbf{Submodularity}: $f(A)+f(B)\ \ge\ f(A\cup B)+f(A\cap B)$
       \end{itemize}
-    \end{defn}\vspace{0.3em}
-  }
-
+    \end{defn}}%
+  \only<7->{%
+    \begin{defn}[Independence polytope]
+      $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
+    \end{defn}}%
+  \vfill
   \only<1>{%
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.6\textwidth}
@@ -203,7 +207,6 @@
       \textbf{Polymatroids}: Real valued.
     \end{column}
   \end{columns}}%
-  \vfill
   \only<2-6>{%
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.42\textwidth}\centering
@@ -225,10 +228,6 @@
         \W{$f_W(A)$} = the most the workers can put on $A$\par}
       \only<4>{\vspace{0.5em}\HL{$f_W(\{aX,aY,aZ\})=2$}\par}
       \only<5>{\vspace{0.5em}\HL{$f_W(\{aX,bX\})=4$}\par}
-      \only<6->{%
-      \begin{defn}[Independence polytope]
-        $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
-      \end{defn}}
     \end{column}
   \end{columns}}%
   \only<7->{%
@@ -240,9 +239,6 @@
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.6\textwidth}\centering\small
-      \begin{defn}[Independence polytope]
-        $P(f)=\{x\ge 0 : x(A)\le f(A)\ \forall A\subseteq E\}$
-      \end{defn}
       \only<7-8>{%
       \begin{tikzpicture}[scale=1.4]
         \polyaxes
@@ -254,7 +250,7 @@
           \only<8>{\ptx{1.0}{0.8}\node[hl,above right,font=\small] at (1.0,0.8) {$x$};}
       \end{tikzpicture}}%
       \only<9->{%
-      \begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1.1cm,0cm)},z={(0cm,1.1cm)},scale=1.0,
+      \begin{tikzpicture}[x={(-0.6cm,-0.45cm)},y={(1.1cm,0cm)},z={(0cm,1.1cm)},scale=0.95,
           line join=round]
         \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(2.3,0,0) node[below left] {$x_{aX}$};
         \draw[-{Stealth},ink,line width=1pt] (0,0,0)--(0,2.1,0) node[right] {$x_{aY}$};
