@@ -107,6 +107,8 @@
         \only<3->{\fill[wfill,opacity=0.45] (-0.65,-2.3) rectangle (0.65,2.3);
                      \fill[ffill,opacity=0.45] (3.75,-2.3) rectangle (5.05,2.3);}
         \market{}
+        \node[wcol,above=7pt of a,font=\small] {Workers $W$};
+        \node[fcol,above=7pt of X,font=\small] {Firms $F$};
         \only<4->{\begin{pgfonlayer}{background}
           \foreach \w/\f in {a/Y,b/X,c/Z} \draw[good,line width=3pt] (\w)--(\f);
         \end{pgfonlayer}}

@@ -1,0 +1,43 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{iystyle}
+
+% Standalone preview of the proposed running-time frame.
+% Iwata--Yokoi, Section 6, Lemmas 6.1--6.5 and Theorem 6.6:
+% https://www.keisu.t.u-tokyo.ac.jp/data/2017/METR17-02.pdf#page=23
+% Applying a chain costs O(n gamma). Finding exchanges uses O(n^2)
+% additional capacity queries in total, absorbed by the displayed time bound.
+
+\begin{document}
+
+\section{4 \textperiodcentered{} The algorithm}
+\begin{frame}{How many proposal chains can run?}
+  Let $n=|E|$ be the number of worker--firm pairs.
+  \medskip
+
+  \begin{tabular}{@{}p{0.215\textwidth}@{\hspace{0.02\textwidth}}p{0.75\textwidth}@{}}
+    \textbf{Self-loop} & A refused pair leaves the active set for good.\\[0.4em]
+    \uncover<2->{\textbf{Augment or Cycle}} &
+      \uncover<2->{An endpoint becomes saturated.}\\
+    & \uncover<3->{Or the search advances to the next exchange in preference order.}
+  \end{tabular}
+  \vfill
+
+  \begin{itemize}
+    \item<4-> There are $O(n)$ refusals and endpoint saturations in total.
+    \item<5-> For each pair, the search passes at most $n$ exchange choices on each side.
+  \end{itemize}
+  \vfill
+
+  \uncover<6->{%
+    \begin{center}
+      \setlength{\tabcolsep}{0.35em}
+      \begin{tabular}{@{}ccccccc@{}}
+        {\Large $O(n^2)$} & $\times$ & {\Large $O(n)$} & $=$ &
+        {\Large $O(n^3)$} & $\Longrightarrow$ & {\Large \HL{$O(n^3\gamma)$}}\\[0.3em]
+        \small chain updates && \small checks per update && \small capacity checks && \small total time
+      \end{tabular}
+    \end{center}
+    {\small $\gamma$ is the time for one saturation or exchange capacity check.}}
+\end{frame}
+
+\end{document}

@@ -1,44 +1,74 @@
 \section{4 \textperiodcentered{} The algorithm}
 
-% ====================================================== A1 · pointers ===
-\begin{frame}{Deferred acceptance, in polymatroid language}
-  Proposing side $H$: polymatroid $h$, order $\succ_H$. \quad Other side $F$: polymatroid $f$, order $\succ_F$.\\[0.8em]
-  \uncover<2->{%
-  \begin{defn}[pointers]
-  \begin{tabular}{@{}l@{\quad}l@{}}
-    \F{\bfseries $F$ rejects:} & $\mathrm{next}_f(x,u)=\min_{\succ_F}\mathrm{dep}_f(x,u)$\\
-    & {\footnotesize\muted{the worst element $F$ can lower to make room for $u$ (or $u$ itself)}}\\[0.4em]
-    \W{\bfseries $H$ re-proposes:} & $\mathrm{next}_h(D,x,v)=\max_{\succ_H}\{u\in D\setminus\{v\} : v\in\mathrm{dep}_h(x,u)\}$\\
-    & {\footnotesize\muted{the best element $H$ can raise in exchange for $v$}}
-  \end{tabular}
-  \end{defn}}
-  \uncover<3->{%
-  Maintain $x\in P(h)\cap P(f)$ and disjoint $D,R\subseteq E$ \muted{(active / rejected)}.
-  Elements $e^*$ enter $D$ in $\succ_H$ order; while $e^*\in D\setminus\mathrm{sat}_h(x)$, build
-  \[u_0=e^*,\quad v_1=\mathrm{next}_f(x,u_0),\quad u_1=\mathrm{next}_h(D,x,v_1),\quad v_2=\mathrm{next}_f(x,u_1),\ \dots\]}
+\begin{frame}{From proposals to a stable allocation}
+  \begin{tabbing}
+    \hspace{1.5em}\=\hspace{1.5em}\=\kill
+    Start with allocation $x=0$ and an empty active set $D$.\\[0.65em]
+    \HL{\bfseries For each} worker--firm pair $e$ in worker preference order\\
+    \> Add $e$ to $D$.\\
+    \> \HL{\bfseries While} $e\in D$ and $e\notin\mathrm{sat}_W(x)$\\
+    \>\> ``Simulate deferred acceptance'' from $e$.\\
+    \>\> Add or reassign hours as the simulation allows.\\
+    \>\> Remove cut or refused pairs from $D$.\\[0.65em]
+    \HL{\bfseries Return} the stable allocation of hours.
+  \end{tabbing}
 \end{frame}
 
-% ====================================================== A2 · sequences ===
-\begin{frame}{Three ways a search ends}
+% ====================================================== A1 · proposals ===
+\begin{frame}[t]{Follow a worker's proposal}
+  \raggedright
+  Worker--firm pairs enter the active set $D$ in worker preference order.\\[0.15em]
+  ($aX \succ_W aY \succ_W cX$)\par
+  \vfill
   \centering
-  \begin{tikzpicture}[el/.style={circle,fill=ink,inner sep=2.2pt},
-      lab/.style={font=\small}, xs/.style={-{Stealth},line width=1.2pt}]
-    \foreach \i/\n/\s in {0/u_0/+,1/v_1/-,2/u_1/+,3/v_2/-,4/u_2/+} {
-      \node[el] (n\i) at (2.3*\i,0) {};
-      \node[below=3pt,lab] at (n\i) {$\n$};
-      \node[above=3pt,font=\bfseries,\ifodd\i bad\else good\fi] at (n\i) {$\s$};}
-    \foreach \i/\j/\c/\t in {0/1/fcol/f,1/2/wcol/h,2/3/fcol/f,3/4/wcol/h}
-      \draw[xs,\c] (n\i) to[bend left=35] node[above,lab] {$\mathrm{dep}_\t$} (n\j);
-    \node[muted,anchor=west,lab,align=left] at (9.6,0) {$u_2\notin\mathrm{sat}_f(x)$\\$\Rightarrow$ Augment};
-  \end{tikzpicture}\\[1.2em]
-  \begin{tabular}{@{}l@{\quad}l@{}}
-    \uncover<2->{\textcolor{good}{\bfseries Augment}} & \uncover<2->{$u_{k-1}\notin\mathrm{sat}_f(x)$: raise all $u_i$, lower all $v_i$}\\[0.3em]
-    \uncover<3->{\HL{\bfseries Cycle}} & \uncover<3->{some $v$ or $u$ repeats: push around the cycle}\\[0.3em]
-    \uncover<4->{\F{\bfseries Self-loop}} & \uncover<4->{$v_k=u_{k-1}$: $F$ prefers $u_{k-1}$ to everything it could lower; move it to $R$}
-  \end{tabular}\\[1em]
-  \uncover<5->{\small Every lowered $v_i$ moves from $D$ to $R$ for good.\quad
-    \muted{Augmenting paths of polymatroid intersection, but the path is chosen by the preferences,
-    not by shortest length.}}
+  \only<2->{%
+    \begin{tikzpicture}[
+        worker/.style={wnode,minimum size=9mm,font=\large},
+        firm/.style={fnode,minimum size=9mm,font=\large},
+        offer/.style={wcol,line width=1.6pt,line cap=round,dash pattern=on 0pt off 3.5pt,-{Stealth[length=3mm]}},
+        hours/.style={font=\small,above=3pt}]
+      \path[use as bounding box] (-1,-1.15) rectangle (11.8,1.2);
+      \node[worker] (c) at (0,0) {$c$};
+      \node[firm]   (X) at (3.6,0) {$X$};
+      \node[worker] (a) at (7.2,0) {$a$};
+      \node[wcol,below=3pt of c,font=\small] {1 free hour};
+      \node[fcol,below=3pt of X,font=\small] {full, prefers $c$ to $a$};
+      % Each solid stroke represents one of the two hours a works at X.
+      \draw[ink,line width=1.4pt] ([yshift=2pt]a.west) -- ([yshift=2pt]X.east);
+      \only<2-4>{\draw[ink,line width=1.4pt] ([yshift=-2pt]a.west) -- ([yshift=-2pt]X.east);}
+      \only<2-3>{\node[hours] at (5.4,0) {2 hours};}
+      \only<3->{\draw[offer] (c) -- node[hours]{offer 1 h} (X);}
+      \only<4->{%
+        \node[hours,align=center] at (5.4,0) {\textcolor{bad}{\(aX\in\mathrm{dep}_F(x,cX)\)}\\[4pt]
+          \alt<4>{2 hours}{\textcolor{bad}{would cut 1 h}}};}
+      \only<5->{%
+        \draw[light,line width=1.4pt] ([yshift=-2pt]a.west) -- ([yshift=-2pt]X.east);
+        \draw[bad,line width=1.2pt] (5.34,-0.18) -- (5.46,0);}
+      \only<6>{\node[wcol,font=\Large\bfseries,rotate=12] at (7.45,0.79) {?!};}
+      \only<7>{%
+        \node[firm] (Y) at (10.8,0) {$Y$};
+        \draw[offer] (a) -- node[hours]{offer 1 h} (Y);}
+    \end{tikzpicture}}\par
+  \vfill
+\end{frame}
+
+% ====================================================== A2 · outcomes ===
+\begin{frame}{Three ways the proposal chain ends}
+  \small
+  \begin{tabular}{@{}p{0.15\textwidth}@{\hspace{0.025\textwidth}}p{0.82\textwidth}@{}}
+    \textcolor{good}{\bfseries Augment} &
+      \textbf{A firm has room for the offer.}
+      Raise every proposed pair and lower every cut by the same amount,
+      until one step hits its limit. Total hours rise.\\[0.65em]
+    \uncover<2->{\HL{\bfseries Cycle}} &
+      \uncover<2->{\textbf{A proposal repeats, or a cut repeats.} Make the exchanges
+      on the loop up to its tightest limit. Total hours stay the same.}\\[0.65em]
+    \uncover<3->{\F{\bfseries Self-loop}} &
+      \uncover<3->{\textbf{The firm turns down the offer itself.}
+      It prefers every other pair it could cut. All hours stay in place.}
+  \end{tabular}\par\medskip
+  \uncover<4->{Move cut or refused pairs to the rejected set $R$.
+    Retry the starting pair while it is active and can grow, then take the next pair.}
 \end{frame}
 
 % ====================================================== A3 · run ===
@@ -59,7 +89,7 @@
         \only<6->{\runstate{\xedges{a/X/1,a/Y/1,b/Y/1,b/Z/1,c/X/1}}{a/2/2,b/2/2,c/1/1}{X/2/2,Y/2/2,Z/2/1}}
       \end{tikzpicture}\\[0.5em]
       {\scriptsize
-      \W{$\succ_H$: $aX,bY,cX,aY,bZ,cY,aZ,bX,cZ$}\\
+      \W{$\succ_W$: $aX,bY,cX,aY,bZ,cY,aZ,bX,cZ$}\\
       \F{$\succ_F$: $cX,aY,bZ,aX,bY,aZ,bX,cY,cZ$}}%
 }
 \begin{frame}{The algorithm on our example}
@@ -70,13 +100,13 @@
     \end{column}
     \begin{column}{0.44\textwidth}\footnotesize\raggedright
       \only<1>{All capacities as shown, no caps on pairs.\par\medskip
-        $\succ_H$, $\succ_F$: any total orders consistent with the agents' lists.\par\medskip
+        $\succ_W$, $\succ_F$: any total orders consistent with the agents' lists.\par\medskip
         $x=0$, $D=R=\emptyset$.}%
       \only<7>{%
-        $cY, aZ, bX, cZ$ enter $D$ already $h$-saturated.\par\medskip
-        $R=\{aX,bY\}$: $f$-saturated, $\mathrm{dep}_f\succeq_F e$.\par
-        $D=$ the rest: $h$-saturated, $\mathrm{dep}_h\succeq_H e$.\par\medskip
-        \textcolor{good}{\bfseries $x$ is stable}, and \HL{$\succ_H$-optimal}
+        $cY, aZ, bX, cZ$ enter $D$ already $W$-saturated.\par\medskip
+        $R=\{aX,bY\}$: $F$-saturated, $\mathrm{dep}_F\succeq_F e$.\par
+        $D=$ the rest: $W$-saturated, $\mathrm{dep}_W\succeq_W e$.\par\medskip
+        \textcolor{good}{\bfseries $x$ is stable}, and \HL{$\succ_W$-optimal}
         \muted{(generalizes man-optimality)}.\par\medskip
         \muted{In DA terms: $X$ rejects one unit of $a$ for $c$; $a$ re-proposes to $Y$, which
         rejects one unit of $b$; $b$ goes to $Z$.}}
@@ -87,6 +117,8 @@
 
 % ====================================================== A4 · complexity ===
 \begin{frame}{Why it is strongly polynomial}
+  \tcbset{iybox/.append style={before skip=0.25em,after skip=0.25em,
+    top=0.8mm,bottom=0.8mm}}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \begin{remark}[unit-step DA]
@@ -100,9 +132,9 @@
       \begin{lem}[Iwata--Yokoi]
       {\scriptsize After each Augment / Cycle, one of:
       \begin{itemize}\setlength\itemsep{0pt}
-        \item $e^*$ becomes $h$-saturated \muted{($\le|E|$ times)}
-        \item $u_{k-1}$ becomes $f$-saturated \muted{($\le|E|$: $\mathrm{sat}_f$ only grows)}
-        \item a pointer moves: $\mathrm{next}_h$ goes down in $\succ_H$, or $\mathrm{next}_f$ goes up in $\succ_F$
+        \item $e^*$ becomes $W$-saturated \muted{($\le|E|$ times)}
+        \item $u_{k-1}$ becomes $F$-saturated \muted{($\le|E|$: $\mathrm{sat}_F$ only grows)}
+        \item a pointer moves: $\mathrm{next}_W$ goes down in $\succ_W$, or $\mathrm{next}_F$ goes up in $\succ_F$
           \muted{($\le|E|$ moves per element)}
       \end{itemize}}
       \end{lem}}
@@ -114,7 +146,7 @@
     \begin{minipage}{0.25\linewidth}\centering{\LARGE\F{$O(n^3\gamma)$}}\end{minipage}\hfill
     \begin{minipage}{0.72\linewidth}\scriptsize
       $\le 2(|E|+|E|^2)$ Augment/Cycle calls and $\le|E|$ Self-loops, each $O(|E|\gamma)$.\\
-      $n=|E|$, $\gamma$ = time to compute $\mathrm{sat}$ \& $\mathrm{dep}$.\\
+      $n=|E|$, $\gamma$ = time for one saturation or exchange capacity query.\\
       \muted{Same bound as the best known algorithm for polymatroid intersection itself (Fujishige--Zhang).}
     \end{minipage}
   \end{thm}}

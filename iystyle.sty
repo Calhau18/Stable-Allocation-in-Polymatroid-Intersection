@@ -35,21 +35,22 @@
 \setbeamertemplate{itemize items}{\color{hl}\textbullet}
 \setbeamersize{text margin left=7mm,text margin right=7mm}
 
-% title + purple bar, section tag in the upper right
+% frame title and purple underline
 \setbeamertemplate{frametitle}{%
   \vskip0.2em
   \insertframetitle\par
   \vskip0.2em
-  {\color{hl}\rule{1.1cm}{2pt}}%
+  {\color{hl}\hrule width 1.1cm height 2pt}%
   \vskip-0.3em}
 
-% section tag, top right
-\setbeamertemplate{headline}{\vskip2.5mm\hfill
-  {\footnotesize\color{muted}\insertsectionhead}\hspace{7mm}\vskip-6mm}
+% Reserve a row for the section tag above the frame title.
+\setbeamertemplate{headline}{%
+  \vskip2mm\hfill
+  {\footnotesize\color{muted}\strut\insertsectionhead}\hspace*{\beamer@rightmargin}\par}
 
 % slide number (bottom right) for reference while editing
 \setbeamertemplate{footline}{%
-  \hfill{\tiny\color{muted}\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vskip3mm}
+  \hfill{\tiny\color{muted}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{\beamer@rightmargin}\vskip3mm}
 
 % ------------------------------------------------------- text helpers ---
 \newcommand{\W}[1]{\textcolor{wcol}{#1}}
@@ -86,8 +87,8 @@
 
 % \tank{node}{- (left) or + (right)}{capacity}{load}{colour}{fill colour}
 \newcommand{\tank}[6]{%
-  \pgfmathsetmacro{\tfrac}{min(#4/#3,1)}%
-  \pgfmathsetmacro{\tfull}{#4>=#3 ? 1 : 0}%
+  \pgfmathsetmacro{\tfrac}{min((#4)/(#3),1)}%
+  \pgfmathsetmacro{\tfull}{(#4)>=(#3) ? 1 : 0}%
   \ifdim\tfull pt>0.5pt\def\tcol{#5}\else\def\tcol{#6}\fi
   \begin{scope}[shift={($(#1)+(#2 0.7,0)$)}]
     \fill[\tcol] (-0.12,-0.42) rectangle (0.12,{-0.42+0.84*\tfrac});
@@ -133,7 +134,7 @@
 % ---------------------------------------- TikZ: the 2D polytope picture ---
 % axes for (x_aX, x_aY); 1 unit = 1.8cm
 \newcommand{\polyaxes}{%
-  \draw[-{Stealth},ink,line width=1pt] (0,0) -- (2.3,0) node[below left] {$x_{aX}$};
+  \draw[-{Stealth},ink,line width=1pt] (0,0) -- (2.3,0) node[right=3pt,inner sep=0pt] {$x_{aX}$};
   \draw[-{Stealth},ink,line width=1pt] (0,0) -- (0,2.3) node[above left] {$x_{aY}$};
   \foreach \t in {1,1.5,2} {
     \node[muted,font=\scriptsize,below] at (\t,0) {\t};
