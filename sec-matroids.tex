@@ -98,8 +98,9 @@
 \end{frame}
 
 % ====================================================== S06 · matching ===
-\begin{frame}{Bipartite matching as matroid intersection}
-  \begin{columns}[c]
+\begin{frame}[t]{Bipartite matching as matroid intersection}
+  \vspace{0.2em}
+  \begin{columns}[T]
     \begin{column}{0.4\textwidth}\centering
       \begin{tikzpicture}[scale=0.85]
         \only<3->{\fill[wfill,opacity=0.45] (-0.65,-2.3) rectangle (0.65,2.3);
@@ -115,6 +116,7 @@
       {\footnotesize\muted{(edges of the complete bipartite graph)}}
     \end{column}
     \begin{column}{0.58\textwidth}
+      \only<-4>{%
       \uncover<2->{%
       \begin{defn}[Partition matroid]
         $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.2em]
@@ -122,12 +124,16 @@
       \end{defn}}
       \uncover<3->{%
         \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k = 1$}\\[0.2em]
-        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k = 1$}}
+        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k = 1$}}}
       \uncover<4->{%
       \begin{prop}
         matchings $\;=\;\I(\M_W)\cap\I(\M_F)$
       \end{prop}
       {\small\muted{stable matching: a problem on this intersection}}}
+      \only<5->{%
+      \begin{thm}[Fleiner 2001]
+        A stable matching always exists, and a matroid version of deferred acceptance finds one.
+      \end{thm}}
     \end{column}
   \end{columns}
 \end{frame}
