@@ -99,39 +99,48 @@
 
 % ====================================================== S06 · matching ===
 \begin{frame}[t]{Bipartite matching as matroid intersection}
+  \begin{defn}[Partition matroid]
+    \centering
+    $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.2em]
+    $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$
+  \end{defn}
   \vspace{0.2em}
   \begin{columns}[T]
     \begin{column}{0.4\textwidth}\centering
-      \begin{tikzpicture}[scale=0.85]
-        \only<3->{\fill[wfill,opacity=0.45] (-0.65,-2.3) rectangle (0.65,2.3);
-                     \fill[ffill,opacity=0.45] (3.75,-2.3) rectangle (5.05,2.3);}
-        \market{}
-        \node[wcol,above=7pt of a,font=\small] {Workers $W$};
-        \node[fcol,above=7pt of X,font=\small] {Firms $F$};
-        \only<4->{\begin{pgfonlayer}{background}
-          \foreach \w/\f in {a/Y,b/X,c/Z} \draw[good,line width=3pt] (\w)--(\f);
-        \end{pgfonlayer}}
-      \end{tikzpicture}\\[0.5em]
-      $E=W\times F$\\
-      {\footnotesize\muted{(edges of the complete bipartite graph)}}
+      \only<2->{%
+        \begin{tikzpicture}[scale=0.85]
+          \fill[wfill,opacity=0.45] (-0.65,-2.3) rectangle (0.65,2.3);
+          \fill[ffill,opacity=0.45] (3.75,-2.3) rectangle (5.05,2.3);
+          \market{}
+          \node[wcol,above=7pt of a,font=\small] {Workers $W$};
+          \node[fcol,above=7pt of X,font=\small] {Firms $F$};
+          \only<4->{\begin{pgfonlayer}{background}
+            \foreach \w/\f in {a/Y,b/X,c/Z} \draw[good,line width=3pt] (\w)--(\f);
+          \end{pgfonlayer}}
+        \end{tikzpicture}\\[0.5em]
+      }
     \end{column}
     \begin{column}{0.58\textwidth}
-      \only<-4>{%
-      \uncover<2->{%
-      \begin{defn}[Partition matroid]
-        $E=E_1\sqcup\cdots\sqcup E_m,\quad k_1,\dots,k_m\in\mathbb Z_{\ge 0}$\\[0.2em]
-        $\I=\{\,I\subseteq E : |I\cap E_i|\le k_i\ \ \forall i\,\}$
-      \end{defn}}
+      \centering
+      \only<-3>{%
+        \uncover<2->{%
+          \smallskip
+          $E=W\times F$\\
+          {\footnotesize\muted{(edges of the complete bipartite graph)}\par\smallskip}
+          \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k = 1$}\\[0.2em]
+          \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k = 1$}
+        }
+      }
       \uncover<3->{%
-        \W{$\M_W$: blocks $\delta(w)$, $w\in W$, $\ k = 1$}\\[0.2em]
-        \F{$\M_F$: blocks $\delta(f)$, $f\in F$, $\ k = 1$}}}
-      \uncover<4->{%
-      \begin{prop}
-        matchings $\;=\;\I(\M_W)\cap\I(\M_F)$
-      \end{prop}
-      {\small\muted{stable matching: a problem on this intersection}}}
-      \only<5->{%
+        \begin{prop}
+          \centering
+          matchings $\;=\;\I(\M_W)\cap\I(\M_F)$
+        \end{prop}
+        \only<3>{\small\muted{stable matching: a problem on this intersection}}
+      }
+      \only<4>{%
       \begin{thm}[Fleiner 2001]
+        \centering
         A stable matching always exists, and a matroid version of deferred acceptance finds one.
       \end{thm}}
     \end{column}
@@ -158,7 +167,6 @@
       \uncover<2->{%
       \begin{lem}
         The rank function is \textbf{submodular}:\\[0.2em]
-        \centerline{$r(A+e)-r(A)\ \ge\ r(B+e)-r(B)\quad (A\subseteq B)$}
         \centerline{$r(A) + r(B) \ge r(A \cup B) + r(A \cap B)$}
       \end{lem}}
       \uncover<3->{%
