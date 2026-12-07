@@ -1,23 +1,24 @@
 \section{2 \textperiodcentered{} Saturation \& dependence}
 
 % ====================================================== S12 · saturation ===
-\begin{frame}{Saturation: who can still grow?}
-  \begin{columns}[c]
-    \begin{column}{0.58\textwidth}
+\begin{frame}[t]{Saturation: who can still grow?}
+  \begin{defn}[Saturation]
+    \centering
+    $\mathrm{sat}_f(x)=\{e \in E : x+\alpha\chi_e\notin P(f), \ \forall\alpha>0\}$\\
+    \muted{\small $x(e)$ cannot increase without leaving $P(f)$}
+  \end{defn}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.5\textwidth}
       \centering
-      \begin{defn}[Saturation]
-        \centering
-        $\mathrm{sat}_f(x)=\{e \in E : x+\alpha\chi_e\notin P(f), \ \forall\alpha>0\}$\\
-        \muted{\small $x(e)$ cannot increase without leaving $P(f)$}
-      \end{defn}\vspace{0.5em}
       {\Large\HL{$\mathrm{sat}_f(x)=
-        \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\\[1em]
+        \only<1>{\emptyset}\only<2>{\{aX\}}\only<3>{\{aX,aY\}}$}}\par\bigskip
       \begin{tikzpicture}[scale=0.8]
         \only<1>{\amini[1.5]{0.6}{0.5}}\only<2>{\amini[1.5]{1.5}{0.3}}\only<3>{\amini[1.5]{1.2}{0.8}}
-      \end{tikzpicture}\\[0.4em]
+      \end{tikzpicture}
     \end{column}
-    \begin{column}{0.4\textwidth}\centering
-      \begin{tikzpicture}[scale=1.8]
+    \begin{column}{0.48\textwidth}\centering
+      \begin{tikzpicture}[scale=1.3]
         \polyaxes\polypent\node[hl] at (0.3,0.22) {$P(f)$};
         \only<1>{\ptx{0.6}{0.5}\grow{0.6}{0.5}{0.5,0}\grow{0.6}{0.5}{0,0.5}}
         \only<2>{\ptx{1.5}{0.3}\blocked{1.5}{0.3}{0.3,0}\grow{1.5}{0.3}{0,0.5}}
@@ -25,6 +26,7 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
+  \vfill
 \end{frame}
 
 % ====================================================== S13 · dependence ===
